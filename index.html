@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MILANGEL | Venta Mayorista de Medias</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <style>
+    :root {
+      --bg: #070709;
+      --card: #121217;
+      --card-border: #252530;
+      --text: #ffffff;
+      --muted: #a1a1aa;
+      --rainbow: linear-gradient(90deg, #ff2a5f, #ff8a00, #ffd500, #00e676, #00b0ff, #7c4dff);
+      --wa: #25D366;
+      --danger: #ef4444;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 90px; overflow-x: hidden; }
+    button { cursor: pointer; border: none; outline: none; font-weight: 700; transition: transform .15s, opacity .15s; }
+    button:active { transform: scale(.96); }
+    input, select, textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #2e2e3a; background: #181820; color: #fff; font-size: 14px; outline: none; }
+    input:focus, select:focus { border-color: #ffd500; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 40; background: rgba(7,7,9,.92); backdrop-filter: blur(10px); border-bottom: 2px solid transparent; border-image: var(--rainbow) 1; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; }
+    .icon-btn { background: #181820; color: #fff; width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; position: relative; border: 1px solid #262632; }
+    .badge { position: absolute; top: -5px; right: -5px; background: var(--rainbow); color: #000; font-size: 11px; font-weight: 900; min-width: 20px; height: 20px; border-radius: 99px; display: flex; align-items: center; justify-content: center; padding: 0 5px; }
+    .badge.bump { animation: bump .3s ease; }
+    @keyframes bump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.35)} }
+    .logo-wrap { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+    .logo-arc { width: 64px; height: 18px; border-radius: 50% 50% 0 0; border-top: 4px solid #ff2a5f; box-shadow: inset 0 3px 0 #ff8a00, inset 0 6px 0 #ffd500, inset 0 9px 0 #00e676, inset 0 12px 0 #00b0ff; margin-bottom: -4px; }
+    .logo-text { font-family: Georgia, serif; font-style: italic; font-size: 24px; font-weight: 700; letter-spacing: .5px; color: #fff; text-shadow: 0 2px 10px rgba(255,255,255,.25); }
+
+    /* Hero */
+    .hero { text-align: center; padding: 24px 16px 20px; background: radial-gradient(circle at top, #1a1528 0%, #070709 70%); border-bottom: 1px solid #1e1e28; }
+    .hero h1 { font-size: 22px; line-height: 1.2; margin-bottom: 8px; }
+    .hero p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-rainbow { background: var(--rainbow); color: #000; padding: 12px 20px; border-radius: 99px; font-size: 14px; font-weight: 800; box-shadow: 0 4px 18px rgba(255,138,0,.28); }
+    .btn-promo-wrap { position: relative; display: inline-block; }
+    .btn-promo { background: #181822; color: #fff; padding: 12px 20px; border-radius: 99px; font-size: 14px; border: 2px solid #ffd500; box-shadow: 0 0 16px rgba(255,213,0,.25); }
+    .free-tag { position: absolute; top: -11px; right: -8px; background: #00e676; color: #000; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 99px; animation: floatTag 1.8s infinite ease-in-out; box-shadow: 0 2px 8px rgba(0,230,118,.5); white-space: nowrap; }
+    @keyframes floatTag { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-4px) rotate(2deg)} }
+
+    /* Promo Bar */
+    .promo-bar { position: sticky; top: 64px; z-index: 35; background: linear-gradient(90deg, #1b1530, #122620); border-bottom: 2px solid #00e676; padding: 10px 14px; display: none; align-items: center; justify-content: space-between; gap: 10px; }
+    .promo-bar.active { display: flex; }
+    .promo-prog { height: 6px; background: #2a2a38; border-radius: 99px; overflow: hidden; margin-top: 5px; }
+    .promo-prog-fill { height: 100%; background: var(--rainbow); width: 0%; transition: width .25s; }
+
+    /* Filters & Grid */
+    .controls { padding: 14px; display: flex; flex-direction: column; gap: 10px; max-width: 1100px; margin: 0 auto; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .cat-btn { background: #16161e; color: var(--muted); padding: 7px 14px; border-radius: 99px; font-size: 12px; white-space: nowrap; border: 1px solid #262632; }
+    .cat-btn.active { background: #fff; color: #000; border-color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 14px 20px; max-width: 1100px; margin: 0 auto; }
+    @media (min-width: 700px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+
+    .card { background: var(--card); border-radius: 16px; padding: 10px; border: 1.5px solid var(--card-border); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; transition: transform .2s, border-color .2s; }
+    .card:hover { border-color: #44445a; }
+    .card.locked { opacity: .42; filter: grayscale(.8); pointer-events: none; }
+    .card-img-box { width: 100%; aspect-ratio: 1/1; background: #fff; border-radius: 12px; overflow: hidden; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .card-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .tag-chip { position: absolute; top: 6px; left: 6px; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 6px; background: rgba(0,0,0,.78); color: #fff; }
+    .tag-chip.promo-ok { background: #00e676; color: #000; }
+    .tag-chip.no-stock { background: var(--danger); color: #fff; }
+    .card-title { font-size: 13px; font-weight: 700; line-height: 1.25; margin-bottom: 4px; }
+    .card-code { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .card-price { font-size: 16px; font-weight: 900; color: #ffd500; margin-bottom: 8px; }
+    .btn-add { width: 100%; padding: 9px; border-radius: 10px; background: var(--rainbow); color: #000; font-size: 13px; font-weight: 800; }
+    .promo-qty-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .promo-qty-row button { padding: 7px 0; border-radius: 8px; background: #232332; color: #fff; font-size: 12px; border: 1px solid #35354a; }
+
+    /* Modals & Drawer */
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.78); backdrop-filter: blur(4px); z-index: 60; display: none; align-items: flex-end; justify-content: center; }
+    .overlay.open { display: flex; }
+    @media (min-width: 640px) { .overlay { align-items: center; } }
+    .modal { background: #121218; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; border-radius: 22px 22px 0 0; border: 1px solid #2a2a38; padding: 18px; animation: slideUp .22s ease; }
+    @media (min-width: 640px) { .modal { border-radius: 20px; } }
+    @keyframes slideUp { from{transform:translateY(30px);opacity:0} to{transform:translateY(0);opacity:1} }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #242432; }
+    .close-x { background: #22222e; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; }
+
+    .drawer { position: fixed; top: 0; left: -290px; width: 280px; height: 100%; background: #101016; border-right: 1px solid #262634; z-index: 70; padding: 18px; transition: left .25s ease; display: flex; flex-direction: column; gap: 10px; }
+    .drawer.open { left: 0; }
+    .drawer-item { background: #181822; color: #fff; padding: 12px 14px; border-radius: 12px; text-align: left; font-size: 14px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #252534; }
+    .drawer-item.admin-only { border-color: #ffd500; background: #1e1b12; display: none; }
+
+    /* Helpers */
+    .wa-float { position: fixed; bottom: 18px; right: 16px; z-index: 45; background: var(--wa); color: #000; padding: 12px 16px; border-radius: 99px; font-size: 13px; font-weight: 800; box-shadow: 0 6px 20px rgba(37,211,102,.4); display: flex; align-items: center; gap: 6px; }
+    .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px); background: #fff; color: #000; padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 800; opacity: 0; pointer-events: none; transition: all .25s; z-index: 90; white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .btn-full { width: 100%; padding: 13px; border-radius: 12px; font-size: 14px; margin-top: 8px; }
+    .btn-wa { background: var(--wa); color: #000; }
+    .btn-sec { background: #22222e; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .pill-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+    .pill-tabs button { flex: 1; padding: 9px; border-radius: 10px; background: #1c1c26; color: var(--muted); font-size: 12px; }
+    .pill-tabs button.active { background: #ffd500; color: #000; }
+    .ship-opt { border: 2px solid #2a2a38; border-radius: 14px; padding: 12px; margin-bottom: 10px; cursor: pointer; background: #16161f; }
+    .ship-opt.selected { border-color: #00e676; background: #12221a; }
+    .ship-opt.disabled { opacity: .45; pointer-events: none; }
+    footer { text-align: center; padding: 28px 16px 20px; color: #52525b; font-size: 12px; border-top: 1px solid #181820; margin-top: 20px; }
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Header -->
+  <header>
+    <button class="icon-btn" onclick="toggleDrawer(true)">☰</button>
+    <div class="logo-wrap">
+      <div class="logo-arc"></div>
+      <div class="logo-text">Milangel</div>
+    </div>
+    <button class="icon-btn" onclick="openCart()">
+      🛒 <span class="badge" id="cartBadge">0</span>
+    </button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>¡Venta Mayorista de Medias a Todo el País!</h1>
+    <p>Envíos por Correo Argentino y Vía Cargo · Packs cerrados y Promos por pares</p>
+    <div class="hero-actions">
+      <button class="btn-rainbow" onclick="scrollToCatalog()">Ver Catálogo</button>
+      <div class="btn-promo-wrap">
+        <span class="free-tag">🚚 ENVÍO GRATIS</span>
+        <button class="btn-promo" onclick="openPromosModal()">✨ Ver Promos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra fija Modo Promo -->
+  <div class="promo-bar" id="promoBar">
+    <div style="flex:1">
+      <div style="font-size:12px;font-weight:800;color:#00e676" id="promoBarTitle">Promo activa</div>
+      <div style="font-size:11px;color:#d4d4d8" id="promoBarCount">0 / 0 pares elegidos</div>
+      <div class="promo-prog"><div class="promo-prog-fill" id="promoProgFill"></div></div>
+    </div>
+    <button class="btn-rainbow" style="padding:8px 12px;font-size:12px" id="btnFinishPromo" onclick="finishPromo()">Confirmar</button>
+    <button class="btn-sec" style="padding:8px 10px;font-size:12px" onclick="cancelPromo()">✕</button>
+  </div>
+
+  <!-- Buscador y Categorías -->
+  <section class="controls" id="catalogSection">
+    <input type="text" id="searchInput" placeholder="🔍 Buscar modelo o código..." oninput="renderCatalog()" />
+    <div class="cats" id="catList"></div>
+  </section>
+
+  <!-- Grilla de productos -->
+  <main class="grid" id="productGrid"></main>
+
+  <!-- Footer con acceso oculto (3 toques) -->
+  <footer>
+    <p id="secretAdminTrigger" style="user-select:none">© 2026 MILANGEL · Todos los derechos reservados</p>
+  </footer>
+
+  <!-- Botón flotante WhatsApp -->
+  <button class="wa-float" onclick="openWaSelector('direct')">💬 Hacé tu pedido</button>
+  <div class="toast" id="toast"></div>
+
+  <!-- Menú Lateral (3 rayitas) -->
+  <div class="overlay" id="drawerBg" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong style="font-size:16px">Menú MILANGEL</strong>
+      <button class="close-x" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <div id="drawerUserBox" style="font-size:12px;color:var(--muted);padding:8px 10px;background:#16161f;border-radius:10px"></div>
+    <button class="drawer-item" onclick="toggleDrawer(false);openProfileModal()">👤 Editar mi perfil</button>
+    <button class="drawer-item" onclick="toggleDrawer(false);openPromosModal()">✨ Promos (Envío Gratis)</button>
+    <button class="drawer-item admin-only" id="btnLiveOrders" onclick="toggleDrawer(false);openLiveOrders()">
+      <span>⚡ Pedidos en vivo</span>
+      <span class="badge" style="position:static" id="liveBadge">0</span>
+    </button>
+    <button class="drawer-item admin-only" id="btnAdminPanel" onclick="toggleDrawer(false);openAdminPanel()">⚙️ Panel Administrador</button>
+    <button class="drawer-item admin-only" id="btnAdminLogout" style="border-color:var(--danger);color:#fca5a5" onclick="logoutAdmin()">🚪 Cerrar Modo Admin</button>
+  </aside>
+
+  <!-- Modal 1: Mini Perfil -->
+  <div class="overlay" id="profileModal">
+    <div class="modal">
+      <div class="modal-head"><h3>👋 ¡Bienvenido a MILANGEL!</h3></div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Completá estos datos rápidos para agilizar tu pedido mayorista.</p>
+      <div class="field"><label>Nombre y Apellido (de quien abona)</label><input id="profName" placeholder="Ej: Juan Pérez" /></div>
+      <div class="field"><label>Provincia</label><input id="profProv" placeholder="Ej: Córdoba" /></div>
+      <button class="btn-full btn-rainbow" onclick="saveProfile()">Entrar a la tienda</button>
+    </div>
+  </div>
+
+  <!-- Modal 2: Promos -->
+  <div class="overlay" id="promosModal" onclick="if(event.target===this)closeModal('promosModal')">
+    <div class="modal">
+      <div class="modal-head"><h3>✨ Promos por Pares</h3><button class="close-x" onclick="closeModal('promosModal')">✕</button></div>
+      <div style="background:#12241b;border:1px solid #00e676;padding:10px;border-radius:12px;font-size:12px;color:#bbf7d0;margin-bottom:12px">
+        🚚 <strong>ENVÍO GRATIS exclusivo por Correo Argentino.</strong><br>Las promos no aplican para envíos por Vía Cargo.
+      </div>
+      <div id="promosList"></div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Carrito -->
+  <div class="overlay" id="cartModal" onclick="if(event.target===this)closeModal('cartModal')">
+    <div class="modal">
+      <div class="modal-head"><h3>🛒 Tu Pedido</h3><button class="close-x" onclick="closeModal('cartModal')">✕</button></div>
+      <div id="cartItems"></div>
+      <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:900;margin:14px 0;padding-top:10px;border-top:1px solid #262634">
+        <span>Total:</span><span id="cartTotal" style="color:#ffd500">$0</span>
+      </div>
+      <button class="btn-full btn-rainbow" id="btnCheckout" onclick="openCheckout()">Aceptar y continuar</button>
+    </div>
+  </div>
+
+  <!-- Modal 4: Envío y Pago -->
+  <div class="overlay" id="checkoutModal" onclick="if(event.target===this)closeModal('checkoutModal')">
+    <div class="modal">
+      <div class="modal-head"><h3 id="checkoutTitle">🚚 Elegí tu envío</h3><button class="close-x" onclick="closeModal('checkoutModal')">✕</button></div>
+      <div id="stepShipping">
+        <div class="ship-opt selected" id="optCorreo" onclick="selectShipping('correo')">
+          <strong>📮 Correo Argentino</strong> <span id="correoBadge" style="font-size:11px;color:#00e676;font-weight:800"></span>
+          <div style="font-size:12px;color:var(--muted)">Retiro en sucursal de Correo Argentino</div>
+        </div>
+        <div class="ship-opt" id="optViaCargo" onclick="selectShipping('viacargo')">
+          <strong>🚛 Vía Cargo</strong>
+          <div style="font-size:12px;color:var(--muted)" id="viaCargoSub">Envío a pagar en destino al retirar</div>
+        </div>
+        <div id="shipFormFields" style="margin-top:12px">
+          <div class="field" id="fSucursalWrap"><label>🌈 Sucursal</label><input id="fSucursal" placeholder="Nombre de la sucursal" /></div>
+          <div class="field"><label>Nombre y Apellido</label><input id="fNombre" /></div>
+          <div class="field"><label>DNI</label><input id="fDni" type="number" /></div>
+          <div class="field"><label>Teléfono</label><input id="fTel" type="tel" /></div>
+          <div class="field"><label>Mail</label><input id="fMail" type="email" /></div>
+          <div class="field"><label>Provincia</label><input id="fProv" /></div>
+          <div class="field"><label>Localidad</label><input id="fLoc" /></div>
+          <div class="field"><label>Código Postal</label><input id="fCp" /></div>
+          <div class="field"><label id="fDirLabel">🌈 Nombre o Dirección de la Sucursal</label><input id="fDir" /></div>
+        </div>
+        <button class="btn-full btn-rainbow" onclick="confirmOrderAndReserve()">Continuar al pago</button>
+      </div>
+      <div id="stepPayment" style="display:none;text-align:center">
+        <div style="font-size:38px;margin-bottom:6px">🎉</div>
+        <h4 style="margin-bottom:6px">¡Stock reservado!</h4>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Tenés <strong id="payTimerText">2 horas</strong> para abonar y enviar el comprobante por WhatsApp.</p>
+        <div style="background:#181822;border:1px solid #2e2e3e;border-radius:14px;padding:14px;margin-bottom:14px">
+          <div style="font-size:12px;color:var(--muted)">Total a transferir</div>
+          <div style="font-size:24px;font-weight:900;color:#ffd500;margin:4px 0" id="payTotal">$0</div>
+          <div style="font-size:12px;color:#d4d4d8;margin-top:8px">Titular: <strong id="payHolder">-</strong></div>
+          <div style="font-size:14px;font-weight:800;margin:6px 0;color:#00e676" id="payAlias">-</div>
+          <button class="btn-sec" style="padding:8px 14px;border-radius:8px;font-size:12px" onclick="copyAlias()">📋 Copiar Alias</button>
+        </div>
+        <button class="btn-full btn-wa" onclick="openWaSelector('order')">💬 Enviar pedido a WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Selector de WhatsApp -->
+  <div class="overlay" id="waModal" onclick="if(event.target===this)closeModal('waModal')">
+    <div class="modal">
+      <div class="modal-head"><h3>💬 Elegí un WhatsApp</h3><button class="close-x" onclick="closeModal('waModal')">✕</button></div>
+      <div id="waList"></div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Login Admin -->
+  <div class="overlay" id="adminLoginModal" onclick="if(event.target===this)closeModal('adminLoginModal')">
+    <div class="modal">
+      <div class="modal-head"><h3>🔐 Acceso Administrador</h3><button class="close-x" onclick="closeModal('adminLoginModal')">✕</button></div>
+      <div class="field"><label>Contraseña</label><input type="password" id="adminPassInput" placeholder="Ingresá la contraseña" /></div>
+      <button class="btn-full btn-rainbow" onclick="checkAdminPass()">Ingresar</button>
+    </div>
+  </div>
+
+  <!-- Modal 7: Pedidos en Vivo -->
+  <div class="overlay" id="liveOrdersModal" onclick="if(event.target===this)closeModal('liveOrdersModal')">
+    <div class="modal">
+      <div class="modal-head"><h3>⚡ Pedidos en Vivo</h3><button class="close-x" onclick="closeModal('liveOrdersModal')">✕</button></div>
+      <div id="liveOrdersList"></div>
+    </div>
+  </div>
+
+  <!-- Modal 8: Panel Admin -->
+  <div class="overlay" id="adminPanelModal" onclick="if(event.target===this)closeModal('adminPanelModal')">
+    <div class="modal">
+      <div class="modal-head"><h3>⚙️ Panel MILANGEL</h3><button class="close-x" onclick="closeModal('adminPanelModal')">✕</button></div>
+      <div class="pill-tabs">
+        <button class="active" onclick="switchAdminTab('prod', this)">Catálogo</button>
+        <button onclick="switchAdminTab('promo', this)">Promos</button>
+        <button onclick="switchAdminTab('cfg', this)">Ajustes / WA</button>
+      </div>
+      <div id="adminTabContent"></div>
+    </div>
+            </div>
+              <script>
+    // ======= 1. CONFIGURACIÓN DE FIREBASE =======
+    // Reemplazá estos datos con los de tu proyecto en Firebase Console
+    const firebaseConfig = {
+      apiKey: "TU_API_KEY",
+      authDomain: "TU_PROYECTO.firebaseapp.com",
+      projectId: "TU_PROYECTO",
+      storageBucket: "TU_PROYECTO.appspot.com",
+      messagingSenderId: "TU_SENDER_ID",
+      appId: "TU_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // ======= 2. SONIDOS SUAVES Y CONFETI =======
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null;
+    function beep(freq, dur, type = 'sine', vol = 0.08) {
+      try {
+        if (!actx) actx = new AudioCtx();
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+        o.connect(g); g.connect(actx.destination);
+        o.start(); o.stop(actx.currentTime + dur);
+      } catch (e) {}
+    }
+    const playPop = () => beep(520, 0.08, 'triangle', 0.07);
+    const playChime = () => { beep(660, 0.12); setTimeout(() => beep(880, 0.18), 90); };
+    const playWin = () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.18, 'triangle', 0.09), i * 85)); };
+
+    function launchConfetti() {
+      const c = document.getElementById('confettiCanvas'), ctx = c.getContext('2d');
+      c.width = innerWidth; c.height = innerHeight;
+      const cols = ['#ff2a5f','#ff8a00','#ffd500','#00e676','#00b0ff','#7c4dff'];
+      const pts = Array.from({length: 65}, () => ({
+        x: Math.random() * c.width, y: -10, r: 4 + Math.random() * 5,
+        vx: (Math.random() - 0.5) * 4, vy: 3 + Math.random() * 4,
+        col: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6
+      }));
+      let frames = 0;
+      (function loop() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        pts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.a += 0.1;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+          ctx.fillStyle = p.col; ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r * 1.4);
+          ctx.restore();
+        });
+        if (++frames < 95) requestAnimationFrame(loop);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      })();
+    }
+
+    // ======= 3. ESTADO GLOBAL =======
+    let products = [];
+    let promos = [];
+    let liveOrders = [];
+    let config = {
+      adminPass: 'milangel2026',
+      alias: 'milangel.medias.mp',
+      holder: 'MILANGEL MAYORISTA',
+      reserveMins: 120,
+      whatsapps: [{ name: 'Ventas 1', phone: '5491100000000' }]
+    };
+    let cart = JSON.parse(localStorage.getItem('ml_cart') || '[]');
+    let profile = JSON.parse(localStorage.getItem('ml_profile') || 'null');
+    let isAdmin = localStorage.getItem('ml_admin') === '1';
+    let currentCat = 'Todas';
+    let activePromo = null; // { promo, picks: { prodId: qty } }
+    let selectedShip = 'correo';
+    let lastOrderWaText = '';
+    let waMode = 'direct';
+
+    const fmt = n => '$' + Number(n || 0).toLocaleString('es-AR');
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // ======= 4. SINCRONIZACIÓN CON FIRESTORE =======
+    function initFirestore() {
+      // Configuración general
+      db.collection('milangel_cfg').doc('main').onSnapshot(doc => {
+        if (doc.exists) config = { ...config, ...doc.data() };
+        else db.collection('milangel_cfg').doc('main').set(config);
+      });
+
+      // Catálogo de productos
+      db.collection('milangel_products').onSnapshot(snap => {
+        products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderCats(); renderCatalog();
+      });
+
+      // Promos
+      db.collection('milangel_promos').onSnapshot(snap => {
+        promos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (document.getElementById('promosModal').classList.contains('open')) renderPromosModal();
+      });
+
+      // Pedidos en vivo + limpieza automática de reservas vencidas
+      db.collection('milangel_orders').where('status', '==', 'pending').onSnapshot(snap => {
+        const now = Date.now();
+        liveOrders = [];
+        snap.docs.forEach(d => {
+          const o = { id: d.id, ...d.data() };
+          if (o.expiresAt && now > o.expiresAt) {
+            releaseOrderStock(o, 'expired');
+          } else {
+            liveOrders.push(o);
+          }
+        });
+        liveOrders.sort((a, b) => b.createdAt - a.createdAt);
+        document.getElementById('liveBadge').textContent = liveOrders.length;
+        if (document.getElementById('liveOrdersModal').classList.contains('open')) renderLiveOrders();
+      });
+    }
+
+    async function releaseOrderStock(order, newStatus) {
+      const batch = db.batch();
+      batch.update(db.collection('milangel_orders').doc(order.id), { status: newStatus });
+      (order.stockUsed || []).forEach(u => {
+        const p = products.find(x => x.id === u.id);
+        if (p) {
+          batch.update(db.collection('milangel_products').doc(u.id), {
+            stock: firebase.firestore.FieldValue.increment(u.qty)
+          });
+        }
+      });
+      await batch.commit();
+    }
+            // ======= 5. UI, PERFIL Y CATÁLOGO =======
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function toggleDrawer(open) {
+      document.getElementById('drawer').classList.toggle('open', open);
+      document.getElementById('drawerBg').classList.toggle('open', open);
+    }
+    function scrollToCatalog() {
+      document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openProfileModal() {
+      document.getElementById('profName').value = profile?.name || '';
+      document.getElementById('profProv').value = profile?.prov || '';
+      openModal('profileModal');
+    }
+    function saveProfile() {
+      const name = document.getElementById('profName').value.trim();
+      const prov = document.getElementById('profProv').value.trim();
+      if (!name || !prov) return showToast('Completá nombre y provincia');
+      profile = { name, prov };
+      localStorage.setItem('ml_profile', JSON.stringify(profile));
+      updateDrawerUser();
+      closeModal('profileModal');
+      playPop();
+      showToast('¡Hola ' + name + '!');
+    }
+    function updateDrawerUser() {
+      const box = document.getElementById('drawerUserBox');
+      box.innerHTML = profile
+        ? `<strong>${profile.name}</strong><br>${profile.prov}`
+        : 'Sin perfil cargado';
+    }
+
+    function renderCats() {
+      const cats = ['Todas', ...new Set(products.map(p => p.cat || 'General'))];
+      document.getElementById('catList').innerHTML = cats.map(c =>
+        `<button class="cat-btn ${c === currentCat ? 'active' : ''}" onclick="currentCat='${c}';renderCats();renderCatalog()">${c}</button>`
+      ).join('');
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const list = products.filter(p =>
+        (currentCat === 'Todas' || p.cat === currentCat) &&
+        ((p.name || '').toLowerCase().includes(q) || (p.code || '').toLowerCase().includes(q))
+      );
+      const grid = document.getElementById('productGrid');
+      if (!list.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px">No hay productos cargados todavía.</p>';
+        return;
+      }
+      grid.innerHTML = list.map(p => {
+        const out = Number(p.stock) <= 0;
+        const locked = (activePromo && !p.promoOk) || out;
+        const picked = activePromo ? (activePromo.picks[p.id] || 0) : 0;
+        const chip = out
+          ? `<span class="tag-chip no-stock">SIN STOCK</span>`
+          : (p.promoOk ? `<span class="tag-chip promo-ok">Apto Promo</span>` : `<span class="tag-chip">Pack Cerrado</span>`);
+        const controls = activePromo
+          ? (p.promoOk && !out
+              ? `<div class="promo-qty-row">
+                   <button onclick="addPromoPick('${p.id}',1)">+1</button>
+                   <button onclick="addPromoPick('${p.id}',5)">+5</button>
+                   <button onclick="addPromoPick('${p.id}',-1)">-1 (${picked})</button>
+                 </div>`
+              : `<button class="btn-sec" style="width:100%;padding:8px;border-radius:10px;font-size:11px" disabled>No apto promo</button>`)
+          : `<button class="btn-add" onclick="addToCart('${p.id}')" ${out ? 'disabled' : ''}>${out ? 'Agotado' : '+ Agregar'}</button>`;
+
+        return `
+          <div class="card ${locked ? 'locked' : ''}">
+            <div>
+              <div class="card-img-box">
+                ${chip}
+                <img src="${p.img || 'https://placehold.co/300x300/181822/ffffff?text=MILANGEL'}" alt="${p.name}" />
+              </div>
+              <div class="card-title">${p.name}</div>
+              <div class="card-code">Cód: ${p.code || '-'} · Stock: ${p.stock}</div>
+              <div class="card-price">${fmt(p.price)}</div>
+            </div>
+            ${controls}
+          </div>`;
+      }).join('');
+    }
+
+    // ======= 6. MODO PROMO =======
+    function openPromosModal() { renderPromosModal(); openModal('promosModal'); }
+    function renderPromosModal() {
+      const box = document.getElementById('promosList');
+      if (!promos.length) {
+        box.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;padding:16px">No hay promos activas en este momento.</p>';
+        return;
+      }
+      box.innerHTML = promos.map(pr => `
+        <div class="ship-opt" style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong>${pr.title}</strong>
+            <div style="font-size:12px;color:var(--muted)">Elegís ${pr.maxPairs} pares · Envío gratis Correo Arg.</div>
+            <div style="font-size:16px;font-weight:900;color:#ffd500;margin-top:2px">${fmt(pr.price)}</div>
+          </div>
+          <button class="btn-rainbow" style="padding:9px 14px;font-size:12px" onclick="startPromo('${pr.id}')">Elegir</button>
+        </div>
+      `).join('');
+    }
+
+    function startPromo(id) {
+      const pr = promos.find(x => x.id === id);
+      if (!pr) return;
+      activePromo = { promo: pr, picks: {} };
+      closeModal('promosModal');
+      document.getElementById('promoBar').classList.add('active');
+      updatePromoBar(); renderCatalog(); scrollToCatalog();
+      playPop();
+    }
+
+    function addPromoPick(prodId, delta) {
+      if (!activePromo) return;
+      const p = products.find(x => x.id === prodId);
+      const total = Object.values(activePromo.picks).reduce((a, b) => a + b, 0);
+      const cur = activePromo.picks[prodId] || 0;
+      const max = Number(activePromo.promo.maxPairs);
+      let next = cur + delta;
+      if (next < 0) next = 0;
+      if (delta > 0 && total + delta > max) next = cur + (max - total);
+      if (next > Number(p.stock)) { showToast('Sin más stock de este modelo'); return; }
+      if (next === 0) delete activePromo.picks[prodId];
+      else activePromo.picks[prodId] = next;
+      playPop(); updatePromoBar(); renderCatalog();
+      const newTotal = Object.values(activePromo.picks).reduce((a, b) => a + b, 0);
+      if (newTotal === max) { playChime(); showToast('¡Promo completa! Tocá Confirmar'); }
+    }
+
+    function updatePromoBar() {
+      const total = Object.values(activePromo.picks).reduce((a, b) => a + b, 0);
+      const max = Number(activePromo.promo.maxPairs);
+      document.getElementById('promoBarTitle').textContent = activePromo.promo.title;
+      document.getElementById('promoBarCount').textContent = `${total} / ${max} pares elegidos`;
+      document.getElementById('promoProgFill').style.width = Math.min(100, (total / max) * 100) + '%';
+    }
+
+    function finishPromo() {
+      const total = Object.values(activePromo.picks).reduce((a, b) => a + b, 0);
+      const max = Number(activePromo.promo.maxPairs);
+      if (total !== max) return showToast(`Te faltan ${max - total} pares`);
+      const detail = Object.entries(activePromo.picks).map(([pid, qty]) => {
+        const p = products.find(x => x.id === pid);
+        return { id: pid, code: p.code || p.name, qty };
+      });
+      cart.push({
+        isPromo: true, id: 'promo_' + Date.now(),
+        name: activePromo.promo.title, price: Number(activePromo.promo.price),
+        qty: 1, detail
+      });
+      saveCart(); cancelPromo(); playChime(); showToast('¡Promo agregada al carrito!');
+    }
+
+    function cancelPromo() {
+      activePromo = null;
+      document.getElementById('promoBar').classList.remove('active');
+      renderCatalog();
+    }
+
+    // ======= 7. CARRITO, ENVÍO Y WHATSAPP =======
+    function addToCart(prodId) {
+      const p = products.find(x => x.id === prodId);
+      if (!p || p.stock <= 0) return;
+      const ex = cart.find(x => !x.isPromo && x.id === prodId);
+      if (ex) {
+        if (ex.qty + 1 > p.stock) return showToast('Alcanzaste el stock disponible');
+        ex.qty++;
+      } else {
+        cart.push({ isPromo: false, id: p.id, name: p.name, code: p.code || p.name, price: Number(p.price), qty: 1 });
+      }
+      saveCart(); playPop();
+      const b = document.getElementById('cartBadge');
+      b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+      showToast('Agregado al pedido');
+    }
+
+    function saveCart() {
+      localStorage.setItem('ml_cart', JSON.stringify(cart));
+      updateCartBadge();
+    }
+    function updateCartBadge() {
+      const count = cart.reduce((a, b) => a + b.qty, 0);
+      document.getElementById('cartBadge').textContent = count;
+    }
+
+    function openCart() { renderCart(); openModal('cartModal'); }
+    function renderCart() {
+      const box = document.getElementById('cartItems');
+      if (!cart.length) {
+        box.innerHTML = '<p style="text-align:center;color:var(--muted);padding:20px">Tu carrito está vacío.</p>';
+        document.getElementById('cartTotal').textContent = '$0';
+        document.getElementById('btnCheckout').style.display = 'none';
+        return;
+      }
+      document.getElementById('btnCheckout').style.display = 'block';
+      let tot = 0;
+      box.innerHTML = cart.map((item, idx) => {
+        tot += item.price * item.qty;
+        const sub = item.isPromo
+          ? `<div style="font-size:11px;color:#00e676">${item.detail.map(d => `x${d.qty} ${d.code}`).join(', ')}</div>`
+          : `<div style="font-size:11px;color:var(--muted)">Cód: ${item.code}</div>`;
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #22222e;gap:8px">
+            <div style="flex:1">
+              <strong style="font-size:13px">${item.name}</strong>${sub}
+              <div style="font-size:13px;color:#ffd500;font-weight:800">${fmt(item.price * item.qty)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              ${item.isPromo ? '' : `<button class="btn-sec" style="width:28px;height:28px;border-radius:8px" onclick="changeCartQty(${idx},-1)">-</button><span>${item.qty}</span><button class="btn-sec" style="width:28px;height:28px;border-radius:8px" onclick="changeCartQty(${idx},1)">+</button>`}
+              <button class="btn-danger" style="width:28px;height:28px;border-radius:8px;font-size:12px" onclick="cart.splice(${idx},1);saveCart();renderCart()">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+      document.getElementById('cartTotal').textContent = fmt(tot);
+    }
+
+    function changeCartQty(idx, d) {
+      const it = cart[idx];
+      const p = products.find(x => x.id === it.id);
+      if (d > 0 && p && it.qty + 1 > p.stock) return showToast('Sin más stock');
+      it.qty += d;
+      if (it.qty <= 0) cart.splice(idx, 1);
+      saveCart(); renderCart();
+    }
+
+    function openCheckout() {
+      closeModal('cartModal');
+      document.getElementById('stepShipping').style.display = 'block';
+      document.getElementById('stepPayment').style.display = 'none';
+      document.getElementById('checkoutTitle').textContent = '🚚 Elegí tu envío';
+      document.getElementById('fNombre').value = profile?.name || '';
+      document.getElementById('fProv').value = profile?.prov || '';
+      const hasPromo = cart.some(i => i.isPromo);
+      document.getElementById('correoBadge').textContent = hasPromo ? '· ENVÍO GRATIS' : '';
+      const vc = document.getElementById('optViaCargo');
+      vc.classList.toggle('disabled', hasPromo);
+      document.getElementById('viaCargoSub').textContent = hasPromo
+        ? 'No disponible: las promos son solo por Correo Argentino'
+        : 'Envío a pagar en destino al retirar';
+      selectShipping('correo');
+      openModal('checkoutModal');
+    }
+
+    function selectShipping(type) {
+      selectedShip = type;
+      document.getElementById('optCorreo').classList.toggle('selected', type === 'correo');
+      document.getElementById('optViaCargo').classList.toggle('selected', type === 'viacargo');
+      document.getElementById('fSucursalWrap').style.display = type === 'correo' ? 'block' : 'none';
+      document.getElementById('fDirLabel').textContent = type === 'correo'
+        ? '🌈 Nombre o Dirección de la Sucursal'
+        : 'Dirección completa de la sucursal donde retiran';
+    }
+
+    async function confirmOrderAndReserve() {
+      const s = {
+        sucursal: document.getElementById('fSucursal').value.trim(),
+        nombre: document.getElementById('fNombre').value.trim(),
+        dni: document.getElementById('fDni').value.trim(),
+        tel: document.getElementById('fTel').value.trim(),
+        mail: document.getElementById('fMail').value.trim(),
+        prov: document.getElementById('fProv').value.trim(),
+        loc: document.getElementById('fLoc').value.trim(),
+        cp: document.getElementById('fCp').value.trim(),
+        dir: document.getElementById('fDir').value.trim()
+      };
+      if (!s.nombre || !s.dni || !s.tel || !s.prov || !s.loc || !s.dir) return showToast('Completá los datos obligatorios');
+
+      const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
+      const stockMap = {};
+      const lines = [];
+      cart.forEach(it => {
+        if (it.isPromo) {
+          lines.push(`✨ *${it.name}* (${fmt(it.price)}):`);
+          it.detail.forEach(d => {
+            lines.push(`   • x${d.qty} ${d.code}`);
+            stockMap[d.id] = (stockMap[d.id] || 0) + d.qty;
+          });
+        } else {
+          lines.push(`• x${it.qty} ${it.code} (${fmt(it.price * it.qty)})`);
+          stockMap[it.id] = (stockMap[it.id] || 0) + it.qty;
+        }
+      });
+
+      const stockUsed = Object.entries(stockMap).map(([id, qty]) => ({ id, qty }));
+      const mins = Number(config.reserveMins || 120);
+      const now = Date.now();
+      const orderData = {
+        customer: s.nombre, prov: s.prov, shipType: selectedShip, shipData: s,
+        lines, stockUsed, total, status: 'pending',
+        createdAt: now, expiresAt: now + mins * 60000
+      };
+
+      const batch = db.batch();
+      const ref = db.collection('milangel_orders').doc();
+      batch.set(ref, orderData);
+      stockUsed.forEach(u => {
+        batch.update(db.collection('milangel_products').doc(u.id), {
+          stock: firebase.firestore.FieldValue.increment(-u.qty)
+        });
+      });
+      await batch.commit();
+
+      const shipBlock = selectedShip === 'correo'
+        ? `📌 *DATOS DE ENVIO CORREO ARGENTINO*\n🌈 SUCURSAL: ${s.sucursal}\n🌈 NOMBRE Y APELLIDO: ${s.nombre}\n🌈 DNI: ${s.dni}\n🌈 TELEFONO: ${s.tel}\n🌈 MAIL: ${s.mail}\n🌈 PROVINCIA: ${s.prov}\n🌈 LOCALIDAD: ${s.loc}\n🌈 CODIGO POSTAL: ${s.cp}\n🌈 *NOMBRE O DIRECCIÓN DE LA SUCURSAL*: ${s.dir}`
+        : `DATOS DE ENVIO POR\n_VIA CARGO_\n\nNOMBRE Y APELLIDO:\n- ${s.nombre}\nDNI:\n- ${s.dni}\nTELEFONO:\n- ${s.tel}\nMAIL:\n- ${s.mail}\nPROVINCIA:\n- ${s.prov}\nLOCALIDAD:\n- ${s.loc}\nDIRECCION COMPLETA DE LA SUCURSAL DONDE RETIRAN:\n- ${s.dir}\nCOD. POSTAL:\n- ${s.cp}`;
+
+      lastOrderWaText = `🌈 *NUEVO PEDIDO - MILANGEL*\n👤 *Abona:* ${profile?.name || s.nombre} (${s.prov})\n\n📦 *DETALLE:*\n${lines.join('\n')}\n\n💰 *TOTAL:* ${fmt(total)}\n\n${shipBlock}`;
+
+      cart = []; saveCart();
+      document.getElementById('stepShipping').style.display = 'none';
+      document.getElementById('stepPayment').style.display = 'block';
+      document.getElementById('checkoutTitle').textContent = '💳 Datos de Transferencia';
+      document.getElementById('payTotal').textContent = fmt(total);
+      document.getElementById('payHolder').textContent = config.holder;
+      document.getElementById('payAlias').textContent = config.alias;
+      document.getElementById('payTimerText').textContent = mins >= 60 ? `${(mins/60).toFixed(0)} horas` : `${mins} minutos`;
+      playWin(); launchConfetti();
+    }
+
+    function copyAlias() {
+      navigator.clipboard.writeText(config.alias);
+      playPop(); showToast('¡Alias copiado!');
+    }
+
+    function openWaSelector(mode) {
+      waMode = mode;
+      const list = config.whatsapps || [];
+      document.getElementById('waList').innerHTML = list.map(w => `
+        <button class="btn-full btn-wa" style="margin-bottom:8px" onclick="sendToWa('${w.phone}')">
+          💬 ${w.name} (${w.phone})
+        </button>
+      `).join('');
+      openModal('waModal');
+    }
+
+    function sendToWa(phone) {
+      const clean = phone.replace(/\D/g, '');
+      const txt = waMode === 'order'
+        ? lastOrderWaText
+        : `¡Hola MILANGEL! Soy ${profile?.name || 'un cliente'} de ${profile?.prov || 'Argentina'}, quiero hacer una consulta mayorista.`;
+      window.open(`https://wa.me/${clean}?text=${encodeURIComponent(txt)}`, '_blank');
+      closeModal('waModal');
+                }
+                    // ======= 8. MODO ADMIN Y PEDIDOS EN VIVO =======
+    let tapCount = 0, tapTimer = null;
+    document.getElementById('secretAdminTrigger').addEventListener('click', () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => tapCount = 0, 700);
+      if (tapCount === 3) {
+        tapCount = 0;
+        if (isAdmin) openAdminPanel();
+        else {
+          document.getElementById('adminPassInput').value = '';
+          openModal('adminLoginModal');
+        }
+      }
+    });
+
+    function checkAdminPass() {
+      const val = document.getElementById('adminPassInput').value;
+      if (val === config.adminPass) {
+        isAdmin = true;
+        localStorage.setItem('ml_admin', '1');
+        applyAdminUI();
+        closeModal('adminLoginModal');
+        playChime();
+        showToast('Modo Admin activado en este celular');
+        openAdminPanel();
+      } else {
+        showToast('Contraseña incorrecta');
+      }
+    }
+
+    function applyAdminUI() {
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.style.display = isAdmin ? 'flex' : 'none';
+      });
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      localStorage.removeItem('ml_admin');
+      applyAdminUI();
+      toggleDrawer(false);
+      showToast('Modo Admin cerrado');
+    }
+
+    function openLiveOrders() { renderLiveOrders(); openModal('liveOrdersModal'); }
+    function renderLiveOrders() {
+      const box = document.getElementById('liveOrdersList');
+      if (!liveOrders.length) {
+        box.innerHTML = '<p style="text-align:center;color:var(--muted);padding:20px">No hay pedidos pendientes.</p>';
+        return;
+      }
+      const now = Date.now();
+      box.innerHTML = liveOrders.map(o => {
+        const left = Math.max(0, o.expiresAt - now);
+        const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
+        const timer = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        return `
+          <div style="background:#181822;border:1px solid #2e2e3e;border-radius:14px;padding:12px;margin-bottom:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <strong>${o.customer} (${o.prov})</strong>
+              <span style="background:#2a1b1b;color:#fca5a5;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:800">⏱ ${timer}</span>
+            </div>
+            <div style="font-size:12px;color:#d4d4d8;white-space:pre-line;margin-bottom:6px">${(o.lines || []).join('\n')}</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Envío: <strong>${o.shipType === 'correo' ? 'Correo Argentino' : 'Vía Cargo'}</strong> · Total: <strong style="color:#ffd500">${fmt(o.total)}</strong></div>
+            <div style="display:flex;gap:8px">
+              <button class="btn-wa" style="flex:1;padding:9px;border-radius:10px;font-size:12px" onclick="approveOrder('${o.id}')">✓ Aprobar</button>
+              <button class="btn-danger" style="flex:1;padding:9px;border-radius:10px;font-size:12px" onclick="rejectOrder('${o.id}')">✕ Rechazar</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function approveOrder(id) {
+      await db.collection('milangel_orders').doc(id).update({ status: 'approved' });
+      playChime(); showToast('Pedido aprobado');
+    }
+    async function rejectOrder(id) {
+      const o = liveOrders.find(x => x.id === id);
+      if (o) await releaseOrderStock(o, 'rejected');
+      showToast('Pedido rechazado y stock devuelto');
+    }
+
+    setInterval(() => {
+      if (document.getElementById('liveOrdersModal').classList.contains('open')) renderLiveOrders();
+    }, 1000);
+
+    // ======= 9. PANEL ADMINISTRADOR (CATÁLOGO / PROMOS / AJUSTES) =======
+    let currentAdminTab = 'prod', pendingImgBase64 = '';
+
+    function openAdminPanel() {
+      openModal('adminPanelModal');
+      renderAdminTab();
+    }
+    function switchAdminTab(tab, btn) {
+      currentAdminTab = tab;
+      document.querySelectorAll('.pill-tabs button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAdminTab();
+    }
+
+    function compressImg(file) {
+      return new Promise(res => {
+        const rd = new FileReader();
+        rd.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas'), max = 420;
+            const scale = Math.min(1, max / Math.max(img.width, img.height));
+            c.width = img.width * scale; c.height = img.height * scale;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            res(c.toDataURL('image/jpeg', 0.68));
+          };
+          img.src = e.target.result;
+        };
+        rd.readAsDataURL(file);
+      });
+    }
+
+    function renderAdminTab() {
+      const box = document.getElementById('adminTabContent');
+      if (currentAdminTab === 'prod') {
+        box.innerHTML = `
+          <div style="background:#181822;padding:12px;border-radius:14px;margin-bottom:14px">
+            <strong style="font-size:13px;display:block;margin-bottom:8px">➕ Agregar producto</strong>
+            <div class="field"><input id="npName" placeholder="Nombre (Ej: Medias Invisibles x12)" /></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div class="field"><input id="npCode" placeholder="Nombre clave (INV-12)" /></div>
+              <div class="field"><input id="npCat" placeholder="Categoría (Invisibles)" /></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div class="field"><input id="npPrice" type="number" placeholder="Precio ($)" /></div>
+              <div class="field"><input id="npStock" type="number" placeholder="Stock inicial" /></div>
+            </div>
+            <div class="field">
+              <label>Foto desde tu galería (se comprime sola)</label>
+              <input type="file" accept="image/*" onchange="handleFilePick(this)" />
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0">
+              <input type="checkbox" id="npPromoOk" style="width:auto" /> Apto para Promos por pares
+            </label>
+            <button class="btn-full btn-rainbow" onclick="addProduct()">Guardar producto</button>
+          </div>
+          <div>${products.map(p => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #22222e;gap:6px">
+              <div style="flex:1;font-size:12px">
+                <strong>${p.name}</strong> (${p.code})<br>
+                <span style="color:#ffd500">${fmt(p.price)}</span> · Stock: <strong>${p.stock}</strong> · ${p.promoOk ? '✅ Promo' : '🔒 Pack'}
+              </div>
+              <button class="btn-sec" style="padding:6px 9px;border-radius:8px;font-size:11px" onclick="quickEditProd('${p.id}')">✏️</button>
+              <button class="btn-danger" style="padding:6px 9px;border-radius:8px;font-size:11px" onclick="delProd('${p.id}')">🗑</button>
+            </div>`).join('')}
+          </div>`;
+      } else if (currentAdminTab === 'promo') {
+        box.innerHTML = `
+          <div style="background:#181822;padding:12px;border-radius:14px;margin-bottom:14px">
+            <strong style="font-size:13px;display:block;margin-bottom:8px">✨ Nueva Promo (Envío Gratis Correo Arg.)</strong>
+            <div class="field"><input id="prTitle" placeholder="Título (Ej: Promo 50 Pares)" /></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div class="field"><input id="prMax" type="number" placeholder="Tope de pares (50)" /></div>
+              <div class="field"><input id="prPrice" type="number" placeholder="Precio ($)" /></div>
+            </div>
+            <button class="btn-full btn-rainbow" onclick="addPromo()">Crear Promo</button>
+          </div>
+          ${promos.map(pr => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #22222e">
+              <div style="font-size:13px"><strong>${pr.title}</strong> · ${pr.maxPairs} pares · <span style="color:#ffd500">${fmt(pr.price)}</span></div>
+              <button class="btn-danger" style="padding:6px 10px;border-radius:8px;font-size:11px" onclick="delPromo('${pr.id}')">🗑</button>
+            </div>`).join('')}`;
+      } else {
+        box.innerHTML = `
+          <div class="field"><label>Alias / CBU</label><input id="cfgAlias" value="${config.alias || ''}" /></div>
+          <div class="field"><label>Titular de la cuenta</label><input id="cfgHolder" value="${config.holder || ''}" /></div>
+          <div class="field"><label>Minutos de reserva de stock (Ej: 120 = 2 hs)</label><input id="cfgMins" type="number" value="${config.reserveMins || 120}" /></div>
+          <div class="field"><label>Contraseña Admin</label><input id="cfgPass" value="${config.adminPass || ''}" /></div>
+          <button class="btn-full btn-rainbow" onclick="saveCfg()">Guardar Ajustes</button>
+          <hr style="border-color:#262634;margin:16px 0" />
+          <strong style="font-size:13px;display:block;margin-bottom:8px">💬 Números de WhatsApp</strong>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
+            <input id="waName" placeholder="Nombre (Ej: Ventas 1)" />
+            <input id="waPhone" placeholder="54911..." />
+          </div>
+          <button class="btn-full btn-wa" style="margin-top:0;margin-bottom:12px" onclick="addWa()">+ Agregar WhatsApp</button>
+          ${(config.whatsapps || []).map((w, i) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #22222e;font-size:13px">
+              <span>${w.name} (${w.phone})</span>
+              <button class="btn-danger" style="padding:5px 9px;border-radius:8px;font-size:11px" onclick="delWa(${i})">✕</button>
+            </div>`).join('')}`;
+      }
+    }
+
+    async function handleFilePick(input) {
+      if (input.files && input.files[0]) {
+        pendingImgBase64 = await compressImg(input.files[0]);
+        showToast('Foto lista y comprimida');
+      }
+    }
+
+    async function addProduct() {
+      const name = document.getElementById('npName').value.trim();
+      const code = document.getElementById('npCode').value.trim();
+      const cat = document.getElementById('npCat').value.trim() || 'General';
+      const price = Number(document.getElementById('npPrice').value);
+      const stock = Number(document.getElementById('npStock').value);
+      const promoOk = document.getElementById('npPromoOk').checked;
+      if (!name || !price) return showToast('Completá nombre y precio');
+      await db.collection('milangel_products').add({ name, code, cat, price, stock, promoOk, img: pendingImgBase64 });
+      pendingImgBase64 = '';
+      playChime(); showToast('Producto guardado'); renderAdminTab();
+    }
+
+    async function quickEditProd(id) {
+      const p = products.find(x => x.id === id);
+      const nPrice = prompt('Nuevo precio:', p.price);
+      if (nPrice === null) return;
+      const nStock = prompt('Nuevo stock:', p.stock);
+      if (nStock === null) return;
+      await db.collection('milangel_products').doc(id).update({ price: Number(nPrice), stock: Number(nStock) });
+      showToast('Actualizado'); renderAdminTab();
+    }
+    async function delProd(id) {
+      if (confirm('¿Eliminar producto?')) await db.collection('milangel_products').doc(id).delete();
+      renderAdminTab();
+    }
+
+    async function addPromo() {
+      const title = document.getElementById('prTitle').value.trim();
+      const maxPairs = Number(document.getElementById('prMax').value);
+      const price = Number(document.getElementById('prPrice').value);
+      if (!title || !maxPairs || !price) return showToast('Completá todos los campos');
+      await db.collection('milangel_promos').add({ title, maxPairs, price });
+      playChime(); showToast('Promo creada'); renderAdminTab();
+    }
+    async function delPromo(id) {
+      await db.collection('milangel_promos').doc(id).delete();
+      renderAdminTab();
+    }
+
+    async function saveCfg() {
+      config.alias = document.getElementById('cfgAlias').value.trim();
+      config.holder = document.getElementById('cfgHolder').value.trim();
+      config.reserveMins = Number(document.getElementById('cfgMins').value) || 120;
+      config.adminPass = document.getElementById('cfgPass').value.trim() || 'milangel2026';
+      await db.collection('milangel_cfg').doc('main').set(config);
+      playChime(); showToast('Ajustes guardados');
+    }
+
+    async function addWa() {
+      const name = document.getElementById('waName').value.trim();
+      const phone = document.getElementById('waPhone').value.trim();
+      if (!name || !phone) return showToast('Completá nombre y número');
+      config.whatsapps = [...(config.whatsapps || []), { name, phone }];
+      await db.collection('milangel_cfg').doc('main').set(config);
+      renderAdminTab();
+    }
+    async function delWa(idx) {
+      config.whatsapps.splice(idx, 1);
+      await db.collection('milangel_cfg').doc('main').set(config);
+      renderAdminTab();
+    }
+
+    // ======= 10. INICIO =======
+    initFirestore();
+    updateCartBadge();
+    updateDrawerUser();
+    applyAdminUI();
+    if (!profile) openProfileModal();
+  </script>
+</body>
+</html>
