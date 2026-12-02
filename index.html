@@ -674,19 +674,23 @@ function renderCatalog() {
   });
 
   $("catalogGrid").innerHTML = list.length ? list.map(p => {
+    const picked = promoMode ? (promoMode.items[p.id] || 0) : 0;
+    const stockDisp = Math.max(0, (p.stock || 0) - picked);
     const out = (p.stock || 0) <= 0;
     const img = p.photo || "https://via.placeholder.com/300/141824/9ca3af?text=MILANGEL";
     const badges = [
       p.promoEligible ? `<span class="badge b-promo">Apto Promo</span>` : "",
       p.isNew ? `<span class="badge b-new">✨ NUEVO</span>` : "",
-      p.isLastUnits ? `<span class="badge b-fire">🔥 ¡ÚLTIMAS UNIDADES!</span>` : ""
+      p.isLastUnits ? `<span class="badge b-fire">🔥 ¡ÚLTIMAS UNIDADES!</span>` : "",
+      picked > 0 ? `<span class="badge" style="background:var(--gold);color:#000">✓ Elegidos: ${picked}</span>` : ""
     ].join("");
     let actionHtml = out
       ? `<button class="btn-sm btn-dark" style="width:100%" disabled>Sin stock</button>`
       : promoMode
         ? `<div class="promo-qty-row">
-             <button class="btn-dark" onclick="addPromoPick('${p.id}',1,this)">+1</button>
-             <button class="btn-gold" onclick="addPromoPick('${p.id}',5,this)">+5</button>
+             <button class="btn-red" onclick="addPromoPick('${p.id}',-1,this)" ${picked <= 0 ? "disabled style='opacity:.35'" : ""}>-1</button>
+             <button class="btn-dark" onclick="addPromoPick('${p.id}',1,this)" ${stockDisp <= 0 ? "disabled style='opacity:.35'" : ""}>+1</button>
+             <button class="btn-gold" onclick="addPromoPick('${p.id}',5,this)" ${stockDisp <= 0 ? "disabled style='opacity:.35'" : ""}>+5</button>
            </div>`
         : `<button class="btn-rainbow" onclick="addToCart('${p.id}',this)">+ Agregar</button>`;
 
@@ -698,14 +702,14 @@ function renderCatalog() {
       </div>
       <div class="card-body">
         <div class="card-title">${p.name}</div>
-        <div class="card-meta">Cód: ${p.code || "-"} · Stock: ${p.stock || 0}</div>
+        <div class="card-meta">Cód: ${p.code || "-"} · Stock: ${stockDisp}</div>
         <div class="card-price">${money(p.price)}</div>
         ${actionHtml}
       </div>
     </div>`;
   }).join("") : `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px">No se encontraron productos.</p>`;
 }
-
+  
 function openZoom(src, caption) {
   $("zoomImg").src = src; $("zoomCaption").textContent = caption; openModal("zoomModal");
 }
@@ -744,16 +748,31 @@ function getPromoTotalPicked() {
 
 function addPromoPick(prodId, qty, btnEl) {
   if (!promoMode) return;
+function addPromoPick(prodId, qty, btnEl) {
+  if (!promoMode) return;
+  const curItem = promoMode.items[prodId] || 0;
+  if (qty < 0) {
+    if (curItem <= 0) return;
+    const next = Math.max(0, curItem + qty);
+    if (next === 0) delete promoMode.items[prodId];
+    else promoMode.items[prodId] = next;
+    playPop();
+    updatePromoBar();
+    renderCatalog();
+    return;
+  }
   const prod = products.find(p => p.id === prodId);
   const current = getPromoTotalPicked();
   const rem = promoMode.promo.qty - current;
   if (rem <= 0) return alert("Ya completaste los pares de esta promo.");
-  const toAdd = Math.min(qty, rem, (prod.stock || 0) - (promoMode.items[prodId] || 0));
+  const toAdd = Math.min(qty, rem, (prod.stock || 0) - curItem);
   if (toAdd <= 0) return alert("No hay más stock disponible de este modelo.");
-  promoMode.items[prodId] = (promoMode.items[prodId] || 0) + toAdd;
+  promoMode.items[prodId] = curItem + toAdd;
   flySock(btnEl, "promoStickyBar");
   updatePromoBar();
+  renderCatalog();
 }
+  
 
 function updatePromoBar() {
   if (!promoMode) { $("promoStickyBar").style.display = "none"; return; }
