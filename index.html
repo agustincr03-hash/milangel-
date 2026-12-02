@@ -53,7 +53,6 @@
   .btn-red { background: var(--red); color: #fff; }
   .btn-gold { background: var(--gold); color: #090b10; }
 
-  /* Header */
   header {
     position: sticky; top: 0; z-index: 50; background: rgba(9,11,16,0.95);
     backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between;
@@ -69,7 +68,7 @@
     border: 1px solid var(--border); color: var(--text); font-size: 20px;
     display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative;
   }
-  .logo-wrap { display: flex; align-items: center; justify-content: center; cursor: pointer; height: 42px; }
+  .logo-wrap { display: flex; align-items: center; justify-content: center; height: 42px; }
   .logo-wrap img { max-height: 44px; max-width: 170px; object-fit: contain; mix-blend-mode: screen; }
   .logo-fallback { font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: 0.5px; display: none; }
   .cart-badge {
@@ -79,7 +78,6 @@
   }
   .bump { animation: cartBump .35s ease; }
 
-  /* Promo Sticky Bar */
   #promoStickyBar {
     display: none; position: sticky; top: 65px; z-index: 48;
     background: #181d2c; border-bottom: 2px solid var(--gold); padding: 10px 12px;
@@ -88,7 +86,6 @@
   .promo-progress { height: 7px; background: #090b10; border-radius: 99px; overflow: hidden; }
   .promo-fill { height: 100%; background: var(--green); width: 0%; transition: width .25s; }
 
-  /* Hero */
   .hero { text-align: center; padding: 20px 14px 14px; }
   .hero h1 { font-size: 22px; font-weight: 900; line-height: 1.2; margin-bottom: 8px; }
   .hero p { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
@@ -99,7 +96,6 @@
     font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 99px; box-shadow: 0 2px 8px rgba(34,197,94,0.4);
   }
 
-  /* Search & Categories */
   .controls { padding: 8px 14px; }
   .search-box {
     width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text);
@@ -117,7 +113,6 @@
   .pill.pill-new { border-color: #38bdf8; color: #7dd3fc; }
   .pill.pill-new.active { background: linear-gradient(90deg,#06b6d4,#8b5cf6); color: #fff; border-color: transparent; }
 
-  /* Catalog Grid */
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 8px 14px; }
   @media(min-width: 720px){ .grid { grid-template-columns: repeat(4, 1fr); max-width: 1100px; margin: 0 auto; } }
   .card {
@@ -149,7 +144,6 @@
   .promo-qty-row { display: flex; gap: 6px; }
   .promo-qty-row button { flex: 1; padding: 8px 4px; border-radius: 8px; border: none; font-weight: 800; cursor: pointer; font-size: 12px; }
 
-  /* Floating Top Modals (Never covered by keyboard!) */
   .modal-overlay {
     display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.78);
     backdrop-filter: blur(5px); justify-content: center; align-items: flex-start;
@@ -165,7 +159,6 @@
   .modal-head h2 { font-size: 18px; font-weight: 800; }
   .close-x { background: var(--card-2); border: none; color: var(--text); width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
 
-  /* Forms */
   label.lbl { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
   input.inp, select.inp, textarea.inp {
     width: 100%; background: #0d1018; border: 1px solid var(--border); color: var(--text);
@@ -175,7 +168,6 @@
   .check-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; cursor: pointer; }
   .check-row input { width: 17px; height: 17px; accent-color: var(--gold); }
 
-  /* Admin Specific */
   .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; }
   .tab-btn { flex: 1; white-space: nowrap; padding: 9px 10px; border-radius: 10px; background: var(--card-2); color: var(--muted); border: 1px solid var(--border); font-weight: 700; font-size: 12px; cursor: pointer; }
   .tab-btn.active { background: var(--gold); color: #000; border-color: var(--gold); }
@@ -188,7 +180,6 @@
   .bulk-row { display: flex; gap: 8px; align-items: center; background: #0d1018; padding: 8px; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border); }
   .bulk-row img { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
 
-  /* Floating Buttons & Flying Sock */
   #waFloatBtn {
     position: fixed; bottom: 16px; right: 16px; z-index: 45; background: var(--green); color: #052e16;
     font-weight: 800; font-size: 14px; padding: 12px 16px; border-radius: 999px; border: none;
@@ -204,13 +195,13 @@
     position: fixed; z-index: 999; font-size: 26px; pointer-events: none;
     transition: transform .65s cubic-bezier(.22,.9,.36,1), opacity .65s ease;
   }
-  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 14px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 14px; user-select: none; }
 </style>
 </head>
 <body>
 <header>
   <button class="icon-btn" onclick="openModal('menuModal')">☰</button>
-  <div class="logo-wrap" onclick="handleLogoTap()">
+  <div class="logo-wrap">
     <img id="brandLogo" src="logo.jpg" alt="Milangel" onerror="this.style.display='none';document.getElementById('brandFallback').style.display='block';">
     <span id="brandFallback" class="logo-fallback">🌈 Milangel</span>
   </div>
@@ -220,7 +211,6 @@
 </header>
 <div class="rainbow-line"></div>
 
-<!-- Barra fija modo Promo -->
 <div id="promoStickyBar">
   <div class="promo-bar-top">
     <strong id="promoBarText" style="font-size:13px;color:var(--gold)">Promo: 0 / 50 pares</strong>
@@ -252,8 +242,7 @@
 
 <main class="grid" id="catalogGrid"></main>
 
-<footer><span onclick="handleLogoTap()">©</span> 2026 MILANGEL · Todos los derechos reservados</footer>
-  
+<footer><span onclick="handleSecretTap()">©</span> 2026 MILANGEL · Todos los derechos reservados</footer>
 
 <button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <button id="waFloatBtn" onclick="openDirectWA()">💬 Hacé tu pedido</button>
@@ -279,6 +268,8 @@
       <button class="btn-sm btn-dark" style="padding:12px;font-size:14px;text-align:left" onclick="closeModal('menuModal');openPromosModal()">✨ Ver Promos Mayoristas (Envío Gratis)</button>
       <button class="btn-sm btn-dark" style="padding:12px;font-size:14px;text-align:left" onclick="closeModal('menuModal');openModal('welcomeModal')">👤 Cambiar mis datos</button>
       <button class="btn-sm btn-dark" style="padding:12px;font-size:14px;text-align:left" onclick="closeModal('menuModal');openDirectWA()">💬 Consultar por WhatsApp</button>
+      <button class="btn-sm btn-gold" id="openAdminMenuBtn" style="display:none;padding:12px;font-size:14px;text-align:left" onclick="closeModal('menuModal');openAdminTrigger()">⚙️ Panel Administrador</button>
+      <button class="btn-sm btn-red" id="logoutAdminMenuBtn" style="display:none;padding:12px;font-size:13px;text-align:left" onclick="closeModal('menuModal');logoutAdminSession()">🚪 Cerrar sesión Admin</button>
     </div>
   </div>
 </div>
@@ -298,7 +289,7 @@
     <div class="modal-head"><h2 id="surtidoTitle">🎲 Promo Surtida</h2><button class="close-x" onclick="closeModal('surtidoModal')">✕</button></div>
     <p style="font-size:13px;color:var(--muted);margin-bottom:8px">Armamos un surtido variado con lo mejor de MILANGEL. Si querés aclarar alguna preferencia, escribila abajo (es opcional):</p>
     <textarea class="inp" id="surtidoNote" rows="3" placeholder="Ej: Más negras y blancas, sin invisibles, variado de mujer... (Opcional)"></textarea>
-    <button class="btn-rainbow" style="width:100%;margin-top:14px" id="surtidoConfirmBtn" onclick="confirmSurtido()">Agregar Surtido al Carrito</button>
+    <button class="btn-rainbow" style="width:100%;margin-top:14px" onclick="confirmSurtido()">Agregar Surtido al Carrito</button>
   </div>
 </div>
 
@@ -351,8 +342,23 @@
   <div class="modal-card">
     <div class="modal-head"><h2>✅ ¡Stock Reservado!</h2><button class="close-x" onclick="closeModal('paymentModal')">✕</button></div>
     <div id="payTimerBox" style="background:var(--card-2);border:1px solid var(--gold);border-radius:12px;padding:12px;text-align:center;margin-bottom:12px;font-size:13px"></div>
-    <div id="paySummary" style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5"></div>
+    <div style="background:#0d1018;border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center;margin-bottom:12px">
+      <div style="font-size:11px;color:var(--muted)">Titular</div>
+      <div id="payHolder" style="font-size:13px;font-weight:700;margin-bottom:6px">MILANGEL MAYORISTA</div>
+      <div style="font-size:11px;color:var(--muted)">Alias / CBU</div>
+      <div id="payAlias" style="font-size:16px;font-weight:900;color:var(--green);margin-bottom:8px">milangel.medias.mp</div>
+      <button class="btn-sm btn-dark" onclick="copyPayAlias()">📋 Copiar Alias</button>
+    </div>
+    <div id="paySummary" style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5;text-align:center"></div>
     <button class="btn-green" id="payWaBtn" style="width:100%;padding:13px;border-radius:12px;border:none;font-weight:900;font-size:15px;cursor:pointer">📲 Enviar Pedido por WhatsApp</button>
+  </div>
+</div>
+
+<!-- MODAL SELECTOR WHATSAPP -->
+<div class="modal-overlay" id="waSelectModal" onclick="if(event.target===this)closeModal('waSelectModal')">
+  <div class="modal-card">
+    <div class="modal-head"><h2>💬 Elegí un WhatsApp</h2><button class="close-x" onclick="closeModal('waSelectModal')">✕</button></div>
+    <div id="waSelectList" style="display:flex;flex-direction:column;gap:8px"></div>
   </div>
 </div>
 
@@ -385,7 +391,6 @@
       <button class="tab-btn" onclick="switchAdminTab('settings',this)">⚙️ Ajustes</button>
     </div>
 
-    <!-- TAB PEDIDOS -->
     <div id="admTabOrders">
       <div class="stats-grid">
         <div class="stat-box"><small>Pendientes</small><strong id="statPending">0</strong></div>
@@ -395,14 +400,12 @@
       <div id="adminOrdersList"></div>
     </div>
 
-    <!-- TAB CATÁLOGO -->
     <div id="admTabCatalog" style="display:none">
       <div style="display:flex;gap:8px;margin-bottom:10px">
         <button class="btn-sm btn-gold" style="flex:1" onclick="toggleBulkSection(false)">➕ Cargar 1 producto</button>
         <button class="btn-sm btn-dark" style="flex:1" onclick="toggleBulkSection(true)">📸 Carga masiva</button>
       </div>
 
-      <!-- Carga Individual -->
       <div id="singleProdSection" class="adm-item">
         <input type="hidden" id="pEditId">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -424,7 +427,6 @@
         </div>
       </div>
 
-      <!-- Carga Masiva -->
       <div id="bulkSection" class="adm-item" style="display:none">
         <p style="font-size:12px;color:var(--muted);margin-bottom:8px">1) Elegí los valores base y 2) seleccioná hasta 15-20 fotos juntas:</p>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
@@ -446,7 +448,6 @@
       <div id="adminProdList"></div>
     </div>
 
-    <!-- TAB CUPONES -->
     <div id="admTabCoupons" style="display:none">
       <div class="adm-item">
         <label class="lbl" style="margin-top:0">Código del cupón</label>
@@ -461,7 +462,6 @@
       <div id="adminCouponsList"></div>
     </div>
 
-    <!-- TAB AJUSTES -->
     <div id="admTabSettings" style="display:none">
       <div class="adm-item">
         <strong style="font-size:14px">🌙 Pausa de Reservas</strong>
@@ -474,14 +474,25 @@
         <label class="check-row" style="color:#fca5a5;font-weight:700"><input type="checkbox" id="sManualPause"> ⏸️ PAUSA MANUAL TOTAL (congela todo ahora)</label>
       </div>
       <div class="adm-item">
-        <strong style="font-size:14px">📲 WhatsApp, PIN y Logo</strong>
-        <label class="lbl">Números de WhatsApp (separados por coma, con 549...)</label>
-        <input class="inp" id="sWaNumbers" placeholder="5491122334455, 5491166778899">
+        <strong style="font-size:14px">💳 Transferencia, PIN y Logo</strong>
+        <label class="lbl">Titular de la cuenta</label>
+        <input class="inp" id="sHolder" placeholder="MILANGEL MAYORISTA">
+        <label class="lbl">Alias / CBU</label>
+        <input class="inp" id="sAlias" placeholder="milangel.medias.mp">
         <label class="lbl">PIN de acceso Admin</label>
         <input class="inp" id="sPin" placeholder="1234">
         <label class="lbl">Subir Logo (opcional, reemplaza logo.jpg)</label>
         <input class="inp" id="sLogoFile" type="file" accept="image/*">
         <button class="btn-rainbow" style="width:100%;margin-top:12px;padding:10px" onclick="saveSettings()">Guardar Ajustes</button>
+      </div>
+      <div class="adm-item">
+        <strong style="font-size:14px">💬 Números de WhatsApp</strong>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+          <input class="inp" id="waAddName" placeholder="Nombre (Ej: Ventas 1)">
+          <input class="inp" id="waAddPhone" placeholder="54911...">
+        </div>
+        <button class="btn-sm btn-green" style="width:100%;margin-top:8px" onclick="addWaNumber()">+ Agregar WhatsApp</button>
+        <div id="adminWaList" style="margin-top:8px"></div>
       </div>
       <div class="adm-item">
         <strong style="font-size:14px">✨ Promos Mayoristas</strong>
@@ -503,11 +514,10 @@
     <div class="modal-head"><h2>👁️ Detalle del Pedido</h2><button class="close-x" onclick="closeModal('orderDetailModal')">✕</button></div>
     <div id="orderDetailBody" style="font-size:13px;line-height:1.5"></div>
   </div>
-  </div>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-// === PEGÁ ACÁ TU firebaseConfig ACTUAL ===
 const firebaseConfig = {
   apiKey: "AIzaSyAUbB_DO1yXiuG_bnmAORUWhLF9s77b0fc",
   authDomain: "milangel-5e52a.firebaseapp.com",
@@ -517,8 +527,6 @@ const firebaseConfig = {
   appId: "1:1059157414838:web:5adcb657475aa052d7a717",
   measurementId: "G-XF8CVPM7JS"
 };
-  
-// =========================================
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
@@ -526,7 +534,9 @@ const db = firebase.firestore();
 let products = [], orders = [], coupons = [];
 let settings = {
   nightPauseEnabled: true, nightStart: "00:00", nightEnd: "12:00",
-  reserveMinutes: 120, manualPause: false, waNumbers: "5491100000000",
+  reserveMinutes: 120, manualPause: false,
+  alias: "milangel.medias.mp", holder: "MILANGEL MAYORISTA",
+  whatsapps: [{ name: "Ventas 1", phone: "5491100000000" }],
   pin: "1234", lastCodeNum: 0, logoBase64: "",
   promos: [
     { id: "p50", name: "Promo 50 Pares", qty: 50, price: 45000 },
@@ -534,9 +544,10 @@ let settings = {
   ]
 };
 let activeCat = "Todas", cart = [], appliedCoupon = null;
-let promoMode = null; // { promo, items: {prodId: qty} }
-let surtidoTarget = null; // { mode:'full'|'complete', promo }
-let logoTaps = 0, logoTapTimer = null, bulkItems = [];
+let promoMode = null, surtidoTarget = null;
+let secretTaps = 0, secretTapTimer = null, bulkItems = [];
+let adminLoggedIn = localStorage.getItem("milangel_admin_ok") === "1";
+let pendingWaMessage = "";
 
 const $ = id => document.getElementById(id);
 const money = n => "$" + Number(n || 0).toLocaleString("es-AR");
@@ -579,22 +590,22 @@ function flySock(fromEl, targetId = "cartIconBtn") {
 function openModal(id) { $(id).classList.add("open"); }
 function closeModal(id) { $(id).classList.remove("open"); }
 
-function handleLogoTap() {
-  logoTaps++;
-  clearTimeout(logoTapTimer);
-  logoTapTimer = setTimeout(() => logoTaps = 0, 1500);
-  if (logoTaps >= 5) { logoTaps = 0; openModal("pinModal"); }
+function handleSecretTap() {
+  secretTaps++;
+  clearTimeout(secretTapTimer);
+  secretTapTimer = setTimeout(() => secretTaps = 0, 1500);
+  if (secretTaps >= 5) { secretTaps = 0; openAdminTrigger(); }
 }
 
 window.addEventListener("scroll", () => {
   $("scrollTopBtn").style.display = window.scrollY > 380 ? "block" : "none";
 });
 
-// Bienvenida
 function initWelcome() {
   const u = JSON.parse(localStorage.getItem("milangel_user") || "null");
   if (!u) openModal("welcomeModal");
   else { $("wName").value = u.name || ""; $("wProv").value = u.prov || ""; }
+  syncAdminSessionUI();
 }
 function saveWelcome() {
   const name = $("wName").value.trim(), prov = $("wProv").value.trim();
@@ -603,7 +614,6 @@ function saveWelcome() {
   closeModal("welcomeModal");
 }
 
-// Listeners Firebase en tiempo real
 db.collection("settings").doc("main").onSnapshot(doc => {
   if (doc.exists) settings = { ...settings, ...doc.data() };
   if (settings.logoBase64) {
@@ -633,7 +643,6 @@ db.collection("coupons").onSnapshot(snap => {
   renderAdminCoupons();
 });
 
-// Categorías y Catálogo
 function renderCategories() {
   const cats = ["Todas"];
   if (products.some(p => p.isNew && p.stock > 0)) cats.push("✨ Nuevos ingresos");
@@ -695,7 +704,6 @@ function openZoom(src, caption) {
   $("zoomImg").src = src; $("zoomCaption").textContent = caption; openModal("zoomModal");
 }
 
-// Promos & Surtido
 function openPromosModal() {
   const list = settings.promos || [];
   $("promosListContainer").innerHTML = list.map(pr => `
@@ -805,7 +813,6 @@ function finishPromoSelection() {
 }
 function cancelPromoMode() { promoMode = null; updatePromoBar(); renderCatalog(); }
 
-// Carrito & Cupones
 function addToCart(prodId, btnEl) {
   const p = products.find(x => x.id === prodId);
   if (!p || p.stock <= 0) return;
@@ -820,9 +827,7 @@ function addToCart(prodId, btnEl) {
   updateCartBadge();
 }
 
-function updateCartBadge() {
-  $("cartBadge").textContent = cart.reduce((a,b) => a + b.qty, 0);
-}
+function updateCartBadge() { $("cartBadge").textContent = cart.reduce((a,b) => a + b.qty, 0); }
 
 function getCartTotals() {
   const subtotal = cart.reduce((a,b) => a + (b.price * b.qty), 0);
@@ -833,10 +838,7 @@ function getCartTotals() {
   return { subtotal, discount, total: Math.max(0, subtotal - discount) };
 }
 
-function openCart() {
-  renderCart();
-  openModal("cartModal");
-}
+function openCart() { renderCart(); openModal("cartModal"); }
 
 function renderCart() {
   $("cartItems").innerHTML = cart.length ? cart.map((c, idx) => `
@@ -879,8 +881,7 @@ function applyCoupon() {
   $("couponMsg").innerHTML = `<span style="color:var(--green)">✅ Cupón ${cp.code} aplicado (${cp.type==='percent'?cp.value+'% OFF':money(cp.value)+' OFF'}).</span>`;
   renderCart();
 }
-  // Checkout & Pausa de Reservas
-function openCheckout() {
+  function openCheckout() {
   if (!cart.length) return alert("Agregá productos al carrito primero.");
   closeModal("cartModal");
   updateShipNotice();
@@ -921,7 +922,6 @@ async function submitOrder() {
     const totals = getCartTotals();
 
     const batch = db.batch();
-    // Descontar stock (solo modelos concretos, no surtido)
     const stockMap = {};
     cart.forEach(c => {
       if (c.type === "item") stockMap[c.prodId] = (stockMap[c.prodId] || 0) + c.qty;
@@ -946,13 +946,26 @@ async function submitOrder() {
     batch.set(orderRef, orderData);
     await batch.commit();
 
-    // Pantalla de pago
     const expStr = new Date(expiresAt).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
     $("payTimerBox").innerHTML = (isNightPaused || settings.manualPause)
       ? `🌙 <strong>Fuera de horario de atención:</strong><br>Tu stock queda reservado hasta las <strong>${expStr} hs</strong> para verificar tu pago.`
-      : `⏳ Tu stock está reservado hasta las <strong>${expStr} hs</strong>.<br>Enviá tu pedido por WhatsApp para recibir el alias de pago.`;
+      : `⏳ Tu stock está reservado hasta las <strong>${expStr} hs</strong>.<br>Transferí al alias de abajo y enviá el comprobante por WhatsApp.`;
+    $("payHolder").textContent = settings.holder || "MILANGEL MAYORISTA";
+    $("payAlias").textContent = settings.alias || "milangel.medias.mp";
     $("paySummary").innerHTML = `Pedido <strong>${orderData.code}</strong> · Total: <strong style="color:var(--gold)">${money(orderData.total)}</strong>`;
-    $("payWaBtn").onclick = () => sendOrderWA(orderData);
+
+    const waLines = [`🧦 *NUEVO PEDIDO MILANGEL (${orderData.code})*`, `👤 ${orderData.customer} (${orderData.province})`, ``];
+    orderData.items.forEach(c => {
+      if (c.type === "item") waLines.push(`• x${c.qty} ${c.name} (${c.code}) - ${money(c.price*c.qty)}`);
+      else {
+        waLines.push(`• ✨ *${c.name}* - ${money(c.price)}`);
+        (c.breakdown || []).forEach(b => waLines.push(`   - x${b.qty} ${b.name} (${b.code})`));
+        if (c.surtidoQty) waLines.push(`   - 🎲 x${c.surtidoQty} SURTIDO MILANGEL ${c.surtidoNote ? `(${c.surtidoNote})` : ""}`);
+      }
+    });
+    if (orderData.couponCode) waLines.push(``, `🎟️ Cupón: ${orderData.couponCode} (-${money(orderData.discount)})`);
+    waLines.push(`💰 *TOTAL: ${money(orderData.total)}*`, ``, `📦 Envío: ${orderData.shipping.method}`, `DNI: ${orderData.shipping.dni} | Tel: ${orderData.shipping.tel}`, `Dir: ${orderData.shipping.dir}, ${orderData.shipping.loc} (CP ${orderData.shipping.cp})`);
+    $("payWaBtn").onclick = () => openWaPicker(waLines.join("\n"));
 
     cart = []; appliedCoupon = null; $("couponInput").value = ""; $("couponMsg").textContent = "";
     updateCartBadge(); closeModal("checkoutModal"); openModal("paymentModal");
@@ -963,40 +976,41 @@ async function submitOrder() {
   }
 }
 
-function getNextWaNumber() {
-  const nums = (settings.waNumbers || "").split(",").map(s => s.replace(/\D/g,"")).filter(Boolean);
-  if (!nums.length) return "";
-  return nums[Math.floor(Math.random() * nums.length)];
+function copyPayAlias() {
+  navigator.clipboard?.writeText(settings.alias || "");
+  alert("¡Alias copiado!");
 }
 
-function openDirectWA() {
-  const n = getNextWaNumber();
-  window.open(`https://wa.me/${n}?text=${encodeURIComponent("Hola MILANGEL! Quiero hacer una consulta mayorista.")}`, "_blank");
+function getWaList() {
+  if (Array.isArray(settings.whatsapps) && settings.whatsapps.length) return settings.whatsapps;
+  return [{ name: "Ventas 1", phone: "5491100000000" }];
 }
 
-function sendOrderWA(o) {
-  const lines = [`🧦 *NUEVO PEDIDO MILANGEL (${o.code})*`, `👤 ${o.customer} (${o.province})`, ``];
-  o.items.forEach(c => {
-    if (c.type === "item") lines.push(`• x${c.qty} ${c.name} (${c.code}) - ${money(c.price*c.qty)}`);
-    else {
-      lines.push(`• ✨ *${c.name}* - ${money(c.price)}`);
-      (c.breakdown || []).forEach(b => lines.push(`   - x${b.qty} ${b.name} (${b.code})`));
-      if (c.surtidoQty) lines.push(`   - 🎲 x${c.surtidoQty} SURTIDO MILANGEL ${c.surtidoNote ? `(${c.surtidoNote})` : ""}`);
-    }
-  });
-  if (o.couponCode) lines.push(``, `🎟️ Cupón: ${o.couponCode} (-${money(o.discount)})`);
-  lines.push(`💰 *TOTAL: ${money(o.total)}*`, ``, `📦 Envío: ${o.shipping.method}`, `DNI: ${o.shipping.dni} | Tel: ${o.shipping.tel}`, `Dir: ${o.shipping.dir}, ${o.shipping.loc} (CP ${o.shipping.cp})`);
-  window.open(`https://wa.me/${getNextWaNumber()}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+function openWaPicker(msg) {
+  pendingWaMessage = msg;
+  const list = getWaList();
+  if (!list.length) return alert("Configurá un número de WhatsApp en Ajustes.");
+  if (list.length === 1) return sendToSpecificWa(list[0].phone.replace(/\D/g,""));
+  $("waSelectList").innerHTML = list.map(w => `
+    <button class="btn-green" style="width:100%;padding:12px;border-radius:12px;border:none;font-weight:800;cursor:pointer" onclick="sendToSpecificWa('${w.phone.replace(/\D/g,"")}')">
+      💬 ${w.name} (${w.phone})
+    </button>
+  `).join("");
+  openModal("waSelectModal");
 }
 
-// Expiración automática de pedidos vencidos
+function sendToSpecificWa(phone) {
+  closeModal("waSelectModal");
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(pendingWaMessage)}`, "_blank");
+}
+
+function openDirectWA() { openWaPicker("Hola MILANGEL! Quiero hacer una consulta mayorista."); }
+
 async function checkExpiredOrders() {
   if (settings.manualPause) return;
   const now = Date.now();
   const expired = orders.filter(o => o.status === "pending" && o.expiresAt && now > o.expiresAt);
-  for (const o of expired) {
-    await cancelOrExpireOrder(o, "expired");
-  }
+  for (const o of expired) await cancelOrExpireOrder(o, "expired");
 }
 
 async function cancelOrExpireOrder(o, newStatus) {
@@ -1018,12 +1032,33 @@ async function cancelOrExpireOrder(o, newStatus) {
   } catch(e) {}
 }
 
-// === PANEL ADMIN ===
+function syncAdminSessionUI() {
+  if ($("openAdminMenuBtn")) $("openAdminMenuBtn").style.display = adminLoggedIn ? "block" : "none";
+  if ($("logoutAdminMenuBtn")) $("logoutAdminMenuBtn").style.display = adminLoggedIn ? "block" : "none";
+}
+
+function openAdminTrigger() {
+  if (adminLoggedIn) { openModal("adminModal"); resetProdForm(); }
+  else openModal("pinModal");
+}
+
 function checkAdminPin() {
   if ($("pinInput").value === String(settings.pin || "1234")) {
-    $("pinInput").value = ""; closeModal("pinModal"); openModal("adminModal");
+    $("pinInput").value = "";
+    adminLoggedIn = true;
+    localStorage.setItem("milangel_admin_ok", "1");
+    syncAdminSessionUI();
+    closeModal("pinModal");
+    openModal("adminModal");
     resetProdForm();
   } else alert("PIN incorrecto.");
+}
+
+function logoutAdminSession() {
+  adminLoggedIn = false;
+  localStorage.removeItem("milangel_admin_ok");
+  syncAdminSessionUI();
+  alert("Sesión de Admin cerrada en este celular.");
 }
 
 function switchAdminTab(tab, btn) {
@@ -1119,7 +1154,6 @@ function openOrderDetail(id) {
   openModal("orderDetailModal");
 }
 
-// Compresión de imágenes
 function compressImage(file, maxW = 550, q = 0.72) {
   return new Promise(res => {
     const reader = new FileReader();
@@ -1138,7 +1172,6 @@ function compressImage(file, maxW = 550, q = 0.72) {
   });
 }
 
-// Catálogo Admin (Individual + Masiva + Código correlativo)
 function toggleBulkSection(showBulk) {
   $("singleProdSection").style.display = showBulk ? "none" : "block";
   $("bulkSection").style.display = showBulk ? "block" : "none";
@@ -1254,7 +1287,6 @@ function editProduct(id) {
 }
 async function deleteProduct(id) { if (confirm("¿Eliminar producto?")) await db.collection("products").doc(id).delete(); }
 
-// Cupones Admin
 async function createCoupon() {
   const code = $("cpCode").value.trim().toUpperCase(), value = Number($("cpVal").value), maxUses = Number($("cpMax").value);
   if (!code || !value || !maxUses) return alert("Completá código, valor y usos.");
@@ -1266,26 +1298,45 @@ function renderAdminCoupons() {
     <div class="adm-item" style="display:flex;justify-content:space-between;align-items:center">
       <div style="font-size:13px"><strong>${c.code}</strong> · ${c.type==='percent'?c.value+'% OFF':money(c.value)+' OFF'}<br>
       <span style="color:var(--muted);font-size:11px">Disponibles: ${Math.max(0,(c.maxUses||0)-(c.used||0))} / ${c.maxUses}</span></div>
-            <button class="btn-sm btn-red" onclick="db.collection('coupons').doc('${c.id}').delete()">🗑</button>
+      <button class="btn-sm btn-red" onclick="db.collection('coupons').doc('${c.id}').delete()">🗑</button>
     </div>
   `).join("");
 }
 
-// Ajustes & Promos Admin
 function syncSettingsUI() {
   $("sNightEnabled").checked = !!settings.nightPauseEnabled;
   $("sNightStart").value = settings.nightStart || "00:00";
   $("sNightEnd").value = settings.nightEnd || "12:00";
   $("sReserveMin").value = settings.reserveMinutes || 120;
   $("sManualPause").checked = !!settings.manualPause;
-  $("sWaNumbers").value = settings.waNumbers || "";
+  $("sHolder").value = settings.holder || "MILANGEL MAYORISTA";
+  $("sAlias").value = settings.alias || "milangel.medias.mp";
   $("sPin").value = settings.pin || "1234";
+  $("adminWaList").innerHTML = getWaList().map((w, i) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border)">
+      <span><strong>${w.name}</strong> (${w.phone})</span>
+      <button class="btn-sm btn-red" onclick="removeWaNumber(${i})">🗑</button>
+    </div>
+  `).join("");
   $("adminPromosList").innerHTML = (settings.promos || []).map((pr, i) => `
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border)">
       <span>${pr.name} (${pr.qty} pares · ${money(pr.price)})</span>
       <button class="btn-sm btn-red" onclick="removePromoConfig(${i})">🗑</button>
     </div>
   `).join("");
+  syncAdminSessionUI();
+}
+
+async function addWaNumber() {
+  const name = $("waAddName").value.trim(), phone = $("waAddPhone").value.replace(/\D/g,"");
+  if (!name || !phone) return alert("Completá nombre y número.");
+  const whatsapps = [...getWaList(), { name, phone }];
+  await db.collection("settings").doc("main").set({ whatsapps }, { merge: true });
+  $("waAddName").value = ""; $("waAddPhone").value = "";
+}
+async function removeWaNumber(idx) {
+  const whatsapps = getWaList().filter((_, i) => i !== idx);
+  await db.collection("settings").doc("main").set({ whatsapps }, { merge: true });
 }
 
 async function saveSettings() {
@@ -1294,7 +1345,8 @@ async function saveSettings() {
     nightStart: $("sNightStart").value, nightEnd: $("sNightEnd").value,
     reserveMinutes: Number($("sReserveMin").value) || 120,
     manualPause: $("sManualPause").checked,
-    waNumbers: $("sWaNumbers").value.trim(),
+    holder: $("sHolder").value.trim() || "MILANGEL MAYORISTA",
+    alias: $("sAlias").value.trim(),
     pin: $("sPin").value.trim() || "1234"
   };
   const lf = $("sLogoFile").files[0];
