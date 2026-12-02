@@ -744,12 +744,11 @@ function startPromoMode(promoId) {
 function getPromoTotalPicked() {
   if (!promoMode) return 0;
   return Object.values(promoMode.items).reduce((a,b) => a + b, 0);
-}
+  }
 
 function addPromoPick(prodId, qty, btnEl) {
   if (!promoMode) return;
-function addPromoPick(prodId, qty, btnEl) {
-  if (!promoMode) return;
+  
   const curItem = promoMode.items[prodId] || 0;
   if (qty < 0) {
     if (curItem <= 0) return;
