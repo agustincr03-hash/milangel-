@@ -314,8 +314,7 @@
     <button class="btn-rainbow" style="width:100%" onclick="openCheckout()">Continuar al Envío →</button>
   </div>
 </div>
-
-<!-- MODAL CHECKOUT / ENVÍO -->
+  <!-- MODAL CHECKOUT / ENVÍO -->
 <div class="modal-overlay" id="checkoutModal" onclick="if(event.target===this)closeModal('checkoutModal')">
   <div class="modal-card">
     <div class="modal-head"><h2>📦 Datos de Envío</h2><button class="close-x" onclick="closeModal('checkoutModal')">✕</button></div>
@@ -325,18 +324,25 @@
       <option value="Vía Cargo">Vía Cargo (Pago en destino)</option>
     </select>
     <div id="shipFreeNotice" style="font-size:12px;margin-top:6px;color:var(--green)"></div>
-    <label class="lbl">DNI</label><input class="inp" id="cDni" placeholder="Sin puntos">
-    <label class="lbl">WhatsApp / Teléfono</label><input class="inp" id="cTel" placeholder="Ej: 1122334455">
-    <label class="lbl">Email</label><input class="inp" id="cEmail" type="email" placeholder="tu@mail.com">
-    <label class="lbl">Dirección o Sucursal</label><input class="inp" id="cDir" placeholder="Calle, altura o sucursal">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <div><label class="lbl">Código Postal</label><input class="inp" id="cCp" placeholder="CP"></div>
-      <div><label class="lbl">Localidad</label><input class="inp" id="cLoc" placeholder="Ciudad"></div>
+    <div id="cSucursalWrap">
+      <label class="lbl">🌈 Sucursal</label>
+      <input class="inp" id="cSucursal" placeholder="Nombre de la sucursal">
     </div>
+    <label class="lbl">Nombre y Apellido (de quien retira)</label><input class="inp" id="cNombre" placeholder="Nombre y Apellido">
+    <label class="lbl">DNI</label><input class="inp" id="cDni" placeholder="Sin puntos">
+    <label class="lbl">Teléfono / WhatsApp</label><input class="inp" id="cTel" placeholder="Ej: 1122334455">
+    <label class="lbl">Mail</label><input class="inp" id="cEmail" type="email" placeholder="tu@mail.com">
+    <label class="lbl">Provincia</label><input class="inp" id="cProv" placeholder="Ej: Córdoba">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label class="lbl">Localidad</label><input class="inp" id="cLoc" placeholder="Ciudad"></div>
+      <div><label class="lbl">Código Postal</label><input class="inp" id="cCp" placeholder="CP"></div>
+    </div>
+    <label class="lbl" id="cDirLabel">🌈 Nombre o Dirección de la Sucursal</label>
+    <input class="inp" id="cDir" placeholder="Dirección o sucursal">
     <button class="btn-rainbow" id="confirmOrderBtn" style="width:100%;margin-top:16px" onclick="submitOrder()">Confirmar y Reservar Stock</button>
   </div>
 </div>
-
+  
 <!-- MODAL PAGO / RESERVA -->
 <div class="modal-overlay" id="paymentModal">
   <div class="modal-card">
@@ -884,6 +890,11 @@ function applyCoupon() {
   function openCheckout() {
   if (!cart.length) return alert("Agregá productos al carrito primero.");
   closeModal("cartModal");
+  const u = JSON.parse(localStorage.getItem("milangel_user") || "null");
+  if (u) {
+    if (!$("cNombre").value) $("cNombre").value = u.name || "";
+    if (!$("cProv").value) $("cProv").value = u.prov || "";
+  }
   updateShipNotice();
   openModal("checkoutModal");
 }
@@ -891,7 +902,12 @@ function applyCoupon() {
 function updateShipNotice() {
   const hasPromo = cart.some(c => c.type === "promo");
   const m = $("shipMethod").value;
-  $("shipFreeNotice").textContent = (hasPromo && m === "Correo Argentino")
+  const isCorreo = m === "Correo Argentino";
+  $("cSucursalWrap").style.display = isCorreo ? "block" : "none";
+  $("cDirLabel").textContent = isCorreo
+    ? "🌈 Nombre o Dirección de la Sucursal"
+    : "Dirección completa de la sucursal donde retiran";
+  $("shipFreeNotice").textContent = (hasPromo && isCorreo)
     ? "🚚 ¡Tu promo tiene ENVÍO GRATIS por Correo Argentino!"
     : (hasPromo ? "ℹ️ Recordá que el envío gratis de promos aplica solo por Correo Argentino." : "");
 }
@@ -912,8 +928,21 @@ function calculateExpiration(nowMs) {
 }
 
 async function submitOrder() {
-  const dni = $("cDni").value.trim(), tel = $("cTel").value.trim(), dir = $("cDir").value.trim();
-  if (!dni || !tel || !dir) return alert("Completá DNI, Teléfono y Dirección/Sucursal.");
+  const s = {
+    method: $("shipMethod").value,
+    sucursal: $("cSucursal").value.trim(),
+    nombre: $("cNombre").value.trim(),
+    dni: $("cDni").value.trim(),
+    tel: $("cTel").value.trim(),
+    email: $("cEmail").value.trim(),
+    prov: $("cProv").value.trim(),
+    loc: $("cLoc").value.trim(),
+    cp: $("cCp").value.trim(),
+    dir: $("cDir").value.trim()
+  };
+  if (!s.nombre || !s.dni || !s.tel || !s.prov || !s.loc || !s.dir) {
+    return alert("Completá Nombre, DNI, Teléfono, Provincia, Localidad y Dirección/Sucursal.");
+  }
   const btn = $("confirmOrderBtn"); btn.disabled = true; btn.textContent = "Reservando...";
   try {
     const u = JSON.parse(localStorage.getItem("milangel_user") || '{"name":"Cliente","prov":""}');
@@ -937,8 +966,8 @@ async function submitOrder() {
     const orderRef = db.collection("orders").doc();
     const orderData = {
       code: "PED-" + String(now).slice(-5),
-      customer: u.name, province: u.prov,
-      shipping: { method: $("shipMethod").value, dni, tel, email: $("cEmail").value.trim(), dir, cp: $("cCp").value.trim(), loc: $("cLoc").value.trim() },
+      customer: s.nombre, province: s.prov, payer: u.name || s.nombre,
+      shipping: s,
       items: cart, subtotal: totals.subtotal, discount: totals.discount, total: totals.total,
       couponCode: appliedCoupon ? appliedCoupon.code : null, couponId: appliedCoupon ? appliedCoupon.id : null,
       status: "pending", createdAt: now, expiresAt, isNightPaused
@@ -954,18 +983,23 @@ async function submitOrder() {
     $("payAlias").textContent = settings.alias || "milangel.medias.mp";
     $("paySummary").innerHTML = `Pedido <strong>${orderData.code}</strong> · Total: <strong style="color:var(--gold)">${money(orderData.total)}</strong>`;
 
-    const waLines = [`🧦 *NUEVO PEDIDO MILANGEL (${orderData.code})*`, `👤 ${orderData.customer} (${orderData.province})`, ``];
+    const detailLines = [];
     orderData.items.forEach(c => {
-      if (c.type === "item") waLines.push(`• x${c.qty} ${c.name} (${c.code}) - ${money(c.price*c.qty)}`);
+      if (c.type === "item") detailLines.push(`• x${c.qty} ${c.name} (${c.code}) - ${money(c.price*c.qty)}`);
       else {
-        waLines.push(`• ✨ *${c.name}* - ${money(c.price)}`);
-        (c.breakdown || []).forEach(b => waLines.push(`   - x${b.qty} ${b.name} (${b.code})`));
-        if (c.surtidoQty) waLines.push(`   - 🎲 x${c.surtidoQty} SURTIDO MILANGEL ${c.surtidoNote ? `(${c.surtidoNote})` : ""}`);
+        detailLines.push(`✨ *${c.name}* (${money(c.price)}):`);
+        (c.breakdown || []).forEach(b => detailLines.push(`   • x${b.qty} ${b.name} (${b.code})`));
+        if (c.surtidoQty) detailLines.push(`   • 🎲 x${c.surtidoQty} SURTIDO MILANGEL ${c.surtidoNote ? `(${c.surtidoNote})` : ""}`);
       }
     });
-    if (orderData.couponCode) waLines.push(``, `🎟️ Cupón: ${orderData.couponCode} (-${money(orderData.discount)})`);
-    waLines.push(`💰 *TOTAL: ${money(orderData.total)}*`, ``, `📦 Envío: ${orderData.shipping.method}`, `DNI: ${orderData.shipping.dni} | Tel: ${orderData.shipping.tel}`, `Dir: ${orderData.shipping.dir}, ${orderData.shipping.loc} (CP ${orderData.shipping.cp})`);
-    $("payWaBtn").onclick = () => openWaPicker(waLines.join("\n"));
+
+    const shipBlock = s.method === "Correo Argentino"
+      ? `📌 *DATOS DE ENVIO CORREO ARGENTINO*\n🌈 SUCURSAL: ${s.sucursal}\n🌈 NOMBRE Y APELLIDO: ${s.nombre}\n🌈 DNI: ${s.dni}\n🌈 TELEFONO: ${s.tel}\n🌈 MAIL: ${s.email}\n🌈 PROVINCIA: ${s.prov}\n🌈 LOCALIDAD: ${s.loc}\n🌈 CODIGO POSTAL: ${s.cp}\n🌈 *NOMBRE O DIRECCIÓN DE LA SUCURSAL*: ${s.dir}`
+      : `DATOS DE ENVIO POR\n_VIA CARGO_\n\nNOMBRE Y APELLIDO:\n- ${s.nombre}\nDNI:\n- ${s.dni}\nTELEFONO:\n- ${s.tel}\nMAIL:\n- ${s.email}\nPROVINCIA:\n- ${s.prov}\nLOCALIDAD:\n- ${s.loc}\nDIRECCION COMPLETA DE LA SUCURSAL DONDE RETIRAN:\n- ${s.dir}\nCOD. POSTAL:\n- ${s.cp}`;
+
+    const couponLine = orderData.couponCode ? `\n🎟️ *CUPÓN:* ${orderData.couponCode} (-${money(orderData.discount)})` : "";
+    const fullWaMsg = `🌈 *NUEVO PEDIDO - MILANGEL (${orderData.code})*\n👤 *Abona:* ${orderData.payer} (${s.prov})\n\n📦 *DETALLE:*\n${detailLines.join("\n")}${couponLine}\n\n💰 *TOTAL:* ${money(orderData.total)}\n\n${shipBlock}`;
+    $("payWaBtn").onclick = () => openWaPicker(fullWaMsg);
 
     cart = []; appliedCoupon = null; $("couponInput").value = ""; $("couponMsg").textContent = "";
     updateCartBadge(); closeModal("checkoutModal"); openModal("paymentModal");
@@ -975,7 +1009,7 @@ async function submitOrder() {
     btn.disabled = false; btn.textContent = "Confirmar y Reservar Stock";
   }
 }
-
+  
 function copyPayAlias() {
   navigator.clipboard?.writeText(settings.alias || "");
   alert("¡Alias copiado!");
