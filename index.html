@@ -210,19 +210,19 @@
   </button>
 </header>
 <div class="rainbow-line"></div>
-
 <div id="promoStickyBar">
   <div class="promo-bar-top">
     <strong id="promoBarText" style="font-size:13px;color:var(--gold)">Promo: 0 / 50 pares</strong>
-    <div style="display:flex;gap:6px">
-      <button class="btn-sm btn-gold" onclick="openSurtidoModal('complete')">🎲 Completar con surtido</button>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn-sm btn-dark" onclick="openPromoDetailModal()">👁️ Ver</button>
+      <button class="btn-sm btn-gold" onclick="openSurtidoModal('complete')">🎲 Surtido</button>
       <button class="btn-sm btn-green" id="promoFinishBtn" style="display:none" onclick="finishPromoSelection()">✅ Listo</button>
       <button class="btn-sm btn-red" onclick="cancelPromoMode()">✕</button>
     </div>
   </div>
   <div class="promo-progress"><div class="promo-fill" id="promoBarFill"></div></div>
 </div>
-
+  
 <section class="hero">
   <h1>¡Venta Mayorista de Medias a Todo el País!</h1>
   <p>Envíos por Correo Argentino y Vía Cargo · Packs cerrados y Promos por pares</p>
@@ -292,7 +292,14 @@
     <button class="btn-rainbow" style="width:100%;margin-top:14px" onclick="confirmSurtido()">Agregar Surtido al Carrito</button>
   </div>
 </div>
-
+<!-- MODAL DETALLE PROMO EN CURSO -->
+<div class="modal-overlay" id="promoDetailModal" onclick="if(event.target===this)closeModal('promoDetailModal')">
+  <div class="modal-card">
+    <div class="modal-head"><h2>🧦 Elegidos en la Promo</h2><button class="close-x" onclick="closeModal('promoDetailModal')">✕</button></div>
+    <div id="promoDetailList" style="max-height:55vh;overflow-y:auto"></div>
+  </div>
+</div>
+  
 <!-- MODAL CARRITO -->
 <div class="modal-overlay" id="cartModal" onclick="if(event.target===this)closeModal('cartModal')">
   <div class="modal-card">
@@ -864,16 +871,51 @@ function getCartTotals() {
 
 function openCart() { renderCart(); openModal("cartModal"); }
 
+function openPromoDetailModal() {
+  if (!promoMode) return;
+  renderPromoDetailModal();
+  openModal("promoDetailModal");
+}
+
+function renderPromoDetailModal() {
+  if (!promoMode) return;
+  const entries = Object.entries(promoMode.items);
+  $("promoDetailList").innerHTML = entries.length ? entries.map(([pid, q]) => {
+    const p = products.find(x => x.id === pid);
+    return `<div class="adm-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div style="font-size:13px"><strong>x${q}</strong> ${p?.name || ""} <span style="color:var(--muted)">(${p?.code || ""})</span></div>
+      <button class="btn-sm btn-red" onclick="addPromoPick('${pid}',-1);renderPromoDetailModal()">-1</button>
+    </div>`;
+  }).join("") : `<p style="text-align:center;color:var(--muted);padding:16px">Todavía no elegiste ningún par.</p>`;
+}
+
+function editPromoFromCart(idx) {
+  const c = cart[idx];
+  if (!c || c.type !== "promo") return;
+  const baseName = c.name.replace(" (Surtido)", "");
+  const promo = (settings.promos || []).find(p => p.name === baseName) || { id: "pr_edit", name: baseName, qty: (c.surtidoQty || 0) + (c.breakdown || []).reduce((a,b) => a + b.qty, 0), price: c.price };
+  const items = {};
+  (c.breakdown || []).forEach(b => { items[b.prodId] = b.qty; });
+  cart.splice(idx, 1);
+  updateCartBadge();
+  closeModal("cartModal");
+  promoMode = { promo, items };
+  updatePromoBar();
+  renderCatalog();
+  openPromoDetailModal();
+}
+
 function renderCart() {
   $("cartItems").innerHTML = cart.length ? cart.map((c, idx) => `
     <div class="adm-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <div style="font-size:13px">
         <strong>${c.name}</strong> ${c.code ? `<span style="color:var(--muted)">(${c.code})</span>` : ""}
         <div style="color:var(--gold);font-weight:700">${money(c.price * c.qty)} ${c.type==='item'?`· x${c.qty}`:''}</div>
-        ${c.surtidoQty ? `<div style="font-size:11px;color:#7dd3fc">🎲 x${c.surtidoQty} Surtido ${c.surtidoNote ? `— "${c.surtidoNote}"` : ""}</div>` : ""}
+        ${(c.breakdown && c.breakdown.length) ? `<div style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4">${c.breakdown.map(b => `• x${b.qty} ${b.name} (${b.code})`).join("<br>")}</div>` : ""}
+        ${c.surtidoQty ? `<div style="font-size:11px;color:#7dd3fc;margin-top:2px">🎲 x${c.surtidoQty} Surtido ${c.surtidoNote ? `— "${c.surtidoNote}"` : ""}</div>` : ""}
       </div>
       <div style="display:flex;gap:4px">
-        ${c.type==='item' ? `<button class="btn-sm btn-dark" onclick="chgCartQty(${idx},-1)">-</button><button class="btn-sm btn-dark" onclick="chgCartQty(${idx},1)">+</button>` : ""}
+        ${c.type==='item' ? `<button class="btn-sm btn-dark" onclick="chgCartQty(${idx},-1)">-</button><button class="btn-sm btn-dark" onclick="chgCartQty(${idx},1)">+</button>` : `<button class="btn-sm btn-gold" onclick="editPromoFromCart(${idx})">✏️</button>`}
         <button class="btn-sm btn-red" onclick="cart.splice(${idx},1);updateCartBadge();renderCart()">🗑</button>
       </div>
     </div>
@@ -884,8 +926,8 @@ function renderCart() {
   $("cartDiscountRow").style.display = t.discount > 0 ? "flex" : "none";
   $("cartDiscountVal").textContent = "-" + money(t.discount);
   $("cartTotal").textContent = money(t.total);
-}
-
+  }
+                 
 function chgCartQty(idx, delta) {
   const item = cart[idx];
   const prod = products.find(p => p.id === item.prodId);
