@@ -137,6 +137,7 @@
   .badges-stack { position: absolute; top: 7px; left: 7px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; pointer-events: none; z-index: 2; }
   .badge { font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 99px; letter-spacing: .2px; }
   .b-promo { background: var(--green); color: #052e16; }
+  .b-promo-soq { background: #a855f7; color: #fff; }
   .b-fire { background: linear-gradient(90deg,#ef4444,#f97316); color: #fff; animation: pulseFire 1.8s infinite; }
   .b-new { background: linear-gradient(90deg,#06b6d4,#8b5cf6); color: #fff; box-shadow: 0 0 10px rgba(56,189,248,0.5); }
   .sold-out-stamp {
@@ -400,7 +401,6 @@
     <p id="zoomCaption" style="margin-top:14px;font-weight:700;font-size:15px"></p>
   </div>
 </div>
-
 <!-- MODAL PIN ADMIN -->
 <div class="modal-overlay" id="pinModal" onclick="if(event.target===this)closeModal('pinModal')">
   <div class="modal-card">
@@ -458,7 +458,12 @@
           <div><label class="lbl">Stock</label><input class="inp" id="pStock" type="number" value="20"></div>
         </div>
         <label class="lbl">Foto</label><input class="inp" id="pPhotoFile" type="file" accept="image/*">
-        <label class="check-row"><input type="checkbox" id="pPromo" checked> Apto para Promos por pares</label>
+        <label class="lbl">Apto para Promo</label>
+        <select class="inp" id="pPromoType">
+          <option value="medias">🧦 Apto Promo Medias</option>
+          <option value="soquetes">👟 Apto Promo Soquetes</option>
+          <option value="none">🚫 Sin Promo (No apto)</option>
+        </select>
         <label class="check-row"><input type="checkbox" id="pLast"> 🔥 Últimas unidades</label>
         <label class="check-row"><input type="checkbox" id="pNew"> ✨ Nuevo ingreso</label>
         <div style="display:flex;gap:8px;margin-top:12px">
@@ -475,7 +480,11 @@
           <input class="inp" id="bStock" type="number" placeholder="Stock" value="20">
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin:6px 0">
-          <label class="check-row"><input type="checkbox" id="bPromo" checked> Promo</label>
+          <select class="inp" id="bPromoType" style="padding:7px 10px;font-size:12px;width:auto">
+            <option value="medias">🧦 Promo Medias</option>
+            <option value="soquetes">👟 Promo Soquetes</option>
+            <option value="none">🚫 Sin Promo</option>
+          </select>
           <label class="check-row"><input type="checkbox" id="bLast"> 🔥 Últimas</label>
           <label class="check-row"><input type="checkbox" id="bNew" checked> ✨ Nuevo</label>
         </div>
@@ -536,6 +545,10 @@
       </div>
       <div class="adm-item">
         <strong style="font-size:14px">✨ Promos Mayoristas</strong>
+        <select class="inp" id="prType" style="margin-top:6px">
+          <option value="medias">🧦 Promo Medias</option>
+          <option value="soquetes">👟 Promo Soquetes</option>
+        </select>
         <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-top:6px">
           <input class="inp" id="prName" placeholder="Nombre promo">
           <input class="inp" id="prQty" type="number" placeholder="Pares">
@@ -558,7 +571,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig = {
+  const firebaseConfig = {
   apiKey: "AIzaSyAUbB_DO1yXiuG_bnmAORUWhLF9s77b0fc",
   authDomain: "milangel-5e52a.firebaseapp.com",
   projectId: "milangel-5e52a",
@@ -579,8 +592,8 @@ let settings = {
   whatsapps: [{ name: "Ventas 1", phone: "5491100000000" }],
   pin: "1234", lastCodeNum: 0, logoBase64: "",
   promos: [
-    { id: "p50", name: "Promo 50 Pares", qty: 50, price: 45000 },
-    { id: "p100", name: "Promo 100 Pares", qty: 100, price: 85000 }
+    { id: "p50", name: "Promo 50 Pares", qty: 50, price: 45000, type: "medias" },
+    { id: "p100", name: "Promo 100 Pares", qty: 100, price: 85000, type: "medias" }
   ]
 };
 let activeCat = "Todas", cart = [], appliedCoupon = null;
@@ -720,7 +733,11 @@ function renderCatalog() {
   const q = $("searchInput").value.trim().toLowerCase();
   const list = products.filter(p => {
     if (p.isDraft) return false;
-    if (promoMode && !p.promoEligible) return false;
+    if (promoMode) {
+      const pType = promoMode.promo.type || "medias";
+      if (pType === "soquetes" && !p.promoSoquetes) return false;
+      if (pType === "medias" && !p.promoEligible) return false;
+    }
     if (activeCat === "🔥 Últimas unidades" && !p.isLastUnits) return false;
     else if (activeCat === "✨ Nuevos ingresos" && !p.isNew) return false;
     else if (activeCat !== "Todas" && activeCat !== "🔥 Últimas unidades" && activeCat !== "✨ Nuevos ingresos" && p.category !== activeCat) return false;
@@ -735,7 +752,8 @@ function renderCatalog() {
     const rot = Number(p.rotation) || 0;
     const img = p.photo || "https://via.placeholder.com/300/141824/9ca3af?text=MILANGEL";
     const badges = [
-      p.promoEligible ? `<span class="badge b-promo">Apto Promo</span>` : "",
+      p.promoEligible ? `<span class="badge b-promo">Apto Promo Medias</span>` : "",
+      p.promoSoquetes ? `<span class="badge b-promo-soq">Apto Promo Soquetes</span>` : "",
       p.isNew ? `<span class="badge b-new">✨ NUEVO</span>` : "",
       p.isLastUnits ? `<span class="badge b-fire">🔥 ¡ÚLTIMAS UNIDADES!</span>` : "",
       picked > 0 ? `<span class="badge" style="background:var(--gold);color:#000">✓ Elegidos: ${picked}</span>` : ""
@@ -775,7 +793,9 @@ function openZoom(src, caption, rot = 0) {
 
 function openPromosModal() {
   const list = settings.promos || [];
-  $("promosListContainer").innerHTML = list.map(pr => `
+  const medias = list.filter(pr => (pr.type || "medias") === "medias");
+  const soquetes = list.filter(pr => pr.type === "soquetes");
+  const renderCard = pr => `
     <div class="adm-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <div>
         <strong style="font-size:15px">${pr.name}</strong>
@@ -786,11 +806,18 @@ function openPromosModal() {
         <button class="btn-sm btn-green" onclick="startPromoMode('${pr.id}')">Elegir</button>
       </div>
     </div>
-  `).join("");
+  `;
+  let html = "";
+  if (medias.length) {
+    html += `<div style="font-size:13px;font-weight:800;color:var(--green);margin:6px 0">🧦 Promos Medias</div>` + medias.map(renderCard).join("");
+  }
+  if (soquetes.length) {
+    html += `<div style="font-size:13px;font-weight:800;color:#c084fc;margin:12px 0 6px">👟 Promos Soquetes</div>` + soquetes.map(renderCard).join("");
+  }
+  $("promosListContainer").innerHTML = html || `<p style="text-align:center;color:var(--muted);padding:16px">No hay promos cargadas todavía.</p>`;
   openModal("promoModal");
-}
-
-function startPromoMode(promoId) {
+  }
+  function startPromoMode(promoId) {
   const promo = (settings.promos || []).find(p => p.id === promoId);
   if (!promo) return;
   promoMode = { promo, items: {} };
@@ -859,7 +886,7 @@ function confirmSurtido() {
   const note = $("surtidoNote").value.trim();
   if (surtidoTarget.mode === "full") {
     cart.push({
-      type: "promo", id: "pr_" + Date.now(), name: surtidoTarget.promo.name + " (Surtido)",
+      type: "promo", promoType: surtidoTarget.promo.type || "medias", id: "pr_" + Date.now(), name: surtidoTarget.promo.name + " (Surtido)",
       price: Number(surtidoTarget.promo.price), qty: 1,
       breakdown: [], surtidoQty: surtidoTarget.promo.qty, surtidoNote: note
     });
@@ -869,7 +896,7 @@ function confirmSurtido() {
       return { prodId: pid, code: p?.code || "", name: p?.name || "", qty: q };
     });
     cart.push({
-      type: "promo", id: "pr_" + Date.now(), name: promoMode.promo.name,
+      type: "promo", promoType: promoMode.promo.type || "medias", id: "pr_" + Date.now(), name: promoMode.promo.name,
       price: Number(promoMode.promo.price), qty: 1,
       breakdown, surtidoQty: surtidoTarget.rem, surtidoNote: note
     });
@@ -887,7 +914,7 @@ function finishPromoSelection() {
     return { prodId: pid, code: p?.code || "", name: p?.name || "", qty: q };
   });
   cart.push({
-    type: "promo", id: "pr_" + Date.now(), name: promoMode.promo.name,
+    type: "promo", promoType: promoMode.promo.type || "medias", id: "pr_" + Date.now(), name: promoMode.promo.name,
     price: Number(promoMode.promo.price), qty: 1, breakdown, surtidoQty: 0, surtidoNote: ""
   });
   promoMode = null; updatePromoBar(); renderCatalog(); updateCartBadge(); openCart();
@@ -943,7 +970,7 @@ function editPromoFromCart(idx) {
   const c = cart[idx];
   if (!c || c.type !== "promo") return;
   const baseName = c.name.replace(" (Surtido)", "");
-  const promo = (settings.promos || []).find(p => p.name === baseName) || { id: "pr_edit", name: baseName, qty: (c.surtidoQty || 0) + (c.breakdown || []).reduce((a,b) => a + b.qty, 0), price: c.price };
+  const promo = (settings.promos || []).find(p => p.name === baseName) || { id: "pr_edit", name: baseName, type: c.promoType || "medias", qty: (c.surtidoQty || 0) + (c.breakdown || []).reduce((a,b) => a + b.qty, 0), price: c.price };
   const items = {};
   (c.breakdown || []).forEach(b => { items[b.prodId] = b.qty; });
   cart.splice(idx, 1);
@@ -1035,9 +1062,8 @@ function calculateExpiration(nowMs) {
     return { expiresAt: endD.getTime() + reserveMs, isNightPaused: true };
   }
   return { expiresAt: nowMs + reserveMs, isNightPaused: false };
-}
-
-async function submitOrder() {
+  }
+  async function submitOrder() {
   const s = {
     method: $("shipMethod").value,
     sucursal: $("cSucursal").value.trim(),
@@ -1297,7 +1323,7 @@ function openOrderDetail(id) {
   `;
   openModal("orderDetailModal");
   }
-  function compressImage(file, maxW = 550, q = 0.72) {
+    function compressImage(file, maxW = 550, q = 0.72) {
   return new Promise(res => {
     const reader = new FileReader();
     reader.onload = e => {
@@ -1324,7 +1350,7 @@ function resetProdForm() {
   $("pEditId").value = "";
   $("pCode").value = formatCode((settings.lastCodeNum || 0) + 1);
   $("pName").value = ""; $("pPrice").value = ""; $("pStock").value = "20";
-  $("pPhotoFile").value = ""; $("pPromo").checked = true; $("pLast").checked = false; $("pNew").checked = false;
+  $("pPhotoFile").value = ""; $("pPromoType").value = "medias"; $("pLast").checked = false; $("pNew").checked = false;
 }
 
 async function saveSingleProduct() {
@@ -1334,9 +1360,12 @@ async function saveSingleProduct() {
   try {
     const editId = $("pEditId").value;
     const code = $("pCode").value.trim() || formatCode((settings.lastCodeNum || 0) + 1);
+    const promoType = $("pPromoType").value;
     const data = {
       code, name, category: $("pCat").value.trim() || "General", price, stock,
-      promoEligible: $("pPromo").checked, isLastUnits: $("pLast").checked, isNew: $("pNew").checked
+      promoEligible: promoType === "medias",
+      promoSoquetes: promoType === "soquetes",
+      isLastUnits: $("pLast").checked, isNew: $("pNew").checked
     };
     const file = $("pPhotoFile").files[0];
     if (file) data.photo = await compressImage(file);
@@ -1386,9 +1415,12 @@ async function publishBulkProducts() {
     let maxNum = settings.lastCodeNum || 0;
     bulkItems.forEach((it, idx) => {
       const ref = db.collection("products").doc();
+      const bPromoType = $("bPromoType").value;
       batch.set(ref, {
         code: it.code, name: it.name.trim() || ("Media " + it.code), category: cat,
-        price, stock, photo: it.photo, promoEligible: $("bPromo").checked,
+        price, stock, photo: it.photo,
+        promoEligible: bPromoType === "medias",
+        promoSoquetes: bPromoType === "soquetes",
         isLastUnits: $("bLast").checked, isNew: $("bNew").checked,
         isDraft: false, rotation: 0, createdAt: Date.now() + idx
       });
@@ -1428,7 +1460,7 @@ function renderAdminDrafts() {
       </div>
       <div style="flex:1;min-width:0;font-size:12px">
         <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><strong>${p.code || ""}</strong> · ${p.name || "Sin nombre"}</div>
-        <div style="color:var(--muted);font-size:11px">${p.category || "General"} · <span style="color:var(--gold);font-weight:700">${money(p.price)}</span></div>
+        <div style="color:var(--muted);font-size:11px">${p.category || "General"} · <span style="color:var(--gold);font-weight:700">${money(p.price)}</span> · ${p.promoSoquetes ? '<span style="color:#c084fc">👟 Soquetes</span>' : (p.promoEligible ? '<span style="color:var(--green)">🧦 Medias</span>' : 'Sin promo')}</div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">
           <button class="btn-sm btn-green" onclick="publishDraft('${p.id}')">✅ Publicar</button>
           <button class="btn-sm btn-dark" onclick="rotateProduct('${p.id}',${rot})" title="Rotar 90°">🔄</button>
@@ -1480,7 +1512,7 @@ function renderAdminCatalog() {
         </div>
         <div style="font-size:12px;min-width:0">
           <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><strong>${p.code || ""}</strong> · ${p.name}</div>
-          <span style="color:var(--gold)">${money(p.price)}</span> · Stock: ${p.stock}
+          <span style="color:var(--gold)">${money(p.price)}</span> · Stock: ${p.stock} · ${p.promoSoquetes ? '<span style="color:#c084fc">👟</span>' : (p.promoEligible ? '<span style="color:var(--green)">🧦</span>' : '🚫')}
         </div>
       </div>
       <div style="display:flex;gap:4px;flex-shrink:0">
@@ -1500,7 +1532,7 @@ function editProduct(id) {
   toggleBulkSection(false);
   $("pEditId").value = p.id; $("pCode").value = p.code || ""; $("pName").value = p.name || "";
   $("pCat").value = p.category || ""; $("pPrice").value = p.price || 0; $("pStock").value = p.stock || 0;
-  $("pPromo").checked = !!p.promoEligible; $("pLast").checked = !!p.isLastUnits; $("pNew").checked = !!p.isNew;
+  $("pPromoType").value = p.promoSoquetes ? "soquetes" : (p.promoEligible ? "medias" : "none"); $("pLast").checked = !!p.isLastUnits; $("pNew").checked = !!p.isNew;
   $("adminModal").scrollTo({ top: 0, behavior: "smooth" });
 }
 async function deleteProduct(id) { if (confirm("¿Eliminar producto?")) await db.collection("products").doc(id).delete(); }
@@ -1538,7 +1570,7 @@ function syncSettingsUI() {
   `).join("");
   $("adminPromosList").innerHTML = (settings.promos || []).map((pr, i) => `
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 0;border-bottom:1px solid var(--border)">
-      <span>${pr.name} (${pr.qty} pares · ${money(pr.price)})</span>
+      <span>${pr.type === "soquetes" ? "👟" : "🧦"} <strong>${pr.name}</strong> (${pr.qty} pares · ${money(pr.price)})</span>
       <button class="btn-sm btn-red" onclick="removePromoConfig(${i})">🗑</button>
     </div>
   `).join("");
@@ -1574,9 +1606,9 @@ async function saveSettings() {
 }
 
 async function addPromoConfig() {
-  const name = $("prName").value.trim(), qty = Number($("prQty").value), price = Number($("prPrice").value);
+  const name = $("prName").value.trim(), qty = Number($("prQty").value), price = Number($("prPrice").value), type = $("prType").value || "medias";
   if (!name || !qty || !price) return alert("Completá nombre, pares y precio.");
-  const promos = [...(settings.promos || []), { id: "pr_" + Date.now(), name, qty, price }];
+  const promos = [...(settings.promos || []), { id: "pr_" + Date.now(), name, qty, price, type }];
   await db.collection("settings").doc("main").set({ promos }, { merge: true });
   $("prName").value = ""; $("prQty").value = ""; $("prPrice").value = "";
 }
