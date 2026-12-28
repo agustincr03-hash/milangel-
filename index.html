@@ -4,83 +4,139 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>MILANGEL | Venta Mayorista de Medias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #090b10;
-    --card: #141824;
-    --card-2: #1c2233;
-    --border: rgba(255,255,255,0.09);
-    --text: #f3f4f6;
+    --bg: #0b0d14;
+    --surface: #141824;
+    --surface-2: #1c2233;
+    --card-light: #ffffff;
+    --card-ink: #111827;
+    --card-muted: #6b7280;
+    --border: rgba(255,255,255,0.1);
+    --text: #f9fafb;
     --muted: #9ca3af;
     --gold: #facc15;
+    --electric: #2563eb;
+    --coral: #ff4d6d;
     --green: #22c55e;
     --red: #ef4444;
+    --ink: #0f172a;
     --rainbow: linear-gradient(90deg, #ff3b3b, #ff9900, #ffe600, #22c55e, #06b6d4, #6366f1, #ec4899, #ff3b3b);
   }
-  body.night-mode {
-    --bg: #0b0716;
-    --card: #16102b;
-    --card-2: #21183f;
-    --border: rgba(167,139,250,0.16);
-    --muted: #b4a7d6;
-    --gold: #fde047;
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  .font-num { font-family: 'Barlow Condensed', system-ui, sans-serif; }
+  body {
+    background: var(--bg); color: var(--text);
+    padding-bottom: 96px; overflow-x: hidden; position: relative;
+    min-height: 100vh;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 90px; overflow-x: hidden; transition: background .4s ease, color .4s ease; }
 
+  /* ===== FONDO ANIMADO CON MEDIAS VOLANDO Y ESTELA ARCOÍRIS ===== */
+  .bg-socks {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    opacity: 0.22;
+  }
+  .sock-fly {
+    position: absolute; left: -120px; display: flex; align-items: center; gap: 6px;
+    animation: flyAcross linear infinite; will-change: transform;
+  }
+  .sock-trail {
+    width: 85px; height: 6px; border-radius: 99px;
+    background: linear-gradient(90deg, transparent, #ec4899, #6366f1, #06b6d4, #22c55e, #ffe600, #ff4d6d);
+    filter: blur(0.6px); opacity: 0.85;
+  }
+  .sock-ico { font-size: 20px; transform: rotate(22deg); filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
+  .sf-1 { top: 14%; animation-duration: 19s; animation-delay: -2s; }
+  .sf-2 { top: 38%; animation-duration: 24s; animation-delay: -11s; transform: scale(0.85); }
+  .sf-3 { top: 64%; animation-duration: 21s; animation-delay: -6s; }
+  .sf-4 { top: 84%; animation-duration: 27s; animation-delay: -16s; transform: scale(0.9); }
+  @keyframes flyAcross {
+    0% { transform: translate3d(-10vw, 14px, 0) rotate(-4deg); }
+    50% { transform: translate3d(55vw, -18px, 0) rotate(4deg); }
+    100% { transform: translate3d(118vw, 10px, 0) rotate(-3deg); }
+  }
+  .app-shell { position: relative; z-index: 1; }
+
+  /* ===== ANIMACIONES BASE ===== */
   @keyframes rainbowFlow {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
   }
   @keyframes pulseFire {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239,68,68,0.55); }
     50% { transform: scale(1.04); box-shadow: 0 0 12px 2px rgba(249,115,22,0.5); }
   }
   @keyframes cartBump {
     0% { transform: scale(1); }
-    40% { transform: scale(1.35); }
+    40% { transform: scale(1.38); }
     100% { transform: scale(1); }
   }
+  @keyframes cardFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shakeField {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  @keyframes floatSoft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
 
+  /* ===== BOTONES POP MILANGEL ===== */
   .btn-rainbow {
-    background: var(--rainbow);
-    background-size: 250% 250%;
-    animation: rainbowFlow 5s ease infinite;
-    color: #090b10; font-weight: 800; border: none; border-radius: 999px;
-    padding: 12px 20px; font-size: 15px; cursor: pointer; transition: transform .15s;
+    background: var(--rainbow); background-size: 250% 250%; animation: rainbowFlow 5s ease infinite;
+    color: #0b0d14; font-weight: 800; border: 2px solid #0b0d14; border-radius: 999px;
+    padding: 12px 20px; font-size: 14px; cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.35); transition: transform .14s;
   }
   .btn-rainbow:active { transform: scale(0.96); }
-  .btn-outline {
-    background: var(--card); color: var(--text); border: 2px solid var(--gold);
-    border-radius: 999px; padding: 11px 20px; font-weight: 700; font-size: 15px; cursor: pointer;
-  }
   .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; transition: transform .12s; }
   .btn-sm:active { transform: scale(0.95); }
-  .btn-dark { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-dark { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
   .btn-green { background: var(--green); color: #052e16; }
   .btn-red { background: var(--red); color: #fff; }
-  .btn-gold { background: var(--gold); color: #090b10; }
+  .btn-gold { background: var(--gold); color: #0b0d14; }
 
-  header {
-    position: sticky; top: 0; z-index: 50; background: rgba(9,11,16,0.92);
-    backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 14px; transition: background .4s ease;
+  /* ===== TOLDO MULTICOLOR DELINEADO + HEADER ===== */
+  .awning-bar {
+    width: 100%; height: 18px; display: flex; overflow: hidden;
+    border-bottom: 2.5px solid #090b10; position: sticky; top: 0; z-index: 52;
+    background: #090b10;
   }
-  body.night-mode header { background: rgba(11,7,22,0.92); }
+  .awning-bar span {
+    flex: 1; height: 100%; border-right: 2px solid #090b10;
+    border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;
+  }
+  .awning-bar span:last-child { border-right: none; }
+  header {
+    position: sticky; top: 18px; z-index: 51;
+    background: rgba(11,13,20,0.95); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 14px; border-bottom: 1px solid var(--border);
+  }
   .rainbow-line {
     height: 3px; width: 100%; background: var(--rainbow);
     background-size: 250% 250%; animation: rainbowFlow 6s ease infinite;
-    position: sticky; top: 62px; z-index: 49;
+    position: sticky; top: 77px; z-index: 50;
   }
   .icon-btn {
-    width: 42px; height: 42px; border-radius: 12px; background: var(--card);
-    border: 1px solid var(--border); color: var(--text); font-size: 20px;
+    width: 42px; height: 42px; border-radius: 12px; background: var(--surface);
+    border: 1.5px solid rgba(255,255,255,0.14); color: var(--text); font-size: 20px;
     display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative;
   }
   .logo-wrap { display: flex; align-items: center; justify-content: center; height: 42px; }
-  .logo-wrap img { max-height: 44px; max-width: 170px; object-fit: contain; mix-blend-mode: screen; }
-  .logo-fallback { font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: 0.5px; display: none; }
+  .logo-wrap img { max-height: 44px; max-width: 175px; object-fit: contain; mix-blend-mode: screen; }
+  .logo-fallback { font-size: 23px; font-weight: 900; font-style: italic; letter-spacing: 0.4px; display: none; }
   .cart-badge {
     position: absolute; top: -5px; right: -5px; background: var(--gold); color: #000;
     font-size: 11px; font-weight: 900; min-width: 20px; height: 20px; border-radius: 999px;
@@ -88,124 +144,404 @@
   }
   .bump { animation: cartBump .35s ease; }
 
+  /* ===== BARRA STICKY PROMO EN CURSO ===== */
   #promoStickyBar {
-    display: none; position: sticky; top: 65px; z-index: 48;
-    background: var(--card-2); border-bottom: 2px solid var(--gold); padding: 10px 12px;
+    display: none; position: sticky; top: 80px; z-index: 49;
+    background: var(--surface-2); border-bottom: 2px solid var(--gold); padding: 10px 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
   }
   .promo-bar-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-  .promo-progress { height: 7px; background: var(--bg); border-radius: 99px; overflow: hidden; }
-  .promo-fill { height: 100%; background: var(--green); width: 0%; transition: width .25s; }
-
-  .hero { text-align: center; padding: 20px 14px 14px; }
-  .hero h1 { font-size: 22px; font-weight: 900; line-height: 1.2; margin-bottom: 8px; }
-  .hero p { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
-  .hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .promo-btn-wrap { position: relative; display: inline-block; }
-  .free-ship-tag {
-    position: absolute; top: -11px; right: -6px; background: var(--green); color: #052e16;
-    font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 99px; box-shadow: 0 2px 8px rgba(34,197,94,0.4);
+  .promo-progress { height: 8px; background: var(--bg); border-radius: 99px; overflow: hidden; }
+  .promo-fill {
+    height: 100%; width: 0%; transition: width .3s cubic-bezier(.22,1,.36,1);
+    background: linear-gradient(90deg, #22c55e, #facc15, #22c55e); background-size: 200% 100%;
+    animation: rainbowFlow 3s linear infinite;
   }
 
-  .controls { padding: 8px 14px; }
+  /* ===== MINI-TUTORIAL ONDULADO DE NUBI (6 PASOS) ===== */
+  .tut-wrap {
+    max-width: 780px; margin: 12px auto 6px; padding: 0 12px;
+  }
+  .tut-card {
+    background: linear-gradient(180deg, rgba(20,24,36,0.92), rgba(15,19,30,0.96));
+    border: 1.5px solid rgba(255,255,255,0.12); border-radius: 20px;
+    padding: 12px 10px 10px; position: relative; overflow: hidden;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+  }
+  .tut-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 0 4px 6px;
+  }
+  .tut-title { font-size: 11px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--gold); }
+  .tut-bubble {
+    background: #fff; color: #0f172a; font-size: 12px; font-weight: 800;
+    padding: 5px 11px; border-radius: 999px; border: 2px solid #0f172a;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.3); max-width: 74%; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tut-stage { position: relative; width: 100%; height: 118px; }
+  .tut-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .tut-node { cursor: pointer; transition: transform .25s ease; }
+  .tut-node-circle { fill: #1e2436; stroke: rgba(255,255,255,0.28); stroke-width: 2; transition: all .25s ease; }
+  .tut-node.active .tut-node-circle { fill: #facc15; stroke: #0f172a; stroke-width: 2.5; }
+  .tut-node.done .tut-node-circle { fill: #22c55e; stroke: #052e16; }
+  .tut-node-num { fill: #fff; font-size: 11px; font-weight: 900; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .tut-node.active .tut-node-num { fill: #0f172a; }
+  .tut-nubi-actor {
+    position: absolute; top: 0; left: 0; width: 46px; height: 42px;
+    margin-left: -23px; margin-top: -30px; pointer-events: none; z-index: 4;
+    will-change: transform;
+  }
+  .tut-recibi-tag {
+    position: absolute; top: -16px; left: 50%; transform: translateX(-50%) scale(0);
+    background: #22c55e; color: #052e16; font-size: 9px; font-weight: 900;
+    padding: 2px 6px; border-radius: 6px; border: 1.5px solid #052e16;
+    white-space: nowrap; transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .tut-nubi-actor.show-recibi .tut-recibi-tag { transform: translateX(-50%) scale(1); }
+  /* ===== NOVEDADES (SUBTÍTULO FINITO + CARRUSEL RECTANGULAR) ===== */
+  .nov-wrap { max-width: 780px; margin: 10px auto 10px; padding: 0 12px; }
+  .nov-sub {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-bottom: 8px; color: var(--muted); font-size: 11px; font-weight: 700;
+    letter-spacing: 1.8px; text-transform: uppercase;
+  }
+  .nov-sub::before, .nov-sub::after {
+    content: ""; height: 1px; flex: 1; max-width: 90px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+  }
+  .nov-carousel { position: relative; border-radius: 16px; overflow: hidden; }
+  .nov-track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    scroll-behavior: smooth; scrollbar-width: none;
+  }
+  .nov-track::-webkit-scrollbar { display: none; }
+  .nov-slide {
+    flex: 0 0 100%; scroll-snap-align: start; min-height: 92px;
+    padding: 12px 14px; border-radius: 16px; border: 2px solid #090b10;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    position: relative; overflow: hidden; color: #fff;
+  }
+  .nov-bg-rayos { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #facc15 100%); }
+  .nov-bg-arcoiris { background: linear-gradient(120deg, #111827 0%, #312e81 50%, #ec4899 100%); }
+  .nov-bg-grilla { background: radial-gradient(circle at 80% 20%, #06b6d4, #0f172a 70%); }
+  .nov-bg-coral { background: linear-gradient(135deg, #ff4d6d 0%, #f97316 100%); }
+  .nov-bg-showroom { background: linear-gradient(135deg, #fef08a 0%, #facc15 100%); color: #0f172a; }
+  .nov-bg-damero { background: linear-gradient(135deg, #0f172a 0%, #1f2937 60%, #22c55e 140%); }
+  .nov-bg-violeta { background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%); }
+  .nov-bg-menta { background: linear-gradient(135deg, #059669 0%, #0d9488 100%); }
+  .nov-left { flex: 1; min-width: 0; }
+  .nov-tag {
+    display: inline-block; font-size: 9px; font-weight: 900; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 99px; background: rgba(0,0,0,0.3); margin-bottom: 4px;
+    letter-spacing: .5px;
+  }
+  .nov-bg-showroom .nov-tag { background: #0f172a; color: #facc15; }
+  .nov-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900; line-height: 1.15; }
+  .nov-subtxt { font-size: 11px; opacity: .9; margin-top: 2px; line-height: 1.25; }
+  .nov-code-btn {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 6px;
+    background: rgba(0,0,0,0.35); border: 1.5px dashed rgba(255,255,255,0.7);
+    color: inherit; font-weight: 800; font-size: 11px; padding: 3px 9px;
+    border-radius: 8px; cursor: pointer;
+  }
+  .nov-bg-showroom .nov-code-btn { background: rgba(255,255,255,0.6); border-color: #0f172a; }
+  .nov-right {
+    display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
+    gap: 4px; flex-shrink: 0; text-align: right;
+  }
+  .nov-timer {
+    background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.22);
+    padding: 4px 8px; border-radius: 10px; font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; letter-spacing: .5px; line-height: 1.05;
+  }
+  .nov-bg-showroom .nov-timer { background: #0f172a; color: #facc15; }
+  .nov-timer small { display: block; font-family: 'Inter', sans-serif; font-size: 8px; opacity: .8; text-transform: uppercase; }
+  .nov-slots {
+    background: rgba(255,255,255,0.18); padding: 2px 7px; border-radius: 99px;
+    font-weight: 800; white-space: nowrap;
+  }
+  .nov-bg-showroom .nov-slots { background: rgba(15,23,42,0.12); }
+  .sz-sm { font-size: 11px; }
+  .sz-md { font-size: 14px; }
+  .sz-lg { font-size: 18px; }
+  .nov-timer.sz-sm { font-size: 14px; }
+  .nov-timer.sz-md { font-size: 18px; }
+  .nov-timer.sz-lg { font-size: 22px; }
+  .nov-slots.sz-sm { font-size: 9px; }
+  .nov-slots.sz-md { font-size: 11px; }
+  .nov-slots.sz-lg { font-size: 13px; }
+  .nov-dots { display: flex; justify-content: center; gap: 6px; margin-top: 7px; }
+  .nov-dot {
+    width: 7px; height: 7px; border-radius: 99px; background: rgba(255,255,255,0.25);
+    border: none; cursor: pointer; transition: all .2s;
+  }
+  .nov-dot.active { width: 20px; background: var(--gold); }
+
+  /* ===== BOTÓN VER PROMOS ===== */
+  .promo-cta-wrap { max-width: 780px; margin: 10px auto 6px; padding: 0 12px; }
+  .promo-cta-btn {
+    width: 100%; background: var(--gold); color: #0f172a;
+    border: 2.5px solid #090b10; border-radius: 16px;
+    padding: 12px 16px; cursor: pointer; position: relative;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.4); transition: transform .14s;
+  }
+  .promo-cta-btn:active { transform: translateY(2px); }
+  .promo-cta-left { text-align: left; }
+  .promo-cta-left strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 900; }
+  .promo-cta-left span { font-size: 11px; font-weight: 700; opacity: .8; }
+  .promo-cta-badge {
+    background: #0f172a; color: #4ade80; font-size: 10px; font-weight: 900;
+    padding: 5px 10px; border-radius: 99px; white-space: nowrap;
+  }
+
+  /* ===== BUSCADOR + FILTRO STOCK + CATEGORÍAS CIRCULITOS ===== */
+  .controls { max-width: 1100px; margin: 4px auto 0; padding: 8px 12px 4px; }
+  .search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
   .search-box {
-    width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text);
-    padding: 12px 14px; border-radius: 12px; font-size: 14px; outline: none; margin-bottom: 10px;
+    flex: 1; background: var(--surface); border: 1.5px solid rgba(255,255,255,0.14); color: var(--text);
+    padding: 11px 14px; border-radius: 14px; font-size: 14px; outline: none;
   }
-  .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
-  .pills::-webkit-scrollbar { display: none; }
-  .pill {
-    white-space: nowrap; background: var(--card); color: var(--muted); border: 1px solid var(--border);
-    padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+  .search-box:focus { border-color: var(--gold); }
+  .stock-toggle-btn {
+    white-space: nowrap; background: var(--surface); color: var(--muted);
+    border: 1.5px solid rgba(255,255,255,0.14); padding: 11px 12px; border-radius: 14px;
+    font-size: 12px; font-weight: 800; cursor: pointer; transition: all .2s;
   }
-  .pill.active { background: #fff; color: #000; border-color: #fff; }
-  .pill.pill-fire { border-color: #f97316; color: #fdba74; }
-  .pill.pill-fire.active { background: linear-gradient(90deg,#ef4444,#f97316); color: #fff; border-color: transparent; }
-  .pill.pill-new { border-color: #38bdf8; color: #7dd3fc; }
-  .pill.pill-new.active { background: linear-gradient(90deg,#06b6d4,#8b5cf6); color: #fff; border-color: transparent; }
+  .stock-toggle-btn.active { background: #14532d; color: #86efac; border-color: #22c55e; }
 
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 8px 14px; }
-  @media(min-width: 720px){ .grid { grid-template-columns: repeat(4, 1fr); max-width: 1100px; margin: 0 auto; } }
+  .cat-circles {
+    display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 10px;
+    scrollbar-width: none;
+  }
+  .cat-circles::-webkit-scrollbar { display: none; }
+  .cat-circle-item {
+    flex: 0 0 auto; width: 68px; background: none; border: none; color: var(--text);
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    cursor: pointer; transition: transform .15s;
+  }
+  .cat-circle-item:active { transform: scale(0.93); }
+  .cat-ring {
+    width: 58px; height: 58px; border-radius: 50%; padding: 2.5px;
+    background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+  }
+  .cat-circle-item.active .cat-ring {
+    background: var(--rainbow); transform: scale(1.06);
+    box-shadow: 0 0 14px rgba(250,204,21,0.35);
+  }
+  .cat-circle-inner {
+    width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+    background: #1a2030; border: 2px solid var(--bg);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .cat-circle-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cat-circle-lbl {
+    font-size: 11px; font-weight: 700; color: var(--muted); text-align: center;
+    line-height: 1.15; max-width: 68px; overflow: hidden; text-overflow: ellipsis;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  .cat-circle-item.active .cat-circle-lbl { color: var(--gold); }
+
+  /* ===== CATÁLOGO (TARJETAS BLANCAS ALTO CONTRASTE) ===== */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 6px 12px 14px; }
+  @media(min-width: 720px){ .grid { grid-template-columns: repeat(4, 1fr); max-width: 1100px; margin: 0 auto; gap: 14px; } }
   .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    overflow: hidden; display: flex; flex-direction: column; position: relative; transition: transform .15s, border-color .2s;
+    background: var(--card-light); color: var(--card-ink);
+    border: 2px solid #090b10; border-radius: 18px;
+    overflow: hidden; display: flex; flex-direction: column; position: relative;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.35);
+    animation: cardFadeIn .28s ease both;
+    transition: transform .15s, border-color .2s;
   }
   .card:active { transform: scale(0.985); }
-  .card.is-last { border-color: rgba(249,115,22,0.65); }
-  .card.out-of-stock { opacity: 0.58; }
-  .card-img-wrap { position: relative; aspect-ratio: 1/1; background: #1a1f2e; overflow: hidden; cursor: zoom-in; }
+  .card.is-last { border-color: #f97316; }
+  .card.out-of-stock { opacity: 0.62; }
+  .card-img-wrap { position: relative; aspect-ratio: 1/1; background: #f3f4f6; overflow: hidden; cursor: zoom-in; }
   .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
   .badges-stack { position: absolute; top: 7px; left: 7px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; pointer-events: none; z-index: 2; }
-  .badge { font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 99px; letter-spacing: .2px; }
+  .badge { font-size: 9.5px; font-weight: 900; padding: 3px 7px; border-radius: 99px; letter-spacing: .2px; box-shadow: 0 2px 5px rgba(0,0,0,0.22); }
   .b-promo { background: var(--green); color: #052e16; }
-  .b-promo-soq { background: #a855f7; color: #fff; }
+  .b-promo-soq { background: #9333ea; color: #fff; }
   .b-fire { background: linear-gradient(90deg,#ef4444,#f97316); color: #fff; animation: pulseFire 1.8s infinite; }
-  .b-new { background: linear-gradient(90deg,#06b6d4,#8b5cf6); color: #fff; box-shadow: 0 0 10px rgba(56,189,248,0.5); }
+  .b-new { background: linear-gradient(90deg,#06b6d4,#6366f1); color: #fff; }
   .sold-out-stamp {
-    position: absolute; inset: 0; background: rgba(0,0,0,0.55); display: flex;
+    position: absolute; inset: 0; background: rgba(15,23,42,0.55); display: flex;
     align-items: center; justify-content: center; z-index: 3;
   }
   .sold-out-stamp span {
-    border: 2px solid #ef4444; color: #fecaca; background: rgba(127,29,29,0.85);
+    border: 2px solid #ef4444; color: #fecaca; background: rgba(127,29,29,0.92);
     padding: 4px 12px; border-radius: 8px; font-weight: 900; font-size: 13px; transform: rotate(-10deg);
   }
   .card-body { padding: 10px; display: flex; flex-direction: column; flex: 1; }
-  .card-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; line-height: 1.25; }
-  .card-meta { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
-  .card-price { font-size: 18px; font-weight: 900; color: var(--gold); margin-bottom: 8px; margin-top: auto; }
-  .card .btn-rainbow { width: 100%; padding: 9px; font-size: 13px; border-radius: 10px; }
-  .promo-qty-row { display: flex; gap: 6px; }
-  .promo-qty-row button { flex: 1; padding: 8px 4px; border-radius: 8px; border: none; font-weight: 800; cursor: pointer; font-size: 12px; }
+  .card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 800; color: var(--card-ink); margin-bottom: 3px; line-height: 1.22; }
+  .card-meta { font-size: 11px; color: var(--card-muted); margin-bottom: 6px; font-weight: 500; }
+  .card-price { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 8px; margin-top: auto; }
+  .card .btn-rainbow { width: 100%; padding: 9px; font-size: 13px; border-radius: 11px; box-shadow: none; }
+  .promo-qty-row { display: flex; gap: 5px; }
+  .promo-qty-row button { flex: 1; padding: 8px 4px; border-radius: 9px; border: 1.5px solid #0f172a; font-weight: 800; cursor: pointer; font-size: 12px; }
 
+  /* ===== MODALES DESLIZABLES CON BLUR ===== */
   .modal-overlay {
-    display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.78);
-    backdrop-filter: blur(5px); justify-content: center; align-items: flex-start;
-    padding: 16px 12px; overflow-y: auto;
+    display: none; position: fixed; inset: 0; z-index: 100; background: rgba(5,7,12,0.8);
+    backdrop-filter: blur(7px); justify-content: center; align-items: flex-end;
+    padding: 14px 10px 0; overflow-y: auto;
   }
+  @media(min-width: 600px){ .modal-overlay { align-items: flex-start; padding: 24px 14px; } }
   .modal-overlay.open { display: flex; }
   .modal-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-    width: 100%; max-width: 480px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-    margin-bottom: 40px; position: relative;
+    background: var(--surface); border: 1.5px solid rgba(255,255,255,0.14);
+    border-radius: 22px 22px 0 0; width: 100%; max-width: 500px; padding: 18px 16px 22px;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.65); position: relative;
+    max-height: 92vh; overflow-y: auto;
+    animation: slideUpModal .26s cubic-bezier(.22,1,.36,1);
   }
-  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .modal-head h2 { font-size: 18px; font-weight: 800; }
-  .close-x { background: var(--card-2); border: none; color: var(--text); width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+  @media(min-width: 600px){ .modal-card { border-radius: 22px; margin-bottom: 30px; } }
+  @keyframes slideUpModal {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .modal-head h2 { font-size: 18px; font-weight: 900; }
+  .close-x { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; }
 
-  label.lbl { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
+  /* ===== PROMOS MODAL (NUBI CURIOSA + 2 PESTAÑAS CUADRADAS + FLECHITA) ===== */
+  .promo-nubi-top { display: flex; flex-direction: column; align-items: center; margin-top: -6px; margin-bottom: 8px; }
+  .nubi-curious-eye { animation: lookSideToSide 3.2s ease-in-out infinite; }
+  @keyframes lookSideToSide {
+    0%, 100% { transform: translate(-2px, 1.5px); }
+    50% { transform: translate(2.5px, 1.5px); }
+  }
+  .promo-tabs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .promo-sq-tab {
+    background: var(--surface-2); border: 2px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 12px 8px; text-align: center; cursor: pointer;
+    color: var(--muted); font-weight: 800; font-size: 13px; transition: all .2s;
+  }
+  .promo-sq-tab span { display: block; font-size: 22px; margin-bottom: 4px; }
+  .promo-sq-tab.active-medias { background: #14532d; border-color: #22c55e; color: #fff; box-shadow: 0 0 14px rgba(34,197,94,0.25); }
+  .promo-sq-tab.active-soquetes { background: #3b0764; border-color: #c084fc; color: #fff; box-shadow: 0 0 14px rgba(192,132,252,0.25); }
+  .promo-scroll-wrap { position: relative; }
+  .promo-list-scroll { max-height: 44vh; overflow-y: auto; padding-right: 2px; }
+  .promo-scroll-hint {
+    position: sticky; bottom: 4px; left: 100%; width: fit-content; margin-left: auto;
+    background: var(--gold); color: #0f172a; border: 1.5px solid #090b10;
+    font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 99px;
+    cursor: pointer; display: none; animation: floatSoft 1.4s ease-in-out infinite;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+  }
+  .promo-ship-foot {
+    margin-top: 12px; background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.45);
+    color: #86efac; border-radius: 12px; padding: 9px 12px; font-size: 12px;
+    font-weight: 700; text-align: center;
+  }
+
+  /* ===== CARRITO STICKY CON NUBI LUPA -> PULGAR ARRIBA ===== */
+  .cart-sticky-foot {
+    position: sticky; bottom: -22px; background: var(--surface);
+    border-top: 1px solid var(--border); padding: 12px 0 6px; margin-top: 8px;
+  }
+  .cart-nubi-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .cart-nubi-box { width: 64px; height: 60px; flex-shrink: 0; position: relative; }
+  .cart-nubi-box.tossing .nubi-lupa-g {
+    transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .55s ease;
+    transform: translate(34px, -28px) rotate(120deg); opacity: 0;
+  }
+  .cart-nubi-box .nubi-thumb-g { opacity: 0; transform: scale(0.3); transition: all .3s cubic-bezier(.34,1.56,.64,1); transform-origin: 48px 34px; }
+  .cart-nubi-box.tossing .nubi-thumb-g { opacity: 1; transform: scale(1); }
+  .cart-empty-nubi { text-align: center; padding: 18px 10px; color: var(--muted); }
+  .cart-empty-nubi svg { animation: floatSoft 2.8s ease-in-out infinite; }
+
+  /* ===== DATOS DE ENVÍO: DNI + WHATSAPP APILADOS + NUBI ESCRIBIENDO ===== */
+  label.lbl { display: block; font-size: 12px; color: var(--muted); margin: 9px 0 4px; font-weight: 600; }
   input.inp, select.inp, textarea.inp {
-    width: 100%; background: #0d1018; border: 1px solid var(--border); color: var(--text);
-    padding: 11px 12px; border-radius: 10px; font-size: 14px; outline: none;
+    width: 100%; background: #0d1018; border: 1.5px solid rgba(255,255,255,0.12); color: var(--text);
+    padding: 10px 12px; border-radius: 11px; font-size: 14px; outline: none; transition: border-color .2s;
   }
   input.inp:focus, select.inp:focus, textarea.inp:focus { border-color: var(--gold); }
+  input.inp.field-error, select.inp.field-error {
+    border-color: var(--red) !important; background: rgba(239,68,68,0.09);
+    animation: shakeField .38s ease;
+  }
+  .field-hint-err { color: #fca5a5; font-size: 11px; font-weight: 700; margin-top: 3px; display: none; }
+  .field-hint-err.show { display: block; }
+  .ship-nubi-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 10px; align-items: center; margin-top: 4px; }
+  .ship-nubi-side {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px;
+    padding: 10px 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .ship-nubi-msg { font-size: 10.5px; color: #fde047; font-weight: 700; line-height: 1.2; min-height: 26px; }
+  /* Animación de escritura de Nubi: SOLO activa cuando tiene .is-writing */
+  .nubi-pen-arm { transform-origin: 48px 42px; }
+  .ship-nubi-side.is-writing .nubi-pen-arm { animation: nubiWriteArm .24s ease-in-out infinite alternate; }
+  .nubi-write-sparks { opacity: 0; transition: opacity .15s; }
+  .ship-nubi-side.is-writing .nubi-write-sparks { opacity: 1; animation: nubiSpark .35s ease-in-out infinite alternate; }
+  @keyframes nubiWriteArm {
+    0% { transform: translate(0, 0) rotate(-10deg); }
+    100% { transform: translate(-4px, 3px) rotate(12deg); }
+  }
+  @keyframes nubiSpark {
+    0% { transform: scale(0.8); opacity: .5; }
+    100% { transform: scale(1.2); opacity: 1; }
+  }
+
+  /* ===== PAGO / ALIAS CON NUBI INTEGRADA ===== */
+  .pay-card-nubi {
+    background: #0d1018; border: 1.5px solid rgba(255,255,255,0.14);
+    border-radius: 16px; padding: 12px; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .pay-nubi-col { width: 78px; flex-shrink: 0; text-align: center; }
+  .pay-nubi-bubble {
+    background: #fff; color: #0f172a; font-size: 10px; font-weight: 800;
+    padding: 4px 7px; border-radius: 10px; line-height: 1.2; margin-top: 4px;
+    border: 1.5px solid #090b10;
+  }
+  .pay-info-col { flex: 1; min-width: 0; text-align: left; }
+
+  /* ===== ADMIN & UTILIDADES ===== */
   .check-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; cursor: pointer; }
   .check-row input { width: 17px; height: 17px; accent-color: var(--gold); }
-
   .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
-  .tab-btn { flex: 1; white-space: nowrap; padding: 9px 10px; border-radius: 10px; background: var(--card-2); color: var(--muted); border: 1px solid var(--border); font-weight: 700; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .tab-btn { flex: 0 0 auto; white-space: nowrap; padding: 8px 11px; border-radius: 10px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); font-weight: 700; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 5px; }
   .tab-btn.active { background: var(--gold); color: #000; border-color: var(--gold); }
   .draft-badge { background: var(--red); color: #fff; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 99px; display: none; }
   .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 12px; }
-  .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
+  .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
   .stat-box small { display: block; font-size: 10px; color: var(--muted); margin-bottom: 3px; }
   .stat-box strong { font-size: 15px; color: var(--gold); }
-  .adm-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+  .adm-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
   .adm-thumb { width: 52px; height: 52px; border-radius: 10px; overflow: hidden; background: #0d1018; border: 1px solid var(--border); flex-shrink: 0; }
   .adm-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s ease; }
   .pause-alert { background: rgba(239,68,68,0.18); border: 1px solid var(--red); color: #fecaca; padding: 10px; border-radius: 12px; font-size: 12px; font-weight: 700; margin-bottom: 10px; text-align: center; }
   .bulk-row { display: flex; gap: 8px; align-items: center; background: #0d1018; padding: 8px; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border); }
   .bulk-row img { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
 
+  /* ===== ALERTA / TOAST PROPIA DE MILANGEL ===== */
+  #milToast {
+    position: fixed; top: 88px; left: 50%; transform: translate(-50%, -20px);
+    z-index: 300; background: #0f172a; color: #fff;
+    border: 2px solid var(--gold); border-radius: 14px;
+    padding: 10px 16px; font-size: 13px; font-weight: 700;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.65); max-width: 90vw; text-align: center;
+    opacity: 0; pointer-events: none; transition: all .25s ease;
+  }
+  #milToast.show { opacity: 1; transform: translate(-50%, 0); }
+  #milToast.is-err { border-color: var(--red); background: #2a0e14; color: #fecaca; }
+  #milToast.is-ok { border-color: var(--green); background: #082716; color: #bbf7d0; }
+
   #waFloatBtn {
     position: fixed; bottom: 16px; right: 16px; z-index: 45; background: var(--green); color: #052e16;
-    font-weight: 800; font-size: 14px; padding: 12px 16px; border-radius: 999px; border: none;
+    font-weight: 800; font-size: 14px; padding: 12px 16px; border-radius: 999px; border: 2px solid #052e16;
     box-shadow: 0 6px 20px rgba(34,197,94,0.4); cursor: pointer; display: flex; align-items: center; gap: 6px;
   }
   #scrollTopBtn {
     display: none; position: fixed; bottom: 72px; right: 18px; z-index: 45;
-    width: 40px; height: 40px; border-radius: 50%; background: var(--card-2); color: var(--text);
-    border: 1px solid var(--border); font-size: 18px; font-weight: 900; cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); color: var(--text);
+    border: 1.5px solid var(--border); font-size: 18px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
   }
   .flying-sock {
     position: fixed; z-index: 999; font-size: 26px; pointer-events: none;
@@ -215,64 +551,190 @@
 </style>
 </head>
 <body>
-<header>
-  <button class="icon-btn" onclick="openModal('menuModal')">☰</button>
-  <div class="logo-wrap">
-    <img id="brandLogo" src="logo.jpg" alt="Milangel" onerror="this.style.display='none';document.getElementById('brandFallback').style.display='block';">
-    <span id="brandFallback" class="logo-fallback">🌈 Milangel</span>
-  </div>
-  <button class="icon-btn" id="cartIconBtn" onclick="openCart()">
-    🛒 <span class="cart-badge" id="cartBadge">0</span>
-  </button>
-</header>
-<div class="rainbow-line"></div>
-<div id="promoStickyBar">
-  <div class="promo-bar-top">
-    <strong id="promoBarText" style="font-size:13px;color:var(--gold)">Promo: 0 / 50 pares</strong>
-    <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <button class="btn-sm btn-dark" onclick="openPromoDetailModal()">👁️ Ver</button>
-      <button class="btn-sm btn-gold" onclick="openSurtidoModal('complete')">🎲 Surtido</button>
-      <button class="btn-sm btn-green" id="promoFinishBtn" style="display:none" onclick="finishPromoSelection()">✅ Listo</button>
-      <button class="btn-sm btn-red" onclick="cancelPromoMode()">✕</button>
-    </div>
-  </div>
-  <div class="promo-progress"><div class="promo-fill" id="promoBarFill"></div></div>
+<!-- Fondo animado con medias volando y estela de arcoíris -->
+<div class="bg-socks" aria-hidden="true">
+  <div class="sock-fly sf-1"><div class="sock-trail"></div><span class="sock-ico">🧦</span></div>
+  <div class="sock-fly sf-2"><div class="sock-trail"></div><span class="sock-ico">🧦</span></div>
+  <div class="sock-fly sf-3"><div class="sock-trail"></div><span class="sock-ico">🧦</span></div>
+  <div class="sock-fly sf-4"><div class="sock-trail"></div><span class="sock-ico">🧦</span></div>
 </div>
 
-<section class="hero">
-  <h1>¡Venta Mayorista de Medias a Todo el País!</h1>
-  <p>Envíos por Correo Argentino y Vía Cargo · Packs cerrados y Promos por pares</p>
-  <div class="hero-btns">
-    <button class="btn-rainbow" onclick="document.getElementById('catalogSection').scrollIntoView({behavior:'smooth'})">Ver Catálogo</button>
-    <div class="promo-btn-wrap">
-      <span class="free-ship-tag">🚚 ENVÍO GRATIS</span>
-      <button class="btn-outline" onclick="openPromosModal()">✨ Ver Promos</button>
-    </div>
+<div class="app-shell">
+  <!-- Toldo multicolor delineado -->
+  <div class="awning-bar" aria-hidden="true">
+    <span style="background:#ff4d6d"></span>
+    <span style="background:#f97316"></span>
+    <span style="background:#facc15"></span>
+    <span style="background:#22c55e"></span>
+    <span style="background:#06b6d4"></span>
+    <span style="background:#2563eb"></span>
+    <span style="background:#a855f7"></span>
+    <span style="background:#ec4899"></span>
   </div>
-</section>
 
-<section class="controls" id="catalogSection">
-  <input class="search-box" id="searchInput" placeholder="🔍 Buscar modelo o código (ej. M-0001)..." oninput="renderCatalog()">
-  <div class="pills" id="categoryPills"></div>
-</section>
+  <header>
+    <button class="icon-btn" onclick="openModal('menuModal')" aria-label="Menú">☰</button>
+    <div class="logo-wrap">
+      <img id="brandLogo" src="logo.jpg" alt="Milangel" onerror="this.style.display='none';document.getElementById('brandFallback').style.display='block';">
+      <span id="brandFallback" class="logo-fallback">🌈 Milangel</span>
+    </div>
+    <button class="icon-btn" id="cartIconBtn" onclick="openCart()" aria-label="Carrito">
+      🛒 <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </header>
+  <div class="rainbow-line"></div>
 
-<main class="grid" id="catalogGrid"></main>
+  <!-- Barra sticky cuando se arma una promo -->
+  <div id="promoStickyBar">
+    <div class="promo-bar-top">
+      <strong id="promoBarText" style="font-size:13px;color:var(--gold)">Promo: 0 / 50 pares</strong>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn-sm btn-dark" onclick="openPromoDetailModal()">👁️ Ver</button>
+        <button class="btn-sm btn-gold" onclick="openSurtidoModal('complete')">🎲 Surtido</button>
+        <button class="btn-sm btn-green" id="promoFinishBtn" style="display:none" onclick="finishPromoSelection()">✅ Listo</button>
+        <button class="btn-sm btn-red" onclick="cancelPromoMode()">✕</button>
+      </div>
+    </div>
+    <div class="promo-progress"><div class="promo-fill" id="promoBarFill"></div></div>
+  </div>
 
-<footer><span onclick="handleSecretTap()">©</span> 2026 MILANGEL · Todos los derechos reservados</footer>
+  <!-- MINI-TUTORIAL ONDULADO DE NUBI (6 PASOS) -->
+  <section class="tut-wrap" id="tutorialSection">
+    <div class="tut-card">
+      <div class="tut-head">
+        <span class="tut-title">✨ Cómo comprar</span>
+        <div class="tut-bubble" id="tutBubble">1. Elegí los pares que te gustan</div>
+      </div>
+      <div class="tut-stage" id="tutStage">
+        <svg class="tut-svg" viewBox="0 0 360 112" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="tutWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff4d6d"/>
+              <stop offset="25%" stop-color="#facc15"/>
+              <stop offset="50%" stop-color="#22c55e"/>
+              <stop offset="75%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+          <!-- Camino ondulado suave -->
+          <path id="tutWaveBg" d="M 30 34 C 55 34, 65 82, 92 82 C 118 82, 130 34, 156 34 C 182 34, 194 82, 220 82 C 246 82, 258 34, 284 34 C 306 34, 314 78, 334 78"
+                fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 6"/>
+          <path id="tutWavePath" d="M 30 34 C 55 34, 65 82, 92 82 C 118 82, 130 34, 156 34 C 182 34, 194 82, 220 82 C 246 82, 258 34, 284 34 C 306 34, 314 78, 334 78"
+                fill="none" stroke="url(#tutWaveGrad)" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- 6 Nodos clicables -->
+          <g class="tut-node active" data-step="0" onclick="jumpTutorialStep(0)">
+            <circle class="tut-node-circle" cx="30" cy="34" r="13"/>
+            <text class="tut-node-num" x="30" y="34" id="tutNodeLbl0">🧦</text>
+          </g>
+          <g class="tut-node" data-step="1" onclick="jumpTutorialStep(1)">
+            <circle class="tut-node-circle" cx="92" cy="82" r="13"/>
+            <text class="tut-node-num" x="92" y="82" id="tutNodeLbl1">2</text>
+          </g>
+          <g class="tut-node" data-step="2" onclick="jumpTutorialStep(2)">
+            <circle class="tut-node-circle" cx="156" cy="34" r="13"/>
+            <text class="tut-node-num" x="156" y="34" id="tutNodeLbl2">3</text>
+          </g>
+          <g class="tut-node" data-step="3" onclick="jumpTutorialStep(3)">
+            <circle class="tut-node-circle" cx="220" cy="82" r="13"/>
+            <text class="tut-node-num" x="220" y="82" id="tutNodeLbl3">4</text>
+          </g>
+          <g class="tut-node" data-step="4" onclick="jumpTutorialStep(4)">
+            <circle class="tut-node-circle" cx="284" cy="34" r="13"/>
+            <text class="tut-node-num" x="284" y="34" id="tutNodeLbl4">5</text>
+          </g>
+          <g class="tut-node" data-step="5" onclick="jumpTutorialStep(5)">
+            <circle class="tut-node-circle" cx="334" cy="78" r="13"/>
+            <text class="tut-node-num" x="334" y="78" id="tutNodeLbl5">6</text>
+          </g>
+        </svg>
 
-<button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+        <!-- Nubi recorriendo la onda -->
+        <div class="tut-nubi-actor" id="tutNubiActor">
+          <div class="tut-recibi-tag">📦 Recibí</div>
+          <svg viewBox="0 0 80 72" width="46" height="42">
+            <defs>
+              <linearGradient id="nubiBodyT" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#dbeafe"/>
+              </linearGradient>
+            </defs>
+            <!-- Arcoíris lateral -->
+            <path d="M52 24 C66 20, 74 30, 72 44" fill="none" stroke="#ff4d6d" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M51 28 C63 25, 69 33, 68 45" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M50 32 C60 30, 64 36, 63 46" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Gorrito (solo visible en paso 6) -->
+            <g id="tutNubiHat" style="opacity:0;transition:opacity .25s">
+              <path d="M24 22 C26 10, 48 10, 50 22 Z" fill="#2563eb" stroke="#0f172a" stroke-width="2.2"/>
+              <path d="M22 22 L54 22 C56 22, 58 25, 52 26 L22 25 Z" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+            </g>
+            <!-- Cuerpo nube -->
+            <path d="M20 52 C11 52, 8 42, 15 36 C13 26, 24 19, 34 22 C41 16, 54 20, 56 30 C64 32, 65 44, 58 50 C55 53, 25 53, 20 52 Z"
+                  fill="url(#nubiBodyT)" stroke="#1e293b" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Brillo y mejillas -->
+            <path d="M23 28 C27 24, 33 24, 36 26" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="24" cy="42" rx="3.4" ry="2" fill="#fda4af" opacity=".8"/>
+            <ellipse cx="48" cy="42" rx="3.4" ry="2" fill="#fda4af" opacity=".8"/>
+            <!-- Ojitos brillantes y sonrisa -->
+            <circle cx="30" cy="37" r="2.7" fill="#0f172a"/><circle cx="31" cy="36" r="1" fill="#fff"/>
+            <circle cx="43" cy="37" r="2.7" fill="#0f172a"/><circle cx="44" cy="36" r="1" fill="#fff"/>
+            <path d="M33 42 Q36.5 46 40 42" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOVEDADES (SUBTÍTULO FINITO + CARRUSEL DESLIZABLE CADA 20s) -->
+  <section class="nov-wrap" id="novedadesSection">
+    <div class="nov-sub">Novedades</div>
+    <div class="nov-carousel">
+      <div class="nov-track" id="novTrack"></div>
+    </div>
+    <div class="nov-dots" id="novDots"></div>
+  </section>
+
+  <!-- BOTÓN VER PROMOS -->
+  <section class="promo-cta-wrap">
+    <button class="promo-cta-btn" onclick="openPromosModal()">
+      <div class="promo-cta-left">
+        <strong>✨ Ver Promos Mayoristas</strong>
+        <span>Promo Medias y Promo Soquetes · Elegí tus pares o Surtido</span>
+      </div>
+      <span class="promo-cta-badge">🚚 ENVÍO GRATIS</span>
+    </button>
+  </section>
+
+  <!-- BUSCADOR + SOLO CON STOCK + CATEGORÍAS EN CIRCULITOS -->
+  <section class="controls" id="catalogSection">
+    <div class="search-row">
+      <input class="search-box" id="searchInput" placeholder="🔍 Buscar modelo, color o código (ej. M-0001)..." oninput="renderCatalog()">
+      <button class="stock-toggle-btn" id="stockOnlyBtn" onclick="toggleStockOnly()">📦 Con stock</button>
+    </div>
+    <div class="cat-circles" id="categoryCircles"></div>
+  </section>
+
+  <!-- GRILLA DE PRODUCTOS -->
+  <main class="grid" id="catalogGrid"></main>
+
+  <footer><span onclick="handleSecretTap()">©</span> 2026 MILANGEL · Todos los derechos reservados</footer>
+</div><!-- /.app-shell -->
+
+<!-- TOAST PROPIO DE MILANGEL -->
+<div id="milToast" role="status"></div>
+
+<button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Subir">↑</button>
 <button id="waFloatBtn" onclick="openDirectWA()">💬 Hacé tu pedido</button>
 
-<!-- MODAL BIENVENIDA -->
-<div class="modal-overlay" id="welcomeModal">
+<!-- MODAL DATOS RÁPIDOS (OPCIONAL DESDE EL MENÚ) -->
+<div class="modal-overlay" id="welcomeModal" onclick="if(event.target===this)closeModal('welcomeModal')">
   <div class="modal-card">
-    <div class="modal-head"><h2>👋 ¡Bienvenido a MILANGEL!</h2></div>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:8px">Completá estos datos rápidos para agilizar tu pedido mayorista.</p>
+    <div class="modal-head"><h2>👤 Mis datos rápidos</h2><button class="close-x" onclick="closeModal('welcomeModal')">✕</button></div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:8px">Guardá tu nombre y provincia para completar más rápido tus envíos.</p>
     <label class="lbl">Nombre y Apellido (de quien abona)</label>
     <input class="inp" id="wName" placeholder="Ej: Juan Pérez">
     <label class="lbl">Provincia</label>
     <input class="inp" id="wProv" placeholder="Ej: Buenos Aires">
-    <button class="btn-rainbow" style="width:100%;margin-top:16px" onclick="saveWelcome()">Entrar a la tienda</button>
+    <button class="btn-rainbow" style="width:100%;margin-top:16px" onclick="saveWelcome()">Guardar datos</button>
   </div>
 </div>
 
@@ -282,21 +744,64 @@
     <div class="modal-head"><h2>Menú MILANGEL</h2><button class="close-x" onclick="closeModal('menuModal')">✕</button></div>
     <div style="display:flex;flex-direction:column;gap:10px">
       <button class="btn-sm btn-dark" style="padding:12px;font-size:14px;text-align:left" onclick="closeModal('menuModal');openPromosModal()">✨ Ver Promos Mayoristas (Envío Gratis)</button>
-      <button class="btn-sm btn-dark" style="padding:12px;font-size:14px;text-align:left" onclick="closeModal('menuModal');openModal('welcomeModal')">👤 Cambiar mis datos</button>
+      <button class="btn-sm btn-dark" style="padding:12px;font-size:14px;text-align:left" onclick="closeModal('menuModal');openModal('welcomeModal')">👤 Mis datos rápidos</button>
       <button class="btn-sm btn-dark" style="padding:12px;font-size:14px;text-align:left" onclick="closeModal('menuModal');openDirectWA()">💬 Consultar por WhatsApp</button>
-      <button class="btn-sm btn-dark" id="themeToggleBtn" style="padding:12px;font-size:14px;text-align:left" onclick="toggleThemeManual()">🌙 Tema: Automático</button>
       <button class="btn-sm btn-gold" id="openAdminMenuBtn" style="display:none;padding:12px;font-size:14px;text-align:left" onclick="closeModal('menuModal');openAdminTrigger()">⚙️ Panel Administrador</button>
       <button class="btn-sm btn-red" id="logoutAdminMenuBtn" style="display:none;padding:12px;font-size:13px;text-align:left" onclick="closeModal('menuModal');logoutAdminSession()">🚪 Cerrar sesión Admin</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL PROMOS -->
+<!-- MODAL PROMOS (NUBI CURIOSA ARRIBA + 2 PESTAÑAS CUADRADAS + FLECHA DESPLAZABLE) -->
 <div class="modal-overlay" id="promoModal" onclick="if(event.target===this)closeModal('promoModal')">
   <div class="modal-card">
     <div class="modal-head"><h2>✨ Promos por Pares</h2><button class="close-x" onclick="closeModal('promoModal')">✕</button></div>
-    <p style="font-size:12px;color:var(--green);margin-bottom:12px">🚚 ¡Las promos incluyen envío GRATIS por Correo Argentino!</p>
-    <div id="promosListContainer"></div>
+    <div class="promo-nubi-top">
+      <svg viewBox="0 0 110 74" width="94" height="64" aria-hidden="true">
+        <defs>
+          <linearGradient id="nubiPromoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#e0f2fe"/>
+          </linearGradient>
+        </defs>
+        <!-- Mini arcoíris atravesando al costado -->
+        <path d="M74 20 C94 16, 102 30, 98 48" fill="none" stroke="#ff4d6d" stroke-width="4" stroke-linecap="round"/>
+        <path d="M72 25 C89 22, 96 34, 93 49" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+        <path d="M70 30 C84 28, 90 38, 88 50" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+        <path d="M68 35 C79 34, 84 41, 82 51" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+        <!-- Cuerpo nube -->
+        <path d="M24 58 C12 58, 9 45, 18 38 C16 25, 30 16, 44 20 C53 12, 70 17, 73 30 C83 33, 84 48, 75 55 C70 59, 30 59, 24 58 Z"
+              fill="url(#nubiPromoGrad)" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M28 28 C33 23, 41 22, 46 25" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="30" cy="46" rx="4.2" ry="2.4" fill="#fda4af" opacity=".8"/>
+        <ellipse cx="62" cy="46" rx="4.2" ry="2.4" fill="#fda4af" opacity=".8"/>
+        <!-- Ojitos mirando hacia abajo de lado a lado -->
+        <g>
+          <circle cx="38" cy="40" r="4.4" fill="#fff" stroke="#0f172a" stroke-width="1.6"/>
+          <circle cx="54" cy="40" r="4.4" fill="#fff" stroke="#0f172a" stroke-width="1.6"/>
+          <g class="nubi-curious-eye">
+            <circle cx="38" cy="41" r="2.2" fill="#0f172a"/>
+            <circle cx="38.8" cy="40.2" r="0.8" fill="#fff"/>
+            <circle cx="54" cy="41" r="2.2" fill="#0f172a"/>
+            <circle cx="54.8" cy="40.2" r="0.8" fill="#fff"/>
+          </g>
+        </g>
+        <path d="M42 47 Q46 51 50 47" fill="none" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="promo-tabs-grid">
+      <button class="promo-sq-tab active-medias" id="tabPromoMedias" onclick="switchPromoTab('medias')">
+        <span>🧦</span>Promo Medias
+      </button>
+      <button class="promo-sq-tab" id="tabPromoSoquetes" onclick="switchPromoTab('soquetes')">
+        <span>👟</span>Promo Soquetes
+      </button>
+    </div>
+    <div class="promo-scroll-wrap">
+      <div class="promo-list-scroll" id="promosListContainer" onscroll="checkPromoScrollHint()"></div>
+      <button class="promo-scroll-hint" id="promoScrollHint" onclick="scrollPromosDown()">Más promos ↓</button>
+    </div>
+    <div class="promo-ship-foot">🚚 Los envíos gratis son únicamente con Correo Argentino</div>
   </div>
 </div>
 
@@ -309,21 +814,13 @@
     <button class="btn-rainbow" style="width:100%;margin-top:14px" onclick="confirmSurtido()">Agregar Surtido al Carrito</button>
   </div>
 </div>
-
-<!-- MODAL DETALLE PROMO EN CURSO -->
-<div class="modal-overlay" id="promoDetailModal" onclick="if(event.target===this)closeModal('promoDetailModal')">
-  <div class="modal-card">
-    <div class="modal-head"><h2>🧦 Elegidos en la Promo</h2><button class="close-x" onclick="closeModal('promoDetailModal')">✕</button></div>
-    <div id="promoDetailList" style="max-height:55vh;overflow-y:auto"></div>
-  </div>
-</div>
-
-<!-- MODAL CARRITO -->
+<!-- MODAL CARRITO (NUBI CON LUPA -> PULGAR ARRIBA EN PIE STICKY) -->
 <div class="modal-overlay" id="cartModal" onclick="if(event.target===this)closeModal('cartModal')">
   <div class="modal-card">
     <div class="modal-head"><h2>🛒 Tu Pedido</h2><button class="close-x" onclick="closeModal('cartModal')">✕</button></div>
-    <div id="cartItems" style="max-height:42vh;overflow-y:auto;margin-bottom:12px"></div>
-    <div style="background:var(--card-2);padding:10px;border-radius:12px;margin-bottom:12px">
+    <div id="cartItems" style="max-height:40vh;overflow-y:auto;margin-bottom:10px"></div>
+
+    <div id="cartCouponBox" style="background:var(--surface-2);padding:10px;border-radius:12px;margin-bottom:8px">
       <label class="lbl" style="margin-top:0">🎟️ ¿Tenés un código de descuento?</label>
       <div style="display:flex;gap:6px">
         <input class="inp" id="couponInput" placeholder="Ej: CODIGO123" style="text-transform:uppercase">
@@ -331,58 +828,195 @@
       </div>
       <div id="couponMsg" style="font-size:12px;margin-top:6px"></div>
     </div>
-    <div style="font-size:14px;display:flex;flex-direction:column;gap:4px;margin-bottom:14px">
-      <div style="display:flex;justify-content:space-between;color:var(--muted)"><span>Subtotal:</span><span id="cartSubtotal">$0</span></div>
-      <div id="cartDiscountRow" style="display:none;justify-content:space-between;color:var(--green)"><span>Descuento cupón:</span><span id="cartDiscountVal">-$0</span></div>
-      <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:900;color:var(--gold)"><span>Total:</span><span id="cartTotal">$0</span></div>
+
+    <div class="cart-sticky-foot" id="cartStickyFoot">
+      <div class="cart-nubi-row">
+        <div class="cart-nubi-box" id="cartNubiBox">
+          <svg viewBox="0 0 88 78" width="64" height="60" aria-hidden="true">
+            <defs>
+              <linearGradient id="nubiCartG" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#dbeafe"/>
+              </linearGradient>
+            </defs>
+            <path d="M56 18 C72 15, 79 26, 76 42" fill="none" stroke="#ff4d6d" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M55 23 C69 21, 74 30, 72 43" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M54 28 C65 26, 70 34, 68 44" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M18 54 C9 54, 7 43, 14 37 C13 26, 25 18, 37 22 C44 15, 58 19, 60 30 C68 33, 69 45, 62 51 C58 55, 24 55, 18 54 Z"
+                  fill="url(#nubiCartG)" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+            <ellipse cx="24" cy="44" rx="3.4" ry="2" fill="#fda4af" opacity=".8"/>
+            <ellipse cx="50" cy="44" rx="3.4" ry="2" fill="#fda4af" opacity=".8"/>
+            <circle cx="31" cy="38" r="2.8" fill="#0f172a"/><circle cx="32" cy="37" r="1" fill="#fff"/>
+            <circle cx="44" cy="38" r="2.8" fill="#0f172a"/><circle cx="45" cy="37" r="1" fill="#fff"/>
+            <path d="M34 44 Q37.5 47 41 44" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Lupa (sale volando al finalizar) -->
+            <g class="nubi-lupa-g">
+              <line x1="60" y1="54" x2="72" y2="66" stroke="#92400e" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="53" cy="47" r="10" fill="rgba(186,230,253,0.55)" stroke="#0f172a" stroke-width="2.6"/>
+              <path d="M48 43 Q51 40 55 42" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <!-- Pulgar arriba (aparece al finalizar) -->
+            <g class="nubi-thumb-g">
+              <circle cx="64" cy="40" r="14" fill="#22c55e" stroke="#052e16" stroke-width="2.2"/>
+              <text x="64" y="45" text-anchor="middle" font-size="15">👍</text>
+            </g>
+          </svg>
+        </div>
+        <div style="flex:1;font-size:13px;display:flex;flex-direction:column;gap:3px">
+          <div id="cartNubiHint" style="font-size:11px;color:#7dd3fc;font-weight:700">🔍 Revisando tus pares...</div>
+          <div style="display:flex;justify-content:space-between;color:var(--muted)"><span>Subtotal:</span><span id="cartSubtotal">$0</span></div>
+          <div id="cartDiscountRow" style="display:none;justify-content:space-between;color:var(--green)"><span>Descuento cupón:</span><span id="cartDiscountVal">-$0</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:900;color:var(--gold)" class="font-num"><span>Total:</span><span id="cartTotal">$0</span></div>
+        </div>
+      </div>
+      <button class="btn-rainbow" id="cartGoCheckoutBtn" style="width:100%" onclick="openCheckoutWithNubi()">Finalizar y pagar →</button>
     </div>
-    <button class="btn-rainbow" style="width:100%" onclick="openCheckout()">Continuar al Envío →</button>
   </div>
 </div>
 
-<!-- MODAL CHECKOUT / ENVÍO -->
+<!-- MODAL CHECKOUT / DATOS DE ENVÍO (DNI + WHATSAPP APILADOS + NUBI ESCRIBIENDO AL LADO) -->
 <div class="modal-overlay" id="checkoutModal" onclick="if(event.target===this)closeModal('checkoutModal')">
   <div class="modal-card">
     <div class="modal-head"><h2>📦 Datos de Envío</h2><button class="close-x" onclick="closeModal('checkoutModal')">✕</button></div>
-    <label class="lbl">Método de envío</label>
+
+    <label class="lbl" style="margin-top:0">Método de envío</label>
     <select class="inp" id="shipMethod" onchange="updateShipNotice()">
       <option value="Correo Argentino">Correo Argentino</option>
       <option value="Vía Cargo">Vía Cargo (Pago en destino)</option>
     </select>
-    <div id="shipFreeNotice" style="font-size:12px;margin-top:6px;color:var(--green)"></div>
+    <div id="shipFreeNotice" style="font-size:12px;margin-top:6px;color:var(--green);font-weight:600"></div>
+
     <div id="cSucursalWrap">
       <label class="lbl">🌈 Sucursal</label>
-      <input class="inp" id="cSucursal" placeholder="Nombre de la sucursal">
+      <input class="inp ship-watch" id="cSucursal" data-label="Sucursal" placeholder="Nombre de la sucursal">
     </div>
-    <label class="lbl">Nombre y Apellido (de quien retira)</label><input class="inp" id="cNombre" placeholder="Nombre y Apellido">
-    <label class="lbl">DNI</label><input class="inp" id="cDni" placeholder="Sin puntos">
-    <label class="lbl">Teléfono / WhatsApp</label><input class="inp" id="cTel" placeholder="Ej: 1122334455">
-    <label class="lbl">Mail</label><input class="inp" id="cEmail" type="email" placeholder="tu@mail.com">
-    <label class="lbl">Provincia</label><input class="inp" id="cProv" placeholder="Ej: Córdoba">
+
+    <label class="lbl">Nombre y Apellido (de quien retira)</label>
+    <input class="inp ship-watch" id="cNombre" data-label="Nombre" data-rule="letters" placeholder="Solo letras (Ej: Juan Pérez)">
+    <div class="field-hint-err" id="err_cNombre">Ingresá solo letras (sin números).</div>
+
+    <!-- DNI y WhatsApp apilados a la izquierda + Nubi anotando a la derecha -->
+    <div class="ship-nubi-grid">
+      <div>
+        <label class="lbl" style="margin-top:4px">DNI</label>
+        <input class="inp ship-watch" id="cDni" data-label="DNI" data-rule="numbers" inputmode="numeric" placeholder="Solo números (sin puntos)">
+        <div class="field-hint-err" id="err_cDni">Solo números, entre 7 y 9 dígitos.</div>
+
+        <label class="lbl">Teléfono / WhatsApp</label>
+        <input class="inp ship-watch" id="cTel" data-label="WhatsApp" data-rule="numbers" inputmode="numeric" placeholder="Ej: 1122334455">
+        <div class="field-hint-err" id="err_cTel">Solo números (sin guiones ni letras).</div>
+      </div>
+
+      <div class="ship-nubi-side" id="shipNubiBox">
+        <svg viewBox="0 0 96 86" width="84" height="76" aria-hidden="true">
+          <defs>
+            <linearGradient id="nubiShipG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#dbeafe"/>
+            </linearGradient>
+          </defs>
+          <!-- Arcoíris -->
+          <path d="M62 16 C78 13, 85 24, 82 38" fill="none" stroke="#ff4d6d" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M60 21 C74 18, 80 27, 77 39" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M58 26 C70 24, 75 31, 73 40" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Cuerpo nube -->
+          <path d="M22 50 C13 50, 10 40, 18 34 C16 23, 28 16, 40 20 C48 13, 62 17, 64 28 C72 31, 73 43, 65 49 C61 52, 27 52, 22 50 Z"
+                fill="url(#nubiShipG)" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+          <ellipse cx="28" cy="40" rx="3.4" ry="2" fill="#fda4af" opacity=".8"/>
+          <ellipse cx="54" cy="40" rx="3.4" ry="2" fill="#fda4af" opacity=".8"/>
+          <circle cx="35" cy="35" r="2.7" fill="#0f172a"/><circle cx="36" cy="34" r="1" fill="#fff"/>
+          <circle cx="48" cy="35" r="2.7" fill="#0f172a"/><circle cx="49" cy="34" r="1" fill="#fff"/>
+          <path d="M38 40 Q41.5 43.5 45 40" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Caja de pedido donde anota -->
+          <rect x="20" y="54" width="46" height="24" rx="5" fill="#d97706" stroke="#0f172a" stroke-width="2.4"/>
+          <line x1="20" y1="62" x2="66" y2="62" stroke="#0f172a" stroke-width="2"/>
+          <rect x="36" y="54" width="14" height="8" fill="#fde68a" stroke="#0f172a" stroke-width="1.6"/>
+          <!-- Etiqueta blanca sobre la caja -->
+          <rect x="26" y="65" width="34" height="10" rx="2" fill="#fff"/>
+          <!-- Chispitas de trazo al escribir -->
+          <g class="nubi-write-sparks">
+            <line x1="30" y1="69" x2="42" y2="69" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="30" y1="72" x2="52" y2="72" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="56" cy="68" r="2" fill="#facc15"/>
+          </g>
+          <!-- Manito con lapicera (se anima SOLO al tipear) -->
+          <g class="nubi-pen-arm">
+            <path d="M52 46 L60 64" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+            <path d="M58 62 L61 68 L55 65 Z" fill="#facc15" stroke="#0f172a" stroke-width="1.2"/>
+            <circle cx="51" cy="46" r="4.5" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+          </g>
+        </svg>
+        <div class="ship-nubi-msg" id="shipNubiMsg">Lista para anotar tu caja 📦</div>
+      </div>
+    </div>
+
+    <label class="lbl">Mail</label>
+    <input class="inp ship-watch" id="cEmail" data-label="Mail" type="email" placeholder="tu@mail.com">
+
+    <label class="lbl">Provincia</label>
+    <input class="inp ship-watch" id="cProv" data-label="Provincia" data-rule="letters" placeholder="Ej: Córdoba">
+    <div class="field-hint-err" id="err_cProv">Ingresá solo letras.</div>
+
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <div><label class="lbl">Localidad</label><input class="inp" id="cLoc" placeholder="Ciudad"></div>
-      <div><label class="lbl">Código Postal</label><input class="inp" id="cCp" placeholder="CP"></div>
+      <div>
+        <label class="lbl">Localidad</label>
+        <input class="inp ship-watch" id="cLoc" data-label="Localidad" placeholder="Ciudad">
+      </div>
+      <div>
+        <label class="lbl">Código Postal</label>
+        <input class="inp ship-watch" id="cCp" data-label="CP" data-rule="numbers" inputmode="numeric" placeholder="Solo números">
+        <div class="field-hint-err" id="err_cCp">Solo números.</div>
+      </div>
     </div>
+
     <label class="lbl" id="cDirLabel">🌈 Nombre o Dirección de la Sucursal</label>
-    <input class="inp" id="cDir" placeholder="Dirección o sucursal">
+    <input class="inp ship-watch" id="cDir" data-label="Dirección" placeholder="Dirección o sucursal">
+
     <button class="btn-rainbow" id="confirmOrderBtn" style="width:100%;margin-top:16px" onclick="submitOrder()">Confirmar y Reservar Stock</button>
   </div>
 </div>
 
-<!-- MODAL PAGO / RESERVA -->
+<!-- MODAL PAGO / RESERVA (NUBI INTEGRADA ADENTRO DE LA TARJETA DE ALIAS) -->
 <div class="modal-overlay" id="paymentModal">
   <div class="modal-card">
     <div class="modal-head"><h2>✅ ¡Stock Reservado!</h2><button class="close-x" onclick="closeModal('paymentModal')">✕</button></div>
-    <div id="payTimerBox" style="background:var(--card-2);border:1px solid var(--gold);border-radius:12px;padding:12px;text-align:center;margin-bottom:12px;font-size:13px"></div>
-    <div style="background:#0d1018;border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center;margin-bottom:12px">
-      <div style="font-size:11px;color:var(--muted)">Titular</div>
-      <div id="payHolder" style="font-size:13px;font-weight:700;margin-bottom:6px">MILANGEL MAYORISTA</div>
-      <div style="font-size:11px;color:var(--muted)">Alias / CBU</div>
-      <div id="payAlias" style="font-size:16px;font-weight:900;color:var(--green);margin-bottom:8px">milangel.medias.mp</div>
-      <button class="btn-sm btn-dark" onclick="copyPayAlias()">📋 Copiar Alias</button>
+    <div id="payTimerBox" style="background:var(--surface-2);border:1.5px solid var(--gold);border-radius:12px;padding:11px;text-align:center;margin-bottom:12px;font-size:13px"></div>
+
+    <div class="pay-card-nubi">
+      <div class="pay-nubi-col">
+        <svg viewBox="0 0 88 76" width="70" height="62" aria-hidden="true">
+          <defs>
+            <linearGradient id="nubiPayG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#dbeafe"/>
+            </linearGradient>
+          </defs>
+          <path d="M56 18 C72 15, 79 26, 76 42" fill="none" stroke="#ff4d6d" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M55 23 C69 21, 74 30, 72 43" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M54 28 C65 26, 70 34, 68 44" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M18 54 C9 54, 7 43, 14 37 C13 26, 25 18, 37 22 C44 15, 58 19, 60 30 C68 33, 69 45, 62 51 C58 55, 24 55, 18 54 Z"
+                fill="url(#nubiPayG)" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+          <ellipse cx="24" cy="44" rx="3.4" ry="2" fill="#fda4af" opacity=".8"/>
+          <ellipse cx="50" cy="44" rx="3.4" ry="2" fill="#fda4af" opacity=".8"/>
+          <circle cx="31" cy="38" r="2.8" fill="#0f172a"/><circle cx="32" cy="37" r="1" fill="#fff"/>
+          <circle id="payNubiRightEye" cx="44" cy="38" r="2.8" fill="#0f172a"/>
+          <path d="M34 44 Q37.5 48 41 44" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+          <text id="payNubiPoseIcon" x="67" y="64" text-anchor="middle" font-size="18">👉</text>
+        </svg>
+        <div class="pay-nubi-bubble" id="payNubiBubble">Tocá copiar alias</div>
+      </div>
+
+      <div class="pay-info-col">
+        <div style="font-size:11px;color:var(--muted)">Titular de la cuenta</div>
+        <div id="payHolder" style="font-size:14px;font-weight:800;color:#fff;margin-bottom:6px">MILANGEL MAYORISTA</div>
+        <div style="font-size:11px;color:var(--muted)">Alias / CBU</div>
+        <div id="payAlias" style="font-size:16px;font-weight:900;color:var(--green);margin-bottom:8px;word-break:break-all">milangel.medias.mp</div>
+        <button class="btn-sm btn-gold" id="copyAliasBtn" onclick="copyPayAlias()">📋 Copiar Alias</button>
+      </div>
     </div>
+
     <div id="paySummary" style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5;text-align:center"></div>
-    <button class="btn-green" id="payWaBtn" style="width:100%;padding:13px;border-radius:12px;border:none;font-weight:900;font-size:15px;cursor:pointer">📲 Enviar Pedido por WhatsApp</button>
+    <button class="btn-green" id="payWaBtn" style="width:100%;padding:13px;border-radius:12px;border:2px solid #052e16;font-weight:900;font-size:15px;cursor:pointer">📲 Enviar Pedido y Comprobante por WhatsApp</button>
   </div>
 </div>
 
@@ -397,10 +1031,11 @@
 <!-- MODAL ZOOM FOTO -->
 <div class="modal-overlay" id="zoomModal" onclick="closeModal('zoomModal')" style="align-items:center">
   <div style="max-width:94vw;text-align:center">
-    <img id="zoomImg" style="max-width:80vw;max-height:72vh;border-radius:16px;box-shadow:0 10px 40px #000;transition:transform .25s ease">
+    <img id="zoomImg" style="max-width:84vw;max-height:72vh;border-radius:16px;box-shadow:0 10px 40px #000;transition:transform .25s ease">
     <p id="zoomCaption" style="margin-top:14px;font-weight:700;font-size:15px"></p>
   </div>
 </div>
+
 <!-- MODAL PIN ADMIN -->
 <div class="modal-overlay" id="pinModal" onclick="if(event.target===this)closeModal('pinModal')">
   <div class="modal-card">
@@ -410,19 +1045,23 @@
   </div>
 </div>
 
-<!-- MODAL ADMIN -->
+<!-- MODAL ADMIN COMPLETO (7 PESTAÑAS) -->
 <div class="modal-overlay" id="adminModal">
-  <div class="modal-card" style="max-width:540px">
+  <div class="modal-card" style="max-width:560px">
     <div class="modal-head"><h2>⚙️ Panel MILANGEL</h2><button class="close-x" onclick="closeModal('adminModal')">✕</button></div>
     <div id="adminManualPauseBanner" class="pause-alert" style="display:none">⏸️ PAUSA MANUAL ACTIVA — Los contadores están congelados</div>
+
     <div class="tabs">
       <button class="tab-btn active" id="tabBtnOrders" onclick="switchAdminTab('orders',this)">⚡ Pedidos</button>
       <button class="tab-btn" id="tabBtnDrafts" onclick="switchAdminTab('drafts',this)">📝 Borradores <span class="draft-badge" id="draftCountBadge">0</span></button>
       <button class="tab-btn" id="tabBtnCatalog" onclick="switchAdminTab('catalog',this)">📦 Catálogo</button>
+      <button class="tab-btn" id="tabBtnNews" onclick="switchAdminTab('news',this)">📣 Novedades</button>
+      <button class="tab-btn" id="tabBtnCats" onclick="switchAdminTab('cats',this)">⭕ Categorías</button>
       <button class="tab-btn" id="tabBtnCoupons" onclick="switchAdminTab('coupons',this)">🎟️ Cupones</button>
       <button class="tab-btn" id="tabBtnSettings" onclick="switchAdminTab('settings',this)">⚙️ Ajustes</button>
     </div>
 
+    <!-- TAB PEDIDOS -->
     <div id="admTabOrders">
       <div class="stats-grid">
         <div class="stat-box"><small>Pendientes</small><strong id="statPending">0</strong></div>
@@ -432,6 +1071,7 @@
       <div id="adminOrdersList"></div>
     </div>
 
+    <!-- TAB BORRADORES -->
     <div id="admTabDrafts" style="display:none">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
         <span style="font-size:12px;color:var(--muted)" id="draftsSummaryTxt">0 borradores pendientes</span>
@@ -440,6 +1080,7 @@
       <div id="adminDraftsList"></div>
     </div>
 
+    <!-- TAB CATÁLOGO -->
     <div id="admTabCatalog" style="display:none">
       <div style="display:flex;gap:8px;margin-bottom:10px">
         <button class="btn-sm btn-gold" style="flex:1" onclick="toggleBulkSection(false)">➕ Cargar 1 producto</button>
@@ -473,7 +1114,7 @@
       </div>
 
       <div id="bulkSection" class="adm-item" style="display:none">
-        <p style="font-size:12px;color:var(--muted);margin-bottom:8px">1) Elegí los valores base y 2) seleccioná hasta 15-20 fotos juntas:</p>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px">1) Elegí valores base y 2) seleccioná hasta 20 fotos juntas:</p>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
           <input class="inp" id="bCat" placeholder="Categoría">
           <input class="inp" id="bPrice" type="number" placeholder="Precio $">
@@ -493,10 +1134,81 @@
         <button class="btn-rainbow" id="bulkPublishBtn" style="width:100%;margin-top:10px;display:none" onclick="publishBulkProducts()">💾 Publicar todos</button>
       </div>
 
-      <input class="search-box" id="adminProdSearch" placeholder="🔍 Buscar por código (M-0001) o nombre..." oninput="renderAdminCatalog()" style="margin-top:10px">
-      <div id="adminProdList"></div>
+      <input class="search-box" id="adminProdSearch" placeholder="🔍 Buscar por código (M-0001) o nombre..." oninput="renderAdminCatalog()" style="margin-top:10px;width:100%">
+      <div id="adminProdList" style="margin-top:8px"></div>
     </div>
 
+    <!-- TAB NOVEDADES (CARRUSEL EDITABLE) -->
+    <div id="admTabNews" style="display:none">
+      <div class="adm-item">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <strong style="font-size:14px">📣 Carrusel de Novedades</strong>
+          <label style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px">
+            Auto (seg):
+            <input class="inp" id="novIntervalSec" type="number" min="5" max="120" value="20" style="width:62px;padding:5px 7px;font-size:12px">
+          </label>
+        </div>
+        <input type="hidden" id="novEditIdx" value="-1">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <div>
+            <label class="lbl" style="margin-top:0">Etiqueta arriba</label>
+            <input class="inp" id="novTag" placeholder="Ej: CUPÓN FLASH">
+          </div>
+          <div>
+            <label class="lbl" style="margin-top:0">Fondo Pop</label>
+            <select class="inp" id="novBg">
+              <option value="nov-bg-rayos">⚡ Rayos Eléctricos</option>
+              <option value="nov-bg-arcoiris">🌈 Arcoíris Noche</option>
+              <option value="nov-bg-grilla">💎 Grilla Cyan</option>
+              <option value="nov-bg-coral">🔥 Coral Vibrante</option>
+              <option value="nov-bg-showroom">☀️ Amarillo Sol</option>
+              <option value="nov-bg-damero">🏁 Damero Verde</option>
+              <option value="nov-bg-violeta">💜 Violeta Pop</option>
+              <option value="nov-bg-menta">🌿 Menta Fresh</option>
+            </select>
+          </div>
+        </div>
+        <label class="lbl">Título principal</label>
+        <input class="inp" id="novTitle" placeholder="Ej: Usá el código MILA10 y ahorrá 10%">
+        <label class="lbl">Subtítulo (opcional)</label>
+        <input class="inp" id="novSub" placeholder="Ej: Válido en promos y pares sueltos">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+          <div><label class="lbl">Código copiable</label><input class="inp" id="novCode" placeholder="MILA10" style="text-transform:uppercase"></div>
+          <div><label class="lbl">Contador (hs)</label><input class="inp" id="novHours" type="number" min="0" placeholder="30"></div>
+          <div><label class="lbl">Cupos texto</label><input class="inp" id="novSlots" placeholder="10 disponibles"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px">
+          <div>
+            <label class="lbl">Tam. Título</label>
+            <select class="inp" id="novTitleSz"><option value="sz-sm">Chico</option><option value="sz-md" selected>Mediano</option><option value="sz-lg">Grande</option></select>
+          </div>
+          <div>
+            <label class="lbl">Tam. Contador</label>
+            <select class="inp" id="novTimerSz"><option value="sz-sm">Chico</option><option value="sz-md">Mediano</option><option value="sz-lg" selected>Grande</option></select>
+          </div>
+          <div>
+            <label class="lbl">Tam. Cupos</label>
+            <select class="inp" id="novSlotsSz"><option value="sz-sm" selected>Chico</option><option value="sz-md">Mediano</option><option value="sz-lg">Grande</option></select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn-rainbow" style="flex:1;padding:10px" onclick="saveNewsBanner()">💾 Guardar Cartel</button>
+          <button class="btn-sm btn-dark" onclick="resetNewsForm()">Nuevo</button>
+        </div>
+      </div>
+      <div id="adminNewsList"></div>
+    </div>
+
+    <!-- TAB CATEGORÍAS (CIRCULITOS EDITABLES EN TIEMPO REAL) -->
+    <div id="admTabCats" style="display:none">
+      <div class="adm-item">
+        <strong style="font-size:14px">⭕ Categorías en Circulitos</strong>
+        <p style="font-size:11.5px;color:var(--muted);margin-top:3px">Detecta automáticamente las categorías de tus productos/Drive. Subiles foto, cambiá el orden o escondelas.</p>
+      </div>
+      <div id="adminCatsList"></div>
+    </div>
+
+    <!-- TAB CUPONES -->
     <div id="admTabCoupons" style="display:none">
       <div class="adm-item">
         <label class="lbl" style="margin-top:0">Código del cupón</label>
@@ -511,6 +1223,7 @@
       <div id="adminCouponsList"></div>
     </div>
 
+    <!-- TAB AJUSTES -->
     <div id="admTabSettings" style="display:none">
       <div class="adm-item">
         <strong style="font-size:14px">🌙 Pausa de Reservas</strong>
@@ -528,7 +1241,7 @@
         <input class="inp" id="sHolder" placeholder="MILANGEL MAYORISTA">
         <label class="lbl">Alias / CBU</label>
         <input class="inp" id="sAlias" placeholder="milangel.medias.mp">
-                <label class="lbl">PIN de acceso Admin</label>
+        <label class="lbl">PIN de acceso Admin</label>
         <input class="inp" id="sPin" placeholder="1234">
         <label class="lbl">Subir Logo (opcional, reemplaza logo.jpg)</label>
         <input class="inp" id="sLogoFile" type="file" accept="image/*">
@@ -568,10 +1281,18 @@
     <div id="orderDetailBody" style="font-size:13px;line-height:1.5"></div>
   </div>
 </div>
+
+<!-- MODAL DETALLE PROMO EN CURSO -->
+<div class="modal-overlay" id="promoDetailModal" onclick="if(event.target===this)closeModal('promoDetailModal')">
+  <div class="modal-card">
+    <div class="modal-head"><h2>🧦 Elegidos en la Promo</h2><button class="close-x" onclick="closeModal('promoDetailModal')">✕</button></div>
+    <div id="promoDetailList" style="max-height:55vh;overflow-y:auto"></div>
+  </div>
+</div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-  const firebaseConfig = {
+const firebaseConfig = {
   apiKey: "AIzaSyAUbB_DO1yXiuG_bnmAORUWhLF9s77b0fc",
   authDomain: "milangel-5e52a.firebaseapp.com",
   projectId: "milangel-5e52a",
@@ -594,34 +1315,44 @@ let settings = {
   promos: [
     { id: "p50", name: "Promo 50 Pares", qty: 50, price: 45000, type: "medias" },
     { id: "p100", name: "Promo 100 Pares", qty: 100, price: 85000, type: "medias" }
-  ]
+  ],
+  newsIntervalSec: 20,
+  newsBanners: [
+    {
+      id: "nb_default",
+      tag: "BIENVENIDA MILANGEL",
+      title: "Armá tu pedido mayorista o minorista",
+      sub: "Elegí tus pares uno por uno o aprovechá las promos con envío gratis",
+      code: "",
+      bg: "nov-bg-arcoiris",
+      endTime: 0,
+      slots: "Stock real",
+      titleSz: "sz-md",
+      timerSz: "sz-md",
+      slotsSz: "sz-sm"
+    }
+  ],
+  categoryMeta: {}
 };
-let activeCat = "Todas", cart = [], appliedCoupon = null;
-let promoMode = null, surtidoTarget = null;
+
+let activeCat = "Todas", stockOnly = false;
+let cart = [], appliedCoupon = null;
+let promoMode = null, surtidoTarget = null, activePromoTab = "medias";
 let secretTaps = 0, secretTapTimer = null, bulkItems = [];
 let adminLoggedIn = localStorage.getItem("milangel_admin_ok") === "1";
-let themePref = localStorage.getItem("milangel_theme") || "auto";
-let pendingWaMessage = "";
+let pendingWaMessage = "", toastTimer = null;
 
 const $ = id => document.getElementById(id);
 const money = n => "$" + Number(n || 0).toLocaleString("es-AR");
 const formatCode = n => "M-" + String(n).padStart(4, "0");
 
-function applyTheme() {
-  const h = new Date().getHours();
-  const isNight = themePref === "night" || (themePref === "auto" && (h >= 22 || h < 7));
-  document.body.classList.toggle("night-mode", isNight);
-  const btn = $("themeToggleBtn");
-  if (btn) {
-    btn.textContent = themePref === "auto"
-      ? (isNight ? "🌙 Tema: Automático (Noche)" : "☀️ Tema: Automático (Día)")
-      : (themePref === "night" ? "🌙 Tema: Noche (Fijo)" : "☀️ Tema: Día (Fijo)");
-  }
-}
-function toggleThemeManual() {
-  themePref = themePref === "auto" ? "night" : themePref === "night" ? "day" : "auto";
-  localStorage.setItem("milangel_theme", themePref);
-  applyTheme();
+function showToast(msg, type = "info") {
+  const el = $("milToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.className = "show" + (type === "err" ? " is-err" : type === "ok" ? " is-ok" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = ""; }, 2900);
 }
 
 function playPop() {
@@ -630,7 +1361,7 @@ function playPop() {
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = "sine"; o.frequency.setValueAtTime(520, ctx.currentTime);
     o.frequency.exponentialRampToValueAtTime(920, ctx.currentTime + 0.08);
-    g.gain.setValueAtTime(0.12, ctx.currentTime);
+    g.gain.setValueAtTime(0.11, ctx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
     o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.1);
   } catch(e) {}
@@ -638,28 +1369,36 @@ function playPop() {
 
 function flySock(fromEl, targetId = "cartIconBtn") {
   playPop();
-  if (!fromEl) return;
+  if (!fromEl || !$(targetId)) return;
   const r1 = fromEl.getBoundingClientRect();
   const r2 = $(targetId).getBoundingClientRect();
   const el = document.createElement("div");
   el.className = "flying-sock"; el.textContent = "🧦";
-  el.style.left = (r1.left + r1.width/2 - 13) + "px";
-  el.style.top = (r1.top + r1.height/2 - 13) + "px";
+  el.style.left = (r1.left + r1.width / 2 - 13) + "px";
+  el.style.top = (r1.top + r1.height / 2 - 13) + "px";
   document.body.appendChild(el);
   requestAnimationFrame(() => {
-    const dx = (r2.left + r2.width/2) - (r1.left + r1.width/2);
-    const dy = (r2.top + r2.height/2) - (r1.top + r1.height/2);
+    const dx = (r2.left + r2.width / 2) - (r1.left + r1.width / 2);
+    const dy = (r2.top + r2.height / 2) - (r1.top + r1.height / 2);
     el.style.transform = `translate(${dx}px, ${dy}px) scale(0.4) rotate(360deg)`;
     el.style.opacity = "0.2";
   });
   setTimeout(() => {
     el.remove();
-    const b = $("cartBadge"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+    const b = $("cartBadge");
+    if (b) { b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
   }, 660);
 }
 
-function openModal(id) { $(id).classList.add("open"); }
-function closeModal(id) { $(id).classList.remove("open"); }
+function openModal(id) {
+  const m = $(id);
+  if (m) m.classList.add("open");
+}
+function closeModal(id) {
+  const m = $(id);
+  if (m) m.classList.remove("open");
+  if (id === "paymentModal" && typeof stopPayNubiLoop === "function") stopPayNubiLoop();
+}
 
 function handleSecretTap() {
   secretTaps++;
@@ -672,20 +1411,15 @@ window.addEventListener("scroll", () => {
   $("scrollTopBtn").style.display = window.scrollY > 380 ? "block" : "none";
 });
 
-function initWelcome() {
-  const u = JSON.parse(localStorage.getItem("milangel_user") || "null");
-  if (!u) openModal("welcomeModal");
-  else { $("wName").value = u.name || ""; $("wProv").value = u.prov || ""; }
-  syncAdminSessionUI();
-  applyTheme();
-}
 function saveWelcome() {
   const name = $("wName").value.trim(), prov = $("wProv").value.trim();
-  if (!name || !prov) return alert("Completá tu nombre y provincia.");
+  if (!name || !prov) return showToast("Completá tu nombre y provincia.", "err");
   localStorage.setItem("milangel_user", JSON.stringify({ name, prov }));
   closeModal("welcomeModal");
+  showToast("✅ Datos guardados para tus próximos envíos", "ok");
 }
 
+/* ===== FIREBASE LISTENERS EN TIEMPO REAL ===== */
 db.collection("settings").doc("main").onSnapshot(doc => {
   if (doc.exists) settings = { ...settings, ...doc.data() };
   if (settings.logoBase64) {
@@ -693,7 +1427,11 @@ db.collection("settings").doc("main").onSnapshot(doc => {
     $("brandLogo").style.display = "block";
     $("brandFallback").style.display = "none";
   }
+  renderNovedades();
+  renderCategories();
   syncSettingsUI();
+  renderAdminNews();
+  renderAdminCats();
   renderAdminOrders();
 });
 
@@ -703,6 +1441,7 @@ db.collection("products").onSnapshot(snap => {
   renderCatalog();
   renderAdminDrafts();
   renderAdminCatalog();
+  renderAdminCats();
 });
 
 db.collection("orders").orderBy("createdAt", "desc").limit(100).onSnapshot(snap => {
@@ -715,24 +1454,254 @@ db.collection("coupons").onSnapshot(snap => {
   coupons = snap.docs.map(d => ({ id: d.id, ...d.data() }));
   renderAdminCoupons();
 });
-  function renderCategories() {
-  const pub = products.filter(p => !p.isDraft);
-  const cats = ["Todas"];
-  if (pub.some(p => p.isNew && p.stock > 0)) cats.push("✨ Nuevos ingresos");
-  if (pub.some(p => p.isLastUnits && p.stock > 0)) cats.push("🔥 Últimas unidades");
-  [...new Set(pub.map(p => p.category).filter(Boolean))].forEach(c => cats.push(c));
-  if (!cats.includes(activeCat)) activeCat = "Todas";
-  $("categoryPills").innerHTML = cats.map(c => {
-    const cls = c.includes("🔥") ? "pill pill-fire" : c.includes("✨") ? "pill pill-new" : "pill";
-    return `<button class="${cls} ${activeCat===c?'active':''}" onclick="setCategory('${c.replace(/'/g,"\\'")}')">${c}</button>`;
-  }).join("");
-}
-function setCategory(c) { activeCat = c; renderCategories(); renderCatalog(); }
 
+/* ===== MINI-TUTORIAL ONDULADO DE NUBI (6 PASOS) ===== */
+const TUT_STEPS = [
+  { icon: "🧦", text: "1. Elegí los pares que te gustan", frac: 0.00 },
+  { icon: "🔍", text: "2. Verificá tu carrito", frac: 0.20 },
+  { icon: "📝", text: "3. Completá tus datos de envío", frac: 0.40 },
+  { icon: "💵", text: "4. Aboná tu pedido", frac: 0.60 },
+  { icon: "📲", text: "5. Enviá tu pedido por WhatsApp", frac: 0.80 },
+  { icon: "📦", text: "6. Despachamos tu paquete", frac: 1.00 }
+];
+let tutCurrentStep = 0, tutProgress = 0, tutTarget = 0, tutTimer = null, tutAnimFrame = null;
+
+function positionNubiOnWave(frac) {
+  const path = $("tutWavePath"), actor = $("tutNubiActor"), stage = $("tutStage");
+  if (!path || !actor || !stage) return;
+  const totalLen = path.getTotalLength();
+  const len = Math.max(0, Math.min(1, frac)) * totalLen;
+  const pt = path.getPointAtLength(len);
+  const ptAhead = path.getPointAtLength(Math.min(totalLen, len + 2));
+  const angle = Math.atan2(ptAhead.y - pt.y, ptAhead.x - pt.x) * (180 / Math.PI);
+  const tilt = Math.max(-16, Math.min(16, angle * 0.32));
+  const xPct = (pt.x / 360) * 100;
+  const yPct = (pt.y / 112) * 100;
+  actor.style.left = xPct + "%";
+  actor.style.top = yPct + "%";
+  actor.style.transform = `rotate(${tilt.toFixed(1)}deg)`;
+}
+
+function animateTutorialWave() {
+  const diff = tutTarget - tutProgress;
+  if (Math.abs(diff) > 0.002) {
+    tutProgress += diff * 0.1;
+    positionNubiOnWave(tutProgress);
+    tutAnimFrame = requestAnimationFrame(animateTutorialWave);
+  } else {
+    tutProgress = tutTarget;
+    positionNubiOnWave(tutProgress);
+    tutAnimFrame = null;
+  }
+}
+
+function applyTutorialStep(stepIdx) {
+  tutCurrentStep = stepIdx;
+  const step = TUT_STEPS[stepIdx];
+  $("tutBubble").textContent = step.text;
+  document.querySelectorAll(".tut-node").forEach((g, idx) => {
+    g.classList.toggle("active", idx === stepIdx);
+    g.classList.toggle("done", idx < stepIdx);
+    const lbl = $("tutNodeLbl" + idx);
+    if (lbl) lbl.textContent = idx === stepIdx ? TUT_STEPS[idx].icon : String(idx + 1);
+  });
+  const isLast = stepIdx === TUT_STEPS.length - 1;
+  $("tutNubiHat").style.opacity = isLast ? "1" : "0";
+  $("tutNubiActor").classList.toggle("show-recibi", isLast);
+
+  if (stepIdx === 0 && tutProgress > 0.85) {
+    tutProgress = 0;
+    tutTarget = 0;
+    positionNubiOnWave(0);
+  } else {
+    tutTarget = step.frac;
+    if (!tutAnimFrame) tutAnimFrame = requestAnimationFrame(animateTutorialWave);
+  }
+}
+
+function jumpTutorialStep(idx) {
+  applyTutorialStep(idx);
+  clearInterval(tutTimer);
+  tutTimer = setInterval(() => {
+    applyTutorialStep((tutCurrentStep + 1) % TUT_STEPS.length);
+  }, 3200);
+}
+
+function initTutorial() {
+  positionNubiOnWave(0);
+  jumpTutorialStep(0);
+}
+
+/* ===== CARRUSEL DE NOVEDADES (DESLIZABLE + AUTO CADA 20s) ===== */
+let newsSlideIdx = 0, newsAutoTimer = null;
+
+function formatCountdown(endMs) {
+  const diff = endMs - Date.now();
+  if (diff <= 0) return "Finalizado";
+  const hrs = Math.floor(diff / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  return `${String(hrs).padStart(2,"0")}:${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
+}
+
+function renderNovedades() {
+  const list = Array.isArray(settings.newsBanners) ? settings.newsBanners : [];
+  const sec = $("novedadesSection");
+  if (!list.length) { sec.style.display = "none"; return; }
+  sec.style.display = "block";
+
+  $("novTrack").innerHTML = list.map((b, i) => `
+    <div class="nov-slide ${b.bg || 'nov-bg-rayos'}">
+      <div class="nov-left">
+        ${b.tag ? `<span class="nov-tag">${b.tag}</span>` : ""}
+        <div class="nov-title ${b.titleSz || 'sz-md'}">${b.title || ""}</div>
+        ${b.sub ? `<div class="nov-subtxt">${b.sub}</div>` : ""}
+        ${b.code ? `<button class="nov-code-btn" onclick="copyNewsCode('${String(b.code).replace(/'/g,"\\'")}')">🎟️ ${b.code} · Copiar</button>` : ""}
+      </div>
+      <div class="nov-right">
+        ${b.endTime && Number(b.endTime) > 0 ? `<div class="nov-timer ${b.timerSz || 'sz-lg'}"><small>Tiempo restante</small><span class="nov-cd" data-end="${b.endTime}">${formatCountdown(Number(b.endTime))}</span></div>` : ""}
+        ${b.slots ? `<div class="nov-slots ${b.slotsSz || 'sz-sm'}">🔥 ${b.slots}</div>` : ""}
+      </div>
+    </div>
+  `).join("");
+
+  $("novDots").innerHTML = list.length > 1
+    ? list.map((_, i) => `<button class="nov-dot ${i === newsSlideIdx ? 'active' : ''}" onclick="goToNewsSlide(${i})" aria-label="Cartel ${i+1}"></button>`).join("")
+    : "";
+
+  const track = $("novTrack");
+  track.onscroll = () => {
+    const w = track.clientWidth || 1;
+    const idx = Math.round(track.scrollLeft / w);
+    if (idx !== newsSlideIdx) {
+      newsSlideIdx = idx;
+      document.querySelectorAll(".nov-dot").forEach((d, i) => d.classList.toggle("active", i === newsSlideIdx));
+      startNewsAutoplay();
+    }
+  };
+  startNewsAutoplay();
+}
+
+function goToNewsSlide(idx) {
+  const list = settings.newsBanners || [];
+  if (!list.length) return;
+  newsSlideIdx = (idx + list.length) % list.length;
+  const track = $("novTrack");
+  if (track) track.scrollTo({ left: newsSlideIdx * track.clientWidth, behavior: "smooth" });
+  document.querySelectorAll(".nov-dot").forEach((d, i) => d.classList.toggle("active", i === newsSlideIdx));
+  startNewsAutoplay();
+}
+
+function startNewsAutoplay() {
+  clearInterval(newsAutoTimer);
+  const list = settings.newsBanners || [];
+  if (list.length <= 1) return;
+  const ms = Math.max(5, Number(settings.newsIntervalSec) || 20) * 1000;
+  newsAutoTimer = setInterval(() => goToNewsSlide(newsSlideIdx + 1), ms);
+}
+
+function updateNewsTimers() {
+  document.querySelectorAll(".nov-cd").forEach(el => {
+    const end = Number(el.dataset.end || 0);
+    if (end > 0) el.textContent = formatCountdown(end);
+  });
+}
+
+function copyNewsCode(code) {
+  navigator.clipboard?.writeText(code);
+  if ($("couponInput")) $("couponInput").value = code;
+  showToast(`🎟️ Código "${code}" copiado y listo para tu carrito`, "ok");
+}
+/* ===== PERSISTENCIA DEL CARRITO EN LOCALSTORAGE ===== */
+function persistCartState() {
+  try {
+    localStorage.setItem("milangel_cart_v2", JSON.stringify(cart));
+    localStorage.setItem("milangel_promo_mode_v2", JSON.stringify(promoMode));
+  } catch(e) {}
+}
+
+function restoreCartState() {
+  try {
+    const savedCart = JSON.parse(localStorage.getItem("milangel_cart_v2") || "[]");
+    if (Array.isArray(savedCart)) cart = savedCart;
+    const savedPromo = JSON.parse(localStorage.getItem("milangel_promo_mode_v2") || "null");
+    if (savedPromo && savedPromo.promo) promoMode = savedPromo;
+  } catch(e) {}
+}
+
+/* ===== FILTRO SOLO CON STOCK + CATEGORÍAS EN CIRCULITOS ===== */
+function toggleStockOnly() {
+  stockOnly = !stockOnly;
+  const btn = $("stockOnlyBtn");
+  if (btn) btn.classList.toggle("active", stockOnly);
+  renderCatalog();
+}
+
+function getDetectedCategories() {
+  const pub = products.filter(p => !p.isDraft);
+  const rawCats = [...new Set(pub.map(p => (p.category || "").trim()).filter(Boolean))];
+  const meta = settings.categoryMeta || {};
+  return rawCats.sort((a, b) => {
+    const oa = meta[a]?.order ?? 999;
+    const ob = meta[b]?.order ?? 999;
+    return oa !== ob ? oa - ob : a.localeCompare(b);
+  });
+}
+
+function getCategoryFirstPhoto(catName) {
+  const p = products.find(x => !x.isDraft && x.category === catName && x.photo);
+  return p ? p.photo : "";
+}
+
+function renderCategories() {
+  const pub = products.filter(p => !p.isDraft);
+  const meta = settings.categoryMeta || {};
+  const list = [{ id: "Todas", label: "Todas", icon: "🌈", img: "" }];
+
+  if (pub.some(p => p.isNew && p.stock > 0)) {
+    list.push({ id: "✨ Nuevos ingresos", label: "Nuevos", icon: "✨", img: "" });
+  }
+  if (pub.some(p => p.isLastUnits && p.stock > 0)) {
+    list.push({ id: "🔥 Últimas unidades", label: "Últimas", icon: "🔥", img: "" });
+  }
+
+  getDetectedCategories().forEach(c => {
+    const m = meta[c] || {};
+    if (m.hidden) return;
+    list.push({
+      id: c,
+      label: m.label || c,
+      icon: "🧦",
+      img: m.img || getCategoryFirstPhoto(c)
+    });
+  });
+
+  if (!list.some(item => item.id === activeCat)) activeCat = "Todas";
+
+  $("categoryCircles").innerHTML = list.map(item => `
+    <button class="cat-circle-item ${activeCat === item.id ? 'active' : ''}" onclick="setCategory('${item.id.replace(/'/g,"\\'")}')">
+      <div class="cat-ring">
+        <div class="cat-circle-inner">
+          ${item.img ? `<img src="${item.img}" alt="${item.label}" loading="lazy">` : `<span>${item.icon}</span>`}
+        </div>
+      </div>
+      <span class="cat-circle-lbl">${item.label}</span>
+    </button>
+  `).join("");
+}
+
+function setCategory(c) {
+  activeCat = c;
+  renderCategories();
+  renderCatalog();
+}
+
+/* ===== CATÁLOGO (TARJETAS BLANCAS ALTO CONTRASTE + BÚSQUEDA AMPLIADA) ===== */
 function renderCatalog() {
-  const q = $("searchInput").value.trim().toLowerCase();
+  const q = ($("searchInput")?.value || "").trim().toLowerCase();
   const list = products.filter(p => {
     if (p.isDraft) return false;
+    if (stockOnly && (p.stock || 0) <= 0) return false;
     if (promoMode) {
       const pType = promoMode.promo.type || "medias";
       if (pType === "soquetes" && !p.promoSoquetes) return false;
@@ -741,7 +1710,16 @@ function renderCatalog() {
     if (activeCat === "🔥 Últimas unidades" && !p.isLastUnits) return false;
     else if (activeCat === "✨ Nuevos ingresos" && !p.isNew) return false;
     else if (activeCat !== "Todas" && activeCat !== "🔥 Últimas unidades" && activeCat !== "✨ Nuevos ingresos" && p.category !== activeCat) return false;
-    if (q && !(p.name||"").toLowerCase().includes(q) && !(p.code||"").toLowerCase().includes(q)) return false;
+
+    if (q) {
+      const haystack = [
+        p.name, p.code, p.category,
+        Array.isArray(p.colores) ? p.colores.join(" ") : p.colores,
+        p.estampado,
+        Array.isArray(p.palabrasClave) ? p.palabrasClave.join(" ") : p.palabrasClave
+      ].filter(Boolean).join(" ").toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
     return true;
   });
 
@@ -750,15 +1728,16 @@ function renderCatalog() {
     const stockDisp = Math.max(0, (p.stock || 0) - picked);
     const out = (p.stock || 0) <= 0;
     const rot = Number(p.rotation) || 0;
-    const img = p.photo || "https://via.placeholder.com/300/141824/9ca3af?text=MILANGEL";
+    const img = p.photo || "https://via.placeholder.com/300/f3f4f6/6b7280?text=MILANGEL";
     const badges = [
       p.promoEligible ? `<span class="badge b-promo">Apto Promo Medias</span>` : "",
       p.promoSoquetes ? `<span class="badge b-promo-soq">Apto Promo Soquetes</span>` : "",
       p.isNew ? `<span class="badge b-new">✨ NUEVO</span>` : "",
-      p.isLastUnits ? `<span class="badge b-fire">🔥 ¡ÚLTIMAS UNIDADES!</span>` : "",
+      p.isLastUnits ? `<span class="badge b-fire">🔥 ¡ÚLTIMAS!</span>` : "",
       picked > 0 ? `<span class="badge" style="background:var(--gold);color:#000">✓ Elegidos: ${picked}</span>` : ""
     ].join("");
-    let actionHtml = out
+
+    const actionHtml = out
       ? `<button class="btn-sm btn-dark" style="width:100%" disabled>Sin stock</button>`
       : promoMode
         ? `<div class="promo-qty-row">
@@ -768,7 +1747,7 @@ function renderCatalog() {
            </div>`
         : `<button class="btn-rainbow" onclick="addToCart('${p.id}',this)">+ Agregar</button>`;
 
-    return `<div class="card ${p.isLastUnits?'is-last':''} ${out?'out-of-stock':''}">
+    return `<div class="card ${p.isLastUnits ? 'is-last' : ''} ${out ? 'out-of-stock' : ''}">
       <div class="card-img-wrap" onclick="openZoom('${img.replace(/'/g,"\\'")}','${(p.name||'').replace(/'/g,"\\'")} (${p.code||''})',${rot})">
         <img src="${img}" loading="lazy" style="transform:rotate(${rot}deg)">
         <div class="badges-stack">${badges}</div>
@@ -781,7 +1760,7 @@ function renderCatalog() {
         ${actionHtml}
       </div>
     </div>`;
-  }).join("") : `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px">No se encontraron productos.</p>`;
+  }).join("") : `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px 12px">No se encontraron modelos con ese filtro.</p>`;
 }
 
 function openZoom(src, caption, rot = 0) {
@@ -791,45 +1770,64 @@ function openZoom(src, caption, rot = 0) {
   openModal("zoomModal");
 }
 
+/* ===== MODAL DE PROMOS (2 PESTAÑAS CUADRADAS + FLECHITA DESPLAZABLE) ===== */
 function openPromosModal() {
-  const list = settings.promos || [];
-  const medias = list.filter(pr => (pr.type || "medias") === "medias");
-  const soquetes = list.filter(pr => pr.type === "soquetes");
-  const renderCard = pr => `
+  switchPromoTab(activePromoTab || "medias");
+  openModal("promoModal");
+  setTimeout(checkPromoScrollHint, 80);
+}
+
+function switchPromoTab(type) {
+  activePromoTab = type;
+  $("tabPromoMedias").className = "promo-sq-tab" + (type === "medias" ? " active-medias" : "");
+  $("tabPromoSoquetes").className = "promo-sq-tab" + (type === "soquetes" ? " active-soquetes" : "");
+
+  const list = (settings.promos || []).filter(pr => (pr.type || "medias") === type);
+  $("promosListContainer").innerHTML = list.length ? list.map(pr => `
     <div class="adm-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <div>
         <strong style="font-size:15px">${pr.name}</strong>
         <div style="font-size:12px;color:var(--muted)">${pr.qty} pares · <span style="color:var(--gold);font-weight:800">${money(pr.price)}</span></div>
       </div>
-      <div style="display:flex;gap:6px">
+      <div style="display:flex;gap:6px;flex-shrink:0">
         <button class="btn-sm btn-gold" onclick="openSurtidoModal('full','${pr.id}')">🎲 Surtido</button>
         <button class="btn-sm btn-green" onclick="startPromoMode('${pr.id}')">Elegir</button>
       </div>
     </div>
-  `;
-  let html = "";
-  if (medias.length) {
-    html += `<div style="font-size:13px;font-weight:800;color:var(--green);margin:6px 0">🧦 Promos Medias</div>` + medias.map(renderCard).join("");
-  }
-  if (soquetes.length) {
-    html += `<div style="font-size:13px;font-weight:800;color:#c084fc;margin:12px 0 6px">👟 Promos Soquetes</div>` + soquetes.map(renderCard).join("");
-  }
-  $("promosListContainer").innerHTML = html || `<p style="text-align:center;color:var(--muted);padding:16px">No hay promos cargadas todavía.</p>`;
-  openModal("promoModal");
-  }
-  function startPromoMode(promoId) {
+  `).join("") : `<p style="text-align:center;color:var(--muted);padding:20px;font-size:13px">Todavía no hay promos de ${type === "soquetes" ? "soquetes" : "medias"} cargadas.</p>`;
+
+  $("promosListContainer").scrollTop = 0;
+  setTimeout(checkPromoScrollHint, 50);
+}
+
+function checkPromoScrollHint() {
+  const el = $("promosListContainer"), hint = $("promoScrollHint");
+  if (!el || !hint) return;
+  const hasMore = el.scrollHeight - el.scrollTop - el.clientHeight > 14;
+  hint.style.display = hasMore ? "block" : "none";
+}
+
+function scrollPromosDown() {
+  const el = $("promosListContainer");
+  if (el) el.scrollBy({ top: 150, behavior: "smooth" });
+}
+
+/* ===== ARMADO DE PROMO UNO POR UNO / SURTIDO ===== */
+function startPromoMode(promoId) {
   const promo = (settings.promos || []).find(p => p.id === promoId);
   if (!promo) return;
   promoMode = { promo, items: {} };
+  persistCartState();
   closeModal("promoModal");
   updatePromoBar();
   renderCatalog();
   $("catalogSection").scrollIntoView({ behavior: "smooth" });
+  showToast(`✨ Elegí ${promo.qty} pares para tu ${promo.name}`, "ok");
 }
 
 function getPromoTotalPicked() {
   if (!promoMode) return 0;
-  return Object.values(promoMode.items).reduce((a,b) => a + b, 0);
+  return Object.values(promoMode.items).reduce((a, b) => a + b, 0);
 }
 
 function addPromoPick(prodId, qty, btnEl) {
@@ -841,6 +1839,7 @@ function addPromoPick(prodId, qty, btnEl) {
     if (next === 0) delete promoMode.items[prodId];
     else promoMode.items[prodId] = next;
     playPop();
+    persistCartState();
     updatePromoBar();
     renderCatalog();
     return;
@@ -848,10 +1847,11 @@ function addPromoPick(prodId, qty, btnEl) {
   const prod = products.find(p => p.id === prodId);
   const current = getPromoTotalPicked();
   const rem = promoMode.promo.qty - current;
-  if (rem <= 0) return alert("Ya completaste los pares de esta promo.");
-  const toAdd = Math.min(qty, rem, (prod.stock || 0) - curItem);
-  if (toAdd <= 0) return alert("No hay más stock disponible de este modelo.");
+  if (rem <= 0) return showToast("Ya completaste los pares de esta promo. Tocá ✅ Listo.", "ok");
+  const toAdd = Math.min(qty, rem, (prod?.stock || 0) - curItem);
+  if (toAdd <= 0) return showToast("No hay más stock disponible de este modelo.", "err");
   promoMode.items[prodId] = curItem + toAdd;
+  persistCartState();
   flySock(btnEl, "promoStickyBar");
   updatePromoBar();
   renderCatalog();
@@ -862,13 +1862,14 @@ function updatePromoBar() {
   const cur = getPromoTotalPicked(), max = promoMode.promo.qty;
   $("promoStickyBar").style.display = "block";
   $("promoBarText").textContent = `${promoMode.promo.name}: ${cur} / ${max} pares`;
-  $("promoBarFill").style.width = Math.min(100, (cur/max)*100) + "%";
+  $("promoBarFill").style.width = Math.min(100, (cur / max) * 100) + "%";
   $("promoFinishBtn").style.display = cur === max ? "inline-block" : "none";
 }
 
 function openSurtidoModal(mode, promoId) {
   if (mode === "full") {
     const promo = (settings.promos || []).find(p => p.id === promoId);
+    if (!promo) return;
     surtidoTarget = { mode: "full", promo };
     $("surtidoTitle").textContent = `🎲 ${promo.name} Surtida`;
     closeModal("promoModal");
@@ -886,7 +1887,8 @@ function confirmSurtido() {
   const note = $("surtidoNote").value.trim();
   if (surtidoTarget.mode === "full") {
     cart.push({
-      type: "promo", promoType: surtidoTarget.promo.type || "medias", id: "pr_" + Date.now(), name: surtidoTarget.promo.name + " (Surtido)",
+      type: "promo", promoType: surtidoTarget.promo.type || "medias", id: "pr_" + Date.now(),
+      name: surtidoTarget.promo.name + " (Surtido)",
       price: Number(surtidoTarget.promo.price), qty: 1,
       breakdown: [], surtidoQty: surtidoTarget.promo.qty, surtidoNote: note
     });
@@ -896,12 +1898,16 @@ function confirmSurtido() {
       return { prodId: pid, code: p?.code || "", name: p?.name || "", qty: q };
     });
     cart.push({
-      type: "promo", promoType: promoMode.promo.type || "medias", id: "pr_" + Date.now(), name: promoMode.promo.name,
+      type: "promo", promoType: promoMode.promo.type || "medias", id: "pr_" + Date.now(),
+      name: promoMode.promo.name,
       price: Number(promoMode.promo.price), qty: 1,
       breakdown, surtidoQty: surtidoTarget.rem, surtidoNote: note
     });
-    promoMode = null; updatePromoBar(); renderCatalog();
+    promoMode = null;
+    updatePromoBar();
+    renderCatalog();
   }
+  persistCartState();
   closeModal("surtidoModal");
   updateCartBadge();
   playPop();
@@ -914,39 +1920,25 @@ function finishPromoSelection() {
     return { prodId: pid, code: p?.code || "", name: p?.name || "", qty: q };
   });
   cart.push({
-    type: "promo", promoType: promoMode.promo.type || "medias", id: "pr_" + Date.now(), name: promoMode.promo.name,
-    price: Number(promoMode.promo.price), qty: 1, breakdown, surtidoQty: 0, surtidoNote: ""
+    type: "promo", promoType: promoMode.promo.type || "medias", id: "pr_" + Date.now(),
+    name: promoMode.promo.name,
+    price: Number(promoMode.promo.price), qty: 1,
+    breakdown, surtidoQty: 0, surtidoNote: ""
   });
-  promoMode = null; updatePromoBar(); renderCatalog(); updateCartBadge(); openCart();
-}
-function cancelPromoMode() { promoMode = null; updatePromoBar(); renderCatalog(); }
-
-function addToCart(prodId, btnEl) {
-  const p = products.find(x => x.id === prodId);
-  if (!p || p.stock <= 0) return;
-  const ex = cart.find(i => i.type === "item" && i.prodId === prodId);
-  if (ex) {
-    if (ex.qty >= p.stock) return alert("Alcanzaste el stock máximo disponible.");
-    ex.qty++;
-  } else {
-    cart.push({ type: "item", id: "it_" + prodId, prodId, code: p.code||"", name: p.name, price: Number(p.price), qty: 1 });
-  }
-  flySock(btnEl);
+  promoMode = null;
+  persistCartState();
+  updatePromoBar();
+  renderCatalog();
   updateCartBadge();
+  openCart();
 }
 
-function updateCartBadge() { $("cartBadge").textContent = cart.reduce((a,b) => a + b.qty, 0); }
-
-function getCartTotals() {
-  const subtotal = cart.reduce((a,b) => a + (b.price * b.qty), 0);
-  let discount = 0;
-  if (appliedCoupon) {
-    discount = appliedCoupon.type === "percent" ? Math.round(subtotal * (appliedCoupon.value / 100)) : Math.min(subtotal, Number(appliedCoupon.value));
-  }
-  return { subtotal, discount, total: Math.max(0, subtotal - discount) };
+function cancelPromoMode() {
+  promoMode = null;
+  persistCartState();
+  updatePromoBar();
+  renderCatalog();
 }
-
-function openCart() { renderCart(); openModal("cartModal"); }
 
 function openPromoDetailModal() {
   if (!promoMode) return;
@@ -970,33 +1962,103 @@ function editPromoFromCart(idx) {
   const c = cart[idx];
   if (!c || c.type !== "promo") return;
   const baseName = c.name.replace(" (Surtido)", "");
-  const promo = (settings.promos || []).find(p => p.name === baseName) || { id: "pr_edit", name: baseName, type: c.promoType || "medias", qty: (c.surtidoQty || 0) + (c.breakdown || []).reduce((a,b) => a + b.qty, 0), price: c.price };
+  const promo = (settings.promos || []).find(p => p.name === baseName) || {
+    id: "pr_edit", name: baseName, type: c.promoType || "medias",
+    qty: (c.surtidoQty || 0) + (c.breakdown || []).reduce((a, b) => a + b.qty, 0),
+    price: c.price
+  };
   const items = {};
   (c.breakdown || []).forEach(b => { items[b.prodId] = b.qty; });
   cart.splice(idx, 1);
+  promoMode = { promo, items };
+  persistCartState();
   updateCartBadge();
   closeModal("cartModal");
-  promoMode = { promo, items };
   updatePromoBar();
   renderCatalog();
   openPromoDetailModal();
 }
+/* ===== CARRITO CON NUBI (VACÍO + LUPA -> PULGAR ARRIBA) ===== */
+function addToCart(prodId, btnEl) {
+  const p = products.find(x => x.id === prodId);
+  if (!p || p.stock <= 0) return;
+  const ex = cart.find(i => i.type === "item" && i.prodId === prodId);
+  if (ex) {
+    if (ex.qty >= p.stock) return showToast("Alcanzaste el stock máximo disponible de este modelo.", "err");
+    ex.qty++;
+  } else {
+    cart.push({ type: "item", id: "it_" + prodId, prodId, code: p.code || "", name: p.name, price: Number(p.price), qty: 1 });
+  }
+  persistCartState();
+  flySock(btnEl);
+  updateCartBadge();
+}
+
+function updateCartBadge() {
+  $("cartBadge").textContent = cart.reduce((a, b) => a + b.qty, 0);
+}
+
+function getCartTotals() {
+  const subtotal = cart.reduce((a, b) => a + (b.price * b.qty), 0);
+  let discount = 0;
+  if (appliedCoupon) {
+    discount = appliedCoupon.type === "percent"
+      ? Math.round(subtotal * (appliedCoupon.value / 100))
+      : Math.min(subtotal, Number(appliedCoupon.value));
+  }
+  return { subtotal, discount, total: Math.max(0, subtotal - discount) };
+}
+
+function openCart() {
+  const box = $("cartNubiBox");
+  if (box) box.classList.remove("tossing");
+  if ($("cartNubiHint")) $("cartNubiHint").textContent = "🔍 Revisando tus pares...";
+  if ($("cartGoCheckoutBtn")) $("cartGoCheckoutBtn").disabled = false;
+  renderCart();
+  openModal("cartModal");
+}
 
 function renderCart() {
-  $("cartItems").innerHTML = cart.length ? cart.map((c, idx) => `
+  const isEmpty = cart.length === 0;
+  $("cartCouponBox").style.display = isEmpty ? "none" : "block";
+  $("cartStickyFoot").style.display = isEmpty ? "none" : "block";
+
+  if (isEmpty) {
+    $("cartItems").innerHTML = `
+      <div class="cart-empty-nubi">
+        <svg viewBox="0 0 100 84" width="88" height="74" aria-hidden="true">
+          <path d="M62 18 C78 15, 86 27, 83 43" fill="none" stroke="#ff4d6d" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M60 24 C74 21, 80 31, 78 44" fill="none" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M58 30 C69 28, 74 36, 72 45" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M22 58 C12 58, 9 46, 17 39 C15 27, 28 19, 41 23 C49 15, 64 20, 66 32 C75 35, 76 48, 68 55 C64 59, 28 59, 22 58 Z"
+                fill="#ffffff" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="34" cy="40" r="2.8" fill="#0f172a"/>
+          <circle cx="48" cy="40" r="2.8" fill="#0f172a"/>
+          <path d="M38 46 Q41 50 44 46" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="41" y="70" text-anchor="middle" font-size="22">🧦</text>
+        </svg>
+        <p style="font-size:14px;font-weight:700;color:#fff;margin-top:4px">Tu carrito está vacío</p>
+        <p style="font-size:12px;margin-top:3px">Elegí tus pares favoritos o armá una promo con envío gratis.</p>
+      </div>`;
+    return;
+  }
+
+  $("cartItems").innerHTML = cart.map((c, idx) => `
     <div class="adm-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <div style="font-size:13px">
         <strong>${c.name}</strong> ${c.code ? `<span style="color:var(--muted)">(${c.code})</span>` : ""}
-        <div style="color:var(--gold);font-weight:700">${money(c.price * c.qty)} ${c.type==='item'?`· x${c.qty}`:''}</div>
+        <div style="color:var(--gold);font-weight:700">${money(c.price * c.qty)} ${c.type === 'item' ? `· x${c.qty}` : ''}</div>
         ${(c.breakdown && c.breakdown.length) ? `<div style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4">${c.breakdown.map(b => `• x${b.qty} ${b.name} (${b.code})`).join("<br>")}</div>` : ""}
         ${c.surtidoQty ? `<div style="font-size:11px;color:#7dd3fc;margin-top:2px">🎲 x${c.surtidoQty} Surtido ${c.surtidoNote ? `— "${c.surtidoNote}"` : ""}</div>` : ""}
       </div>
       <div style="display:flex;gap:4px">
-        ${c.type==='item' ? `<button class="btn-sm btn-dark" onclick="chgCartQty(${idx},-1)">-</button><button class="btn-sm btn-dark" onclick="chgCartQty(${idx},1)">+</button>` : `<button class="btn-sm btn-gold" onclick="editPromoFromCart(${idx})">✏️</button>`}
-        <button class="btn-sm btn-red" onclick="cart.splice(${idx},1);updateCartBadge();renderCart()">🗑</button>
+        ${c.type === 'item'
+          ? `<button class="btn-sm btn-dark" onclick="chgCartQty(${idx},-1)">-</button><button class="btn-sm btn-dark" onclick="chgCartQty(${idx},1)">+</button>`
+          : `<button class="btn-sm btn-gold" onclick="editPromoFromCart(${idx})">✏️</button>`}
+        <button class="btn-sm btn-red" onclick="removeCartItem(${idx})">🗑</button>
       </div>
     </div>
-  `).join("") : `<p style="text-align:center;color:var(--muted);padding:18px">Tu carrito está vacío.</p>`;
+  `).join("");
 
   const t = getCartTotals();
   $("cartSubtotal").textContent = money(t.subtotal);
@@ -1005,13 +2067,22 @@ function renderCart() {
   $("cartTotal").textContent = money(t.total);
 }
 
+function removeCartItem(idx) {
+  cart.splice(idx, 1);
+  persistCartState();
+  updateCartBadge();
+  renderCart();
+}
+
 function chgCartQty(idx, delta) {
   const item = cart[idx];
   const prod = products.find(p => p.id === item.prodId);
-  if (delta > 0 && prod && item.qty >= prod.stock) return alert("Sin más stock.");
+  if (delta > 0 && prod && item.qty >= prod.stock) return showToast("Sin más stock disponible.", "err");
   item.qty += delta;
   if (item.qty <= 0) cart.splice(idx, 1);
-  updateCartBadge(); renderCart();
+  persistCartState();
+  updateCartBadge();
+  renderCart();
 }
 
 function applyCoupon() {
@@ -1021,19 +2092,80 @@ function applyCoupon() {
   if (!cp) { appliedCoupon = null; $("couponMsg").innerHTML = `<span style="color:var(--red)">❌ Cupón inválido.</span>`; return renderCart(); }
   if ((cp.used || 0) >= (cp.maxUses || 0)) { appliedCoupon = null; $("couponMsg").innerHTML = `<span style="color:var(--red)">❌ Este cupón ya se agotó.</span>`; return renderCart(); }
   appliedCoupon = cp;
-  $("couponMsg").innerHTML = `<span style="color:var(--green)">✅ Cupón ${cp.code} aplicado (${cp.type==='percent'?cp.value+'% OFF':money(cp.value)+' OFF'}).</span>`;
+  $("couponMsg").innerHTML = `<span style="color:var(--green)">✅ Cupón ${cp.code} aplicado (${cp.type === 'percent' ? cp.value + '% OFF' : money(cp.value) + ' OFF'}).</span>`;
+  playPop();
   renderCart();
+}
+
+function openCheckoutWithNubi() {
+  if (!cart.length) return showToast("Agregá productos al carrito primero.", "err");
+  const btn = $("cartGoCheckoutBtn"), box = $("cartNubiBox"), hint = $("cartNubiHint");
+  btn.disabled = true;
+  if (box) box.classList.add("tossing");
+  if (hint) hint.textContent = "👍 ¡Todo verificado! Vamos al envío...";
+  playPop();
+  setTimeout(() => {
+    closeModal("cartModal");
+    if (box) box.classList.remove("tossing");
+    btn.disabled = false;
+    const u = JSON.parse(localStorage.getItem("milangel_user") || "null");
+    if (u) {
+      if (!$("cNombre").value) $("cNombre").value = u.name || "";
+      if (!$("cProv").value) $("cProv").value = u.prov || "";
+    }
+    updateShipNotice();
+    openModal("checkoutModal");
+  }, 850);
+}
+
+/* ===== ENVÍO: NUBI ESCRIBIENDO SOLO AL TIPEAR + VALIDACIÓN INTELIGENTE ===== */
+let shipWriteTimer = null;
+
+function setFieldError(id, hasErr) {
+  const inp = $(id), err = $("err_" + id);
+  if (inp) {
+    inp.classList.remove("field-error");
+    if (hasErr) { void inp.offsetWidth; inp.classList.add("field-error"); }
   }
-  function openCheckout() {
-  if (!cart.length) return alert("Agregá productos al carrito primero.");
-  closeModal("cartModal");
-  const u = JSON.parse(localStorage.getItem("milangel_user") || "null");
-  if (u) {
-    if (!$("cNombre").value) $("cNombre").value = u.name || "";
-    if (!$("cProv").value) $("cProv").value = u.prov || "";
-  }
-  updateShipNotice();
-  openModal("checkoutModal");
+  if (err) err.classList.toggle("show", !!hasErr);
+}
+
+function initShipNubiListeners() {
+  const nubiBox = $("shipNubiBox"), nubiMsg = $("shipNubiMsg");
+  document.querySelectorAll(".ship-watch").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const rule = inp.dataset.rule;
+      let badChar = false;
+      if (rule === "numbers") {
+        const cleaned = inp.value.replace(/\D/g, "");
+        if (cleaned !== inp.value) { inp.value = cleaned; badChar = true; }
+      } else if (rule === "letters") {
+        const cleaned = inp.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s'.-]/g, "");
+        if (cleaned !== inp.value) { inp.value = cleaned; badChar = true; }
+      }
+      setFieldError(inp.id, badChar);
+
+      if (nubiBox) {
+        nubiBox.classList.add("is-writing");
+        if (nubiMsg) {
+          nubiMsg.textContent = badChar
+            ? (rule === "numbers" ? "⚠️ Solo números acá" : "⚠️ Solo letras acá")
+            : `✍️ Anotando ${inp.dataset.label || "datos"}...`;
+        }
+        clearTimeout(shipWriteTimer);
+        shipWriteTimer = setTimeout(() => {
+          nubiBox.classList.remove("is-writing");
+          if (nubiMsg) nubiMsg.textContent = "Lista para el próximo dato 📦";
+        }, 650);
+      }
+    });
+
+    inp.addEventListener("blur", () => {
+      clearTimeout(shipWriteTimer);
+      if (nubiBox) nubiBox.classList.remove("is-writing");
+      if (nubiMsg) nubiMsg.textContent = "Lista para anotar tu caja 📦";
+    });
+  });
 }
 
 function updateShipNotice() {
@@ -1046,7 +2178,7 @@ function updateShipNotice() {
     : "Dirección completa de la sucursal donde retiran";
   $("shipFreeNotice").textContent = (hasPromo && isCorreo)
     ? "🚚 ¡Tu promo tiene ENVÍO GRATIS por Correo Argentino!"
-    : (hasPromo ? "ℹ️ Recordá que el envío gratis de promos aplica solo por Correo Argentino." : "");
+    : (hasPromo ? "ℹ️ Recordá que el envío gratis de promos aplica únicamente con Correo Argentino." : "");
 }
 
 function calculateExpiration(nowMs) {
@@ -1054,16 +2186,17 @@ function calculateExpiration(nowMs) {
   if (!settings.nightPauseEnabled) return { expiresAt: nowMs + reserveMs, isNightPaused: false };
   const [sh, sm] = (settings.nightStart || "00:00").split(":").map(Number);
   const [eh, em] = (settings.nightEnd || "12:00").split(":").map(Number);
-  const inWin = m => sh*60+sm <= eh*60+em ? (m >= sh*60+sm && m < eh*60+em) : (m >= sh*60+sm || m < eh*60+em);
+  const inWin = m => sh * 60 + sm <= eh * 60 + em ? (m >= sh * 60 + sm && m < eh * 60 + em) : (m >= sh * 60 + sm || m < eh * 60 + em);
   const dNow = new Date(nowMs), dTent = new Date(nowMs + reserveMs);
-  if (inWin(dNow.getHours()*60 + dNow.getMinutes()) || inWin(dTent.getHours()*60 + dTent.getMinutes())) {
+  if (inWin(dNow.getHours() * 60 + dNow.getMinutes()) || inWin(dTent.getHours() * 60 + dTent.getMinutes())) {
     const endD = new Date(nowMs); endD.setHours(eh, em, 0, 0);
     if (endD.getTime() <= nowMs) endD.setDate(endD.getDate() + 1);
     return { expiresAt: endD.getTime() + reserveMs, isNightPaused: true };
   }
   return { expiresAt: nowMs + reserveMs, isNightPaused: false };
-  }
-  async function submitOrder() {
+}
+
+async function submitOrder() {
   const s = {
     method: $("shipMethod").value,
     sucursal: $("cSucursal").value.trim(),
@@ -1076,10 +2209,30 @@ function calculateExpiration(nowMs) {
     cp: $("cCp").value.trim(),
     dir: $("cDir").value.trim()
   };
-  if (!s.nombre || !s.dni || !s.tel || !s.prov || !s.loc || !s.dir) {
-    return alert("Completá Nombre, DNI, Teléfono, Provincia, Localidad y Dirección/Sucursal.");
+
+  const checks = [
+    { id: "cNombre", invalid: !s.nombre || /\d/.test(s.nombre) },
+    { id: "cDni", invalid: !/^\d{7,9}$/.test(s.dni) },
+    { id: "cTel", invalid: !/^\d{8,15}$/.test(s.tel) },
+    { id: "cProv", invalid: !s.prov || /\d/.test(s.prov) },
+    { id: "cLoc", invalid: !s.loc },
+    { id: "cDir", invalid: !s.dir }
+  ];
+  let firstBad = null;
+  checks.forEach(c => {
+    setFieldError(c.id, c.invalid);
+    if (c.invalid && !firstBad) firstBad = $(c.id);
+  });
+  if (firstBad) {
+    firstBad.focus();
+    if ($("shipNubiMsg")) $("shipNubiMsg").textContent = "⚠️ Revisá los campos en rojo";
+    return showToast("Revisá los datos marcados en rojo antes de reservar.", "err");
   }
-  const btn = $("confirmOrderBtn"); btn.disabled = true; btn.textContent = "Reservando...";
+
+  localStorage.setItem("milangel_user", JSON.stringify({ name: s.nombre, prov: s.prov }));
+
+  const btn = $("confirmOrderBtn");
+  btn.disabled = true; btn.textContent = "Reservando stock...";
   try {
     const u = JSON.parse(localStorage.getItem("milangel_user") || '{"name":"Cliente","prov":""}');
     const now = Date.now();
@@ -1114,14 +2267,14 @@ function calculateExpiration(nowMs) {
     const expStr = new Date(expiresAt).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
     $("payTimerBox").innerHTML = (isNightPaused || settings.manualPause)
       ? `🌙 <strong>Fuera de horario de atención:</strong><br>Tu stock queda reservado hasta las <strong>${expStr} hs</strong> para verificar tu pago.`
-      : `⏳ Tu stock está reservado hasta las <strong>${expStr} hs</strong>.<br>Transferí al alias de abajo y enviá el comprobante por WhatsApp.`;
+      : `⏳ Tu stock está reservado hasta las <strong>${expStr} hs</strong>.<br>Transferí el monto exacto y mandanos el comprobante por WhatsApp.`;
     $("payHolder").textContent = settings.holder || "MILANGEL MAYORISTA";
     $("payAlias").textContent = settings.alias || "milangel.medias.mp";
-    $("paySummary").innerHTML = `Pedido <strong>${orderData.code}</strong> · Total: <strong style="color:var(--gold)">${money(orderData.total)}</strong>`;
+    $("paySummary").innerHTML = `Pedido <strong>${orderData.code}</strong> · Total exacto: <strong style="color:var(--gold);font-size:16px">${money(orderData.total)}</strong>`;
 
     const detailLines = [];
     orderData.items.forEach(c => {
-      if (c.type === "item") detailLines.push(`• x${c.qty} ${c.name} (${c.code}) - ${money(c.price*c.qty)}`);
+      if (c.type === "item") detailLines.push(`• x${c.qty} ${c.name} (${c.code}) - ${money(c.price * c.qty)}`);
       else {
         detailLines.push(`✨ *${c.name}* (${money(c.price)}):`);
         (c.breakdown || []).forEach(b => detailLines.push(`   • x${b.qty} ${b.name} (${b.code})`));
@@ -1137,18 +2290,57 @@ function calculateExpiration(nowMs) {
     const fullWaMsg = `🌈 *NUEVO PEDIDO - MILANGEL (${orderData.code})*\n👤 *Abona:* ${orderData.payer} (${s.prov})\n\n📦 *DETALLE:*\n${detailLines.join("\n")}${couponLine}\n\n💰 *TOTAL:* ${money(orderData.total)}\n\n${shipBlock}`;
     $("payWaBtn").onclick = () => openWaPicker(fullWaMsg);
 
-    cart = []; appliedCoupon = null; $("couponInput").value = ""; $("couponMsg").textContent = "";
-    updateCartBadge(); closeModal("checkoutModal"); openModal("paymentModal");
+    cart = []; appliedCoupon = null;
+    persistCartState();
+    $("couponInput").value = ""; $("couponMsg").textContent = "";
+    updateCartBadge();
+    closeModal("checkoutModal");
+    openModal("paymentModal");
+    startPayNubiLoop();
   } catch (e) {
-    alert("Error al reservar: " + e.message);
+    showToast("Error al reservar: " + e.message, "err");
   } finally {
     btn.disabled = false; btn.textContent = "Confirmar y Reservar Stock";
   }
 }
 
+/* ===== PAGO / ALIAS: POSES ALTERNADAS DE NUBI + WHATSAPP ===== */
+const PAY_NUBI_POSES = [
+  { icon: "👉", text: "Tocá copiar alias" },
+  { icon: "☝️", text: "Verificá el titular" },
+  { icon: "💰", text: "Pasá el monto exacto" }
+];
+let payNubiTimer = null, payNubiIdx = 0;
+
+function startPayNubiLoop() {
+  stopPayNubiLoop();
+  payNubiIdx = 0;
+  const applyPose = () => {
+    const p = PAY_NUBI_POSES[payNubiIdx];
+    if ($("payNubiPoseIcon")) $("payNubiPoseIcon").textContent = p.icon;
+    if ($("payNubiBubble")) $("payNubiBubble").textContent = p.text;
+    payNubiIdx = (payNubiIdx + 1) % PAY_NUBI_POSES.length;
+  };
+  applyPose();
+  payNubiTimer = setInterval(applyPose, 3200);
+}
+
+function stopPayNubiLoop() {
+  clearInterval(payNubiTimer);
+  payNubiTimer = null;
+}
+
 function copyPayAlias() {
   navigator.clipboard?.writeText(settings.alias || "");
-  alert("¡Alias copiado!");
+  playPop();
+  showToast("✅ Alias copiado. ¡Verificá el titular al transferir!", "ok");
+  const btn = $("copyAliasBtn");
+  if (btn) {
+    btn.textContent = "✅ ¡Alias copiado!";
+    setTimeout(() => { btn.textContent = "📋 Copiar Alias"; }, 2200);
+  }
+  if ($("payNubiBubble")) $("payNubiBubble").textContent = "¡Copiado! Revisá el titular 😉";
+  if ($("payNubiPoseIcon")) $("payNubiPoseIcon").textContent = "✅";
 }
 
 function getWaList() {
@@ -1159,8 +2351,8 @@ function getWaList() {
 function openWaPicker(msg) {
   pendingWaMessage = msg;
   const list = getWaList();
-  if (!list.length) return alert("Configurá un número de WhatsApp en Ajustes.");
-  if (list.length === 1) return sendToSpecificWa(list[0].phone.replace(/\D/g,""));
+  if (!list.length) return showToast("Configurá un número de WhatsApp en Ajustes.", "err");
+  if (list.length === 1) return sendToSpecificWa(list[0].phone.replace(/\D/g, ""));
   $("waSelectList").innerHTML = list.map(w => `
     <button class="btn-green" style="width:100%;padding:12px;border-radius:12px;border:none;font-weight:800;cursor:pointer" onclick="sendToSpecificWa('${w.phone.replace(/\D/g,"")}')">
       💬 ${w.name} (${w.phone})
@@ -1174,8 +2366,8 @@ function sendToSpecificWa(phone) {
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(pendingWaMessage)}`, "_blank");
 }
 
-function openDirectWA() { openWaPicker("Hola MILANGEL! Quiero hacer una consulta mayorista."); }
-
+function openDirectWA() { openWaPicker("Hola MILANGEL! Quiero hacer una consulta."); }
+/* ===== VENCIMIENTO AUTOMÁTICO DE RESERVAS ===== */
 async function checkExpiredOrders() {
   if (settings.manualPause) return;
   const now = Date.now();
@@ -1193,7 +2385,9 @@ async function cancelOrExpireOrder(o, newStatus) {
       else if (c.breakdown) c.breakdown.forEach(b => stockMap[b.prodId] = (stockMap[b.prodId] || 0) + b.qty);
     });
     Object.entries(stockMap).forEach(([pid, q]) => {
-      if (products.some(p => p.id === pid)) batch.update(db.collection("products").doc(pid), { stock: firebase.firestore.FieldValue.increment(q) });
+      if (products.some(p => p.id === pid)) {
+        batch.update(db.collection("products").doc(pid), { stock: firebase.firestore.FieldValue.increment(q) });
+      }
     });
     if (o.couponId && coupons.some(c => c.id === o.couponId)) {
       batch.update(db.collection("coupons").doc(o.couponId), { used: firebase.firestore.FieldValue.increment(-1) });
@@ -1202,13 +2396,14 @@ async function cancelOrExpireOrder(o, newStatus) {
   } catch(e) {}
 }
 
+/* ===== SESIÓN Y PESTAÑAS DEL PANEL ADMIN ===== */
 function syncAdminSessionUI() {
   if ($("openAdminMenuBtn")) $("openAdminMenuBtn").style.display = adminLoggedIn ? "block" : "none";
   if ($("logoutAdminMenuBtn")) $("logoutAdminMenuBtn").style.display = adminLoggedIn ? "block" : "none";
 }
 
 function openAdminTrigger() {
-  if (adminLoggedIn) { openModal("adminModal"); resetProdForm(); }
+  if (adminLoggedIn) { openModal("adminModal"); resetProdForm(); renderAdminNews(); renderAdminCats(); }
   else openModal("pinModal");
 }
 
@@ -1221,37 +2416,44 @@ function checkAdminPin() {
     closeModal("pinModal");
     openModal("adminModal");
     resetProdForm();
-  } else alert("PIN incorrecto.");
+    renderAdminNews();
+    renderAdminCats();
+  } else showToast("PIN incorrecto.", "err");
 }
 
 function logoutAdminSession() {
   adminLoggedIn = false;
   localStorage.removeItem("milangel_admin_ok");
   syncAdminSessionUI();
-  alert("Sesión de Admin cerrada en este celular.");
+  showToast("Sesión de Admin cerrada en este dispositivo.");
 }
 
 function switchAdminTab(tab, btn) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  ["orders","drafts","catalog","coupons","settings"].forEach(t => {
-    $("admTab" + t.charAt(0).toUpperCase() + t.slice(1)).style.display = t === tab ? "block" : "none";
+  if (btn) btn.classList.add("active");
+  ["orders", "drafts", "catalog", "news", "cats", "coupons", "settings"].forEach(t => {
+    const el = $("admTab" + t.charAt(0).toUpperCase() + t.slice(1));
+    if (el) el.style.display = t === tab ? "block" : "none";
   });
+  if (tab === "news") renderAdminNews();
+  if (tab === "cats") renderAdminCats();
 }
 
+/* ===== ADMIN: PEDIDOS ===== */
 function renderAdminOrders() {
-  $("adminManualPauseBanner").style.display = settings.manualPause ? "block" : "none";
+  if ($("adminManualPauseBanner")) $("adminManualPauseBanner").style.display = settings.manualPause ? "block" : "none";
   const todayStr = new Date().toDateString();
   const pending = orders.filter(o => o.status === "pending");
   const appToday = orders.filter(o => o.status === "approved" && new Date(o.createdAt).toDateString() === todayStr);
-  $("statPending").textContent = pending.length;
-  $("statApproved").textContent = appToday.length;
-  $("statRevenue").textContent = money(appToday.reduce((a,b) => a + (b.total||0), 0));
+  if ($("statPending")) $("statPending").textContent = pending.length;
+  if ($("statApproved")) $("statApproved").textContent = appToday.length;
+  if ($("statRevenue")) $("statRevenue").textContent = money(appToday.reduce((a, b) => a + (b.total || 0), 0));
+  if (!$("adminOrdersList")) return;
 
   $("adminOrdersList").innerHTML = orders.length ? orders.map(o => {
     const expStr = new Date(o.expiresAt).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
     const minsLeft = Math.max(0, Math.round((o.expiresAt - Date.now()) / 60000));
-    let badge = o.status === "approved" ? `<span style="color:var(--green)">✅ Aprobado</span>`
+    const badge = o.status === "approved" ? `<span style="color:var(--green)">✅ Aprobado</span>`
       : o.status === "rejected" ? `<span style="color:var(--red)">❌ Rechazado</span>`
       : o.status === "expired" ? `<span style="color:var(--muted)">⌛ Vencido</span>`
       : settings.manualPause ? `<span style="color:#fca5a5">⏸️ Pausado manual</span>`
@@ -1279,7 +2481,8 @@ function renderAdminOrders() {
 async function approveOrder(id) { await db.collection("orders").doc(id).update({ status: "approved" }); }
 async function rejectOrder(id) {
   if (!confirm("¿Rechazar pedido y devolver stock?")) return;
-  const o = orders.find(x => x.id === id); if (o) await cancelOrExpireOrder(o, "rejected");
+  const o = orders.find(x => x.id === id);
+  if (o) await cancelOrExpireOrder(o, "rejected");
 }
 async function extendOrder2h(id) {
   const o = orders.find(x => x.id === id); if (!o) return;
@@ -1314,16 +2517,18 @@ function openOrderDetail(id) {
   const copyTxt = `${o.customer}\nDNI: ${s.dni}\nTel: ${s.tel}\nEmail: ${s.email}\nEnvío: ${s.method}\nDir: ${s.dir}, ${s.loc} (${o.province}) CP ${s.cp}`;
   $("orderDetailBody").innerHTML = `
     <div style="margin-bottom:10px">${itemsHtml}</div>
-    <div style="background:var(--card-2);padding:10px;border-radius:10px;margin-bottom:10px">
+    <div style="background:var(--surface-2);padding:10px;border-radius:10px;margin-bottom:10px">
       <strong>📦 Datos de envío:</strong><br>
       ${o.customer} · DNI: ${s.dni}<br>Tel: ${s.tel} · ${s.email}<br>
       ${s.method}: ${s.dir}, ${s.loc} (${o.province}) CP ${s.cp}
     </div>
-    <button class="btn-sm btn-gold" style="width:100%;padding:10px" onclick="navigator.clipboard.writeText(${JSON.stringify(copyTxt)});alert('Datos copiados!')">📋 Copiar datos de envío</button>
+    <button class="btn-sm btn-gold" style="width:100%;padding:10px" onclick="navigator.clipboard.writeText(${JSON.stringify(copyTxt)});showToast('Datos de envío copiados','ok')">📋 Copiar datos de envío</button>
   `;
   openModal("orderDetailModal");
-  }
-    function compressImage(file, maxW = 550, q = 0.72) {
+}
+
+/* ===== ADMIN: CATÁLOGO, CARGA MASIVA Y BORRADORES ===== */
+function compressImage(file, maxW = 550, q = 0.72) {
   return new Promise(res => {
     const reader = new FileReader();
     reader.onload = e => {
@@ -1350,12 +2555,13 @@ function resetProdForm() {
   $("pEditId").value = "";
   $("pCode").value = formatCode((settings.lastCodeNum || 0) + 1);
   $("pName").value = ""; $("pPrice").value = ""; $("pStock").value = "20";
-  $("pPhotoFile").value = ""; $("pPromoType").value = "medias"; $("pLast").checked = false; $("pNew").checked = false;
+  $("pPhotoFile").value = ""; $("pPromoType").value = "medias";
+  $("pLast").checked = false; $("pNew").checked = false;
 }
 
 async function saveSingleProduct() {
   const name = $("pName").value.trim(), price = Number($("pPrice").value), stock = Number($("pStock").value);
-  if (!name || !price) return alert("Completá nombre y precio.");
+  if (!name || !price) return showToast("Completá nombre y precio.", "err");
   const btn = $("saveProdBtn"); btn.disabled = true; btn.textContent = "Guardando...";
   try {
     const editId = $("pEditId").value;
@@ -1373,16 +2579,15 @@ async function saveSingleProduct() {
     if (editId) {
       await db.collection("products").doc(editId).update(data);
     } else {
-      data.isDraft = false;
-      data.rotation = 0;
-      data.createdAt = Date.now();
+      data.isDraft = false; data.rotation = 0; data.createdAt = Date.now();
       await db.collection("products").add(data);
       const numMatch = code.match(/\d+$/);
       const nextNum = numMatch ? Math.max(settings.lastCodeNum || 0, Number(numMatch[0])) : (settings.lastCodeNum || 0) + 1;
       await db.collection("settings").doc("main").set({ lastCodeNum: nextNum }, { merge: true });
     }
     resetProdForm();
-  } catch(e) { alert("Error: " + e.message); }
+    showToast("✅ Producto guardado", "ok");
+  } catch(e) { showToast("Error: " + e.message, "err"); }
   finally { btn.disabled = false; btn.textContent = "Guardar Producto"; }
 }
 
@@ -1408,14 +2613,14 @@ async function prepareBulkRows(files) {
 
 async function publishBulkProducts() {
   const price = Number($("bPrice").value), stock = Number($("bStock").value) || 20, cat = $("bCat").value.trim() || "General";
-  if (!price) return alert("Poné un precio base arriba.");
+  if (!price) return showToast("Poné un precio base arriba.", "err");
   const btn = $("bulkPublishBtn"); btn.disabled = true; btn.textContent = "Publicando...";
   try {
     const batch = db.batch();
     let maxNum = settings.lastCodeNum || 0;
+    const bPromoType = $("bPromoType").value;
     bulkItems.forEach((it, idx) => {
       const ref = db.collection("products").doc();
-      const bPromoType = $("bPromoType").value;
       batch.set(ref, {
         code: it.code, name: it.name.trim() || ("Media " + it.code), category: cat,
         price, stock, photo: it.photo,
@@ -1430,27 +2635,23 @@ async function publishBulkProducts() {
     batch.set(db.collection("settings").doc("main"), { lastCodeNum: maxNum }, { merge: true });
     await batch.commit();
     bulkItems = []; $("bulkList").innerHTML = ""; $("bulkFiles").value = ""; $("bulkPublishBtn").style.display = "none";
-    alert("¡Todos los productos publicados!");
-  } catch(e) { alert("Error: " + e.message); }
+    showToast("✅ ¡Todos los productos publicados!", "ok");
+  } catch(e) { showToast("Error: " + e.message, "err"); }
   finally { btn.disabled = false; btn.textContent = "💾 Publicar todos"; }
 }
 
 function renderAdminDrafts() {
   const drafts = products.filter(p => p.isDraft);
   const badge = $("draftCountBadge");
-  if (badge) {
-    badge.textContent = drafts.length;
-    badge.style.display = drafts.length ? "inline-block" : "none";
-  }
+  if (badge) { badge.textContent = drafts.length; badge.style.display = drafts.length ? "inline-block" : "none"; }
   if ($("draftsSummaryTxt")) {
     $("draftsSummaryTxt").textContent = drafts.length
       ? `${drafts.length} borrador${drafts.length === 1 ? "" : "es"} pendiente${drafts.length === 1 ? "" : "s"}`
       : "No tenés borradores pendientes";
   }
-  if ($("publishAllDraftsBtn")) {
-    $("publishAllDraftsBtn").style.display = drafts.length ? "inline-block" : "none";
-  }
+  if ($("publishAllDraftsBtn")) $("publishAllDraftsBtn").style.display = drafts.length ? "inline-block" : "none";
   if (!$("adminDraftsList")) return;
+
   $("adminDraftsList").innerHTML = drafts.length ? drafts.map(p => {
     const rot = Number(p.rotation) || 0;
     const img = p.photo || "https://via.placeholder.com/100/141824/9ca3af?text=M";
@@ -1472,52 +2673,43 @@ function renderAdminDrafts() {
   }).join("") : `<p style="text-align:center;color:var(--muted);padding:20px;font-size:13px">Cuando subas fotos a Drive, van a aparecer acá para que las apruebes.</p>`;
 }
 
-async function publishDraft(id) {
-  await db.collection("products").doc(id).update({ isDraft: false });
-}
-
+async function publishDraft(id) { await db.collection("products").doc(id).update({ isDraft: false }); }
 async function publishAllDrafts() {
   const drafts = products.filter(p => p.isDraft);
-  if (!drafts.length) return;
-  if (!confirm(`¿Publicar los ${drafts.length} borradores en la tienda?`)) return;
-  const btn = $("publishAllDraftsBtn");
-  btn.disabled = true; btn.textContent = "Publicando...";
+  if (!drafts.length || !confirm(`¿Publicar los ${drafts.length} borradores en la tienda?`)) return;
+  const btn = $("publishAllDraftsBtn"); btn.disabled = true; btn.textContent = "Publicando...";
   try {
     for (let i = 0; i < drafts.length; i += 400) {
       const batch = db.batch();
-      drafts.slice(i, i + 400).forEach(p => {
-        batch.update(db.collection("products").doc(p.id), { isDraft: false });
-      });
+      drafts.slice(i, i + 400).forEach(p => batch.update(db.collection("products").doc(p.id), { isDraft: false }));
       await batch.commit();
     }
-  } catch(e) { alert("Error: " + e.message); }
+    showToast("✅ Borradores publicados", "ok");
+  } catch(e) { showToast("Error: " + e.message, "err"); }
   finally { btn.disabled = false; btn.textContent = "🚀 Publicar todos"; }
 }
-
 async function rotateProduct(id, currentRot) {
-  const nextRot = ((Number(currentRot) || 0) + 90) % 360;
-  await db.collection("products").doc(id).update({ rotation: nextRot });
+  await db.collection("products").doc(id).update({ rotation: ((Number(currentRot) || 0) + 90) % 360 });
 }
 
 function renderAdminCatalog() {
   const q = ($("adminProdSearch")?.value || "").trim().toLowerCase();
-  const list = products.filter(p => !p.isDraft && (!q || (p.code||"").toLowerCase().includes(q) || (p.name||"").toLowerCase().includes(q)));
+  const list = products.filter(p => !p.isDraft && (!q || (p.code || "").toLowerCase().includes(q) || (p.name || "").toLowerCase().includes(q)));
+  if (!$("adminProdList")) return;
   $("adminProdList").innerHTML = list.map(p => {
     const rot = Number(p.rotation) || 0;
     const img = p.photo || "https://via.placeholder.com/100/141824/9ca3af?text=M";
     return `<div class="adm-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">
-        <div class="adm-thumb">
-          <img src="${img}" style="transform:rotate(${rot}deg)">
-        </div>
+        <div class="adm-thumb"><img src="${img}" style="transform:rotate(${rot}deg)"></div>
         <div style="font-size:12px;min-width:0">
           <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><strong>${p.code || ""}</strong> · ${p.name}</div>
           <span style="color:var(--gold)">${money(p.price)}</span> · Stock: ${p.stock} · ${p.promoSoquetes ? '<span style="color:#c084fc">👟</span>' : (p.promoEligible ? '<span style="color:var(--green)">🧦</span>' : '🚫')}
         </div>
       </div>
       <div style="display:flex;gap:4px;flex-shrink:0">
-        <button class="btn-sm" style="background:${p.isLastUnits?'#f97316':'var(--card)'};color:#fff" onclick="toggleProdFlag('${p.id}','isLastUnits',${!p.isLastUnits})">🔥</button>
-        <button class="btn-sm" style="background:${p.isNew?'#06b6d4':'var(--card)'};color:#fff" onclick="toggleProdFlag('${p.id}','isNew',${!p.isNew})">✨</button>
+        <button class="btn-sm" style="background:${p.isLastUnits ? '#f97316' : 'var(--surface)'};color:#fff" onclick="toggleProdFlag('${p.id}','isLastUnits',${!p.isLastUnits})">🔥</button>
+        <button class="btn-sm" style="background:${p.isNew ? '#06b6d4' : 'var(--surface)'};color:#fff" onclick="toggleProdFlag('${p.id}','isNew',${!p.isNew})">✨</button>
         <button class="btn-sm btn-dark" onclick="editProduct('${p.id}')">✏️</button>
         <button class="btn-sm btn-red" onclick="deleteProduct('${p.id}')">🗑</button>
       </div>
@@ -1532,28 +2724,182 @@ function editProduct(id) {
   toggleBulkSection(false);
   $("pEditId").value = p.id; $("pCode").value = p.code || ""; $("pName").value = p.name || "";
   $("pCat").value = p.category || ""; $("pPrice").value = p.price || 0; $("pStock").value = p.stock || 0;
-  $("pPromoType").value = p.promoSoquetes ? "soquetes" : (p.promoEligible ? "medias" : "none"); $("pLast").checked = !!p.isLastUnits; $("pNew").checked = !!p.isNew;
+  $("pPromoType").value = p.promoSoquetes ? "soquetes" : (p.promoEligible ? "medias" : "none");
+  $("pLast").checked = !!p.isLastUnits; $("pNew").checked = !!p.isNew;
   $("adminModal").scrollTo({ top: 0, behavior: "smooth" });
 }
 async function deleteProduct(id) { if (confirm("¿Eliminar producto?")) await db.collection("products").doc(id).delete(); }
 
+/* ===== ADMIN: CARRUSEL DE NOVEDADES ===== */
+function resetNewsForm() {
+  $("novEditIdx").value = "-1";
+  $("novTag").value = ""; $("novBg").value = "nov-bg-rayos";
+  $("novTitle").value = ""; $("novSub").value = "";
+  $("novCode").value = ""; $("novHours").value = ""; $("novSlots").value = "";
+  $("novTitleSz").value = "sz-md"; $("novTimerSz").value = "sz-lg"; $("novSlotsSz").value = "sz-sm";
+}
+
+function renderAdminNews() {
+  if ($("novIntervalSec")) $("novIntervalSec").value = settings.newsIntervalSec || 20;
+  const list = Array.isArray(settings.newsBanners) ? settings.newsBanners : [];
+  if (!$("adminNewsList")) return;
+  $("adminNewsList").innerHTML = list.length ? list.map((b, i) => `
+    <div class="adm-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div style="font-size:12px;min-width:0">
+        <strong>${b.title || "(Sin título)"}</strong>
+        <div style="color:var(--muted);font-size:11px">${b.tag || ""} ${b.code ? `· 🎟️ ${b.code}` : ""} ${b.slots ? `· 🔥 ${b.slots}` : ""}</div>
+      </div>
+      <div style="display:flex;gap:4px;flex-shrink:0">
+        <button class="btn-sm btn-dark" onclick="editNewsBanner(${i})">✏️</button>
+        <button class="btn-sm btn-red" onclick="deleteNewsBanner(${i})">🗑</button>
+      </div>
+    </div>
+  `).join("") : `<p style="text-align:center;color:var(--muted);padding:14px;font-size:12px">Sin carteles activos (la sección Novedades se oculta sola).</p>`;
+}
+
+function editNewsBanner(idx) {
+  const b = (settings.newsBanners || [])[idx];
+  if (!b) return;
+  $("novEditIdx").value = String(idx);
+  $("novTag").value = b.tag || "";
+  $("novBg").value = b.bg || "nov-bg-rayos";
+  $("novTitle").value = b.title || "";
+  $("novSub").value = b.sub || "";
+  $("novCode").value = b.code || "";
+  const remH = b.endTime && b.endTime > Date.now() ? Math.ceil((b.endTime - Date.now()) / 3600000) : "";
+  $("novHours").value = remH;
+  $("novSlots").value = b.slots || "";
+  $("novTitleSz").value = b.titleSz || "sz-md";
+  $("novTimerSz").value = b.timerSz || "sz-lg";
+  $("novSlotsSz").value = b.slotsSz || "sz-sm";
+}
+
+async function saveNewsBanner() {
+  const title = $("novTitle").value.trim();
+  if (!title) return showToast("Escribí al menos un título para el cartel.", "err");
+  const hrs = Number($("novHours").value) || 0;
+  const item = {
+    id: "nb_" + Date.now(),
+    tag: $("novTag").value.trim(),
+    bg: $("novBg").value,
+    title,
+    sub: $("novSub").value.trim(),
+    code: $("novCode").value.trim().toUpperCase(),
+    endTime: hrs > 0 ? Date.now() + hrs * 3600000 : 0,
+    slots: $("novSlots").value.trim(),
+    titleSz: $("novTitleSz").value,
+    timerSz: $("novTimerSz").value,
+    slotsSz: $("novSlotsSz").value
+  };
+  const list = [...(settings.newsBanners || [])];
+  const idx = Number($("novEditIdx").value);
+  if (idx >= 0 && idx < list.length) list[idx] = item;
+  else list.push(item);
+
+  const newsIntervalSec = Math.max(5, Number($("novIntervalSec").value) || 20);
+  await db.collection("settings").doc("main").set({ newsBanners: list, newsIntervalSec }, { merge: true });
+  resetNewsForm();
+  showToast("✅ Cartel de Novedades guardado", "ok");
+}
+
+async function deleteNewsBanner(idx) {
+  if (!confirm("¿Eliminar este cartel de Novedades?")) return;
+  const list = (settings.newsBanners || []).filter((_, i) => i !== idx);
+  await db.collection("settings").doc("main").set({ newsBanners: list }, { merge: true });
+}
+
+/* ===== ADMIN: CATEGORÍAS EN CIRCULITOS (TIEMPO REAL) ===== */
+function renderAdminCats() {
+  const container = $("adminCatsList");
+  if (!container) return;
+  const cats = getDetectedCategories();
+  const meta = settings.categoryMeta || {};
+
+  container.innerHTML = cats.length ? cats.map((c, idx) => {
+    const m = meta[c] || {};
+    const count = products.filter(p => !p.isDraft && p.category === c).length;
+    const thumb = m.img || getCategoryFirstPhoto(c);
+    const safeC = c.replace(/'/g, "\\'");
+    return `<div class="adm-item" style="display:flex;align-items:center;gap:10px;opacity:${m.hidden ? 0.5 : 1}">
+      <div class="adm-thumb" style="border-radius:50%">
+        ${thumb ? `<img src="${thumb}">` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">🧦</div>`}
+      </div>
+      <div style="flex:1;min-width:0;font-size:12px">
+        <strong>${c}</strong> <span style="color:var(--muted)">(${count} modelos)</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">
+          <label class="btn-sm btn-gold" style="cursor:pointer">
+            📷 Foto <input type="file" accept="image/*" style="display:none" onchange="uploadCatPhoto('${safeC}',this)">
+          </label>
+          ${m.img ? `<button class="btn-sm btn-dark" onclick="clearCatPhoto('${safeC}')">Auto</button>` : ""}
+          <button class="btn-sm btn-dark" onclick="moveCatOrder('${safeC}',-1)" ${idx === 0 ? "disabled" : ""}>↑</button>
+          <button class="btn-sm btn-dark" onclick="moveCatOrder('${safeC}',1)" ${idx === cats.length - 1 ? "disabled" : ""}>↓</button>
+          <button class="btn-sm ${m.hidden ? 'btn-green' : 'btn-red'}" onclick="toggleCatHidden('${safeC}')">${m.hidden ? '👁️ Mostrar' : '🙈 Ocultar'}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("") : `<p style="text-align:center;color:var(--muted);padding:16px;font-size:12px">Todavía no hay categorías publicadas.</p>`;
+}
+
+async function saveCategoryMeta(nextMeta) {
+  await db.collection("settings").doc("main").set({ categoryMeta: nextMeta }, { merge: true });
+}
+
+async function uploadCatPhoto(catName, inputEl) {
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  const img = await compressImage(file, 220, 0.8);
+  const meta = { ...(settings.categoryMeta || {}) };
+  meta[catName] = { ...(meta[catName] || {}), img };
+  await saveCategoryMeta(meta);
+  showToast(`✅ Foto circular actualizada para ${catName}`, "ok");
+}
+
+async function clearCatPhoto(catName) {
+  const meta = { ...(settings.categoryMeta || {}) };
+  if (meta[catName]) delete meta[catName].img;
+  await saveCategoryMeta(meta);
+}
+
+async function toggleCatHidden(catName) {
+  const meta = { ...(settings.categoryMeta || {}) };
+  const cur = meta[catName] || {};
+  meta[catName] = { ...cur, hidden: !cur.hidden };
+  await saveCategoryMeta(meta);
+}
+
+async function moveCatOrder(catName, dir) {
+  const cats = getDetectedCategories();
+  const idx = cats.indexOf(catName);
+  const target = idx + dir;
+  if (idx < 0 || target < 0 || target >= cats.length) return;
+  [cats[idx], cats[target]] = [cats[target], cats[idx]];
+  const meta = { ...(settings.categoryMeta || {}) };
+  cats.forEach((c, i) => { meta[c] = { ...(meta[c] || {}), order: i }; });
+  await saveCategoryMeta(meta);
+}
+
+/* ===== ADMIN: CUPONES Y AJUSTES ===== */
 async function createCoupon() {
   const code = $("cpCode").value.trim().toUpperCase(), value = Number($("cpVal").value), maxUses = Number($("cpMax").value);
-  if (!code || !value || !maxUses) return alert("Completá código, valor y usos.");
+  if (!code || !value || !maxUses) return showToast("Completá código, valor y usos.", "err");
   await db.collection("coupons").add({ code, type: $("cpType").value, value, maxUses, used: 0 });
   $("cpCode").value = ""; $("cpVal").value = ""; $("cpMax").value = "";
+  showToast("✅ Cupón creado", "ok");
 }
+
 function renderAdminCoupons() {
+  if (!$("adminCouponsList")) return;
   $("adminCouponsList").innerHTML = coupons.map(c => `
     <div class="adm-item" style="display:flex;justify-content:space-between;align-items:center">
-      <div style="font-size:13px"><strong>${c.code}</strong> · ${c.type==='percent'?c.value+'% OFF':money(c.value)+' OFF'}<br>
-      <span style="color:var(--muted);font-size:11px">Disponibles: ${Math.max(0,(c.maxUses||0)-(c.used||0))} / ${c.maxUses}</span></div>
+      <div style="font-size:13px"><strong>${c.code}</strong> · ${c.type === 'percent' ? c.value + '% OFF' : money(c.value) + ' OFF'}<br>
+      <span style="color:var(--muted);font-size:11px">Disponibles: ${Math.max(0, (c.maxUses || 0) - (c.used || 0))} / ${c.maxUses}</span></div>
       <button class="btn-sm btn-red" onclick="db.collection('coupons').doc('${c.id}').delete()">🗑</button>
     </div>
   `).join("");
 }
 
 function syncSettingsUI() {
+  if (!$("sNightEnabled")) return;
   $("sNightEnabled").checked = !!settings.nightPauseEnabled;
   $("sNightStart").value = settings.nightStart || "00:00";
   $("sNightEnd").value = settings.nightEnd || "12:00";
@@ -1578,8 +2924,8 @@ function syncSettingsUI() {
 }
 
 async function addWaNumber() {
-  const name = $("waAddName").value.trim(), phone = $("waAddPhone").value.replace(/\D/g,"");
-  if (!name || !phone) return alert("Completá nombre y número.");
+  const name = $("waAddName").value.trim(), phone = $("waAddPhone").value.replace(/\D/g, "");
+  if (!name || !phone) return showToast("Completá nombre y número.", "err");
   const whatsapps = [...getWaList(), { name, phone }];
   await db.collection("settings").doc("main").set({ whatsapps }, { merge: true });
   $("waAddName").value = ""; $("waAddPhone").value = "";
@@ -1602,12 +2948,12 @@ async function saveSettings() {
   const lf = $("sLogoFile").files[0];
   if (lf) upd.logoBase64 = await compressImage(lf, 400, 0.85);
   await db.collection("settings").doc("main").set(upd, { merge: true });
-  alert("Ajustes guardados!");
+  showToast("✅ Ajustes guardados", "ok");
 }
 
 async function addPromoConfig() {
   const name = $("prName").value.trim(), qty = Number($("prQty").value), price = Number($("prPrice").value), type = $("prType").value || "medias";
-  if (!name || !qty || !price) return alert("Completá nombre, pares y precio.");
+  if (!name || !qty || !price) return showToast("Completá nombre, pares y precio.", "err");
   const promos = [...(settings.promos || []), { id: "pr_" + Date.now(), name, qty, price, type }];
   await db.collection("settings").doc("main").set({ promos }, { merge: true });
   $("prName").value = ""; $("prQty").value = ""; $("prPrice").value = "";
@@ -1617,9 +2963,20 @@ async function removePromoConfig(idx) {
   await db.collection("settings").doc("main").set({ promos }, { merge: true });
 }
 
-setInterval(checkExpiredOrders, 60000);
-setInterval(applyTheme, 60000);
-initWelcome();
+/* ===== ARRANQUE INICIAL ===== */
+function bootApp() {
+  restoreCartState();
+  updateCartBadge();
+  updatePromoBar();
+  syncAdminSessionUI();
+  initTutorial();
+  initShipNubiListeners();
+  renderNovedades();
+  setInterval(checkExpiredOrders, 60000);
+  setInterval(updateNewsTimers, 1000);
+}
+
+bootApp();
 </script>
 </body>
 </html>
